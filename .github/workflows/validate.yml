@@ -33,6 +33,9 @@ jobs:
           python-version: "3.14"   # same Python as the task image (python:3.14-slim)
       - run: pip install -e ".[harbor,dev]"
       - run: python -m taskfactory prepare
+      - name: Calibrate test lists on Linux (report differences as annotations)
+        run: python -m taskfactory calibrate
+        continue-on-error: true
       - run: python -m taskfactory verify
       - run: python -m taskfactory check
       - run: python -m taskfactory lint

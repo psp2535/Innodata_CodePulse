@@ -255,6 +255,73 @@ class Factory:
         root = self.cfg.tasks_dir / f"{self.cfg.repo.name}-{self.cfg.repo.base_ref}"
         return sorted(p for p in root.iterdir() if (p / "task.toml").exists()) if root.exists() else []
 
+    # ------------------------------------------------------------------ calibrate
+    def calibrate(self, write: bool = False) -> list[dict]:
+        """Re-derive fail_to_pass / pass_to_pass in the *current* environment and compare.
+
+        Test ids and outcomes can depend on the platform (parametrisation over os.sep,
+        Windows-only cases, skip conditions).  A task generated on one platform is
+        calibrated on the evaluation platform (Linux, like the Harbor image):
+          * pass_to_pass keeps only tests that pass at the base commit here as well
+            (a test that does not exist or does not pass at base here is, by definition,
+            not pass_to_pass in this environment);
+          * every fail_to_pass test must still fail on base and pass with the solution
+            here, and the solution must not regress any test here - otherwise the task is
+            reported as broken on this platform (never silently "fixed").
+        With ``write`` the calibrated pass_to_pass list is written back to the package.
+        """
+        import re
+
+        from taskfactory.validation import P2P_OK
+
+        rows = []
+        for task in self.task_dirs():
+            slug = task.name
+            tests = task / "tests"
+            cfg_t = read_json(tests / "task_config.json")
+            name = cfg_t["feature_test_files"][0]
+            f2p_old = read_json(tests / "fail_to_pass.json", [])
+            p2p_old = read_json(tests / "pass_to_pass.json", [])
+            content = (tests / "feature_tests" / name).read_text(encoding="utf-8")
+            work = self.cfg.work_dir / "calibrate" / slug
+            probe = self.runner.stage_tests_dir(work / "probe", {name: content}, [], [])
+            nop_wt = self.repo.worktree(f"calibrate/{slug}/nop")
+            or_wt = self.repo.worktree(f"calibrate/{slug}/oracle")
+            apply_patch(or_wt, task / "solution" / "solution.patch")
+            n = self.runner.grade(nop_wt, probe, work / "nop").get("tests", {})
+            o = self.runner.grade(or_wt, probe, work / "oracle").get("tests", {})
+            self.repo.remove_worktree(nop_wt)
+            self.repo.remove_worktree(or_wt)
+            prefix = f"{self.cfg.repo.test_dir}/{name}::"
+            feature = sorted(t for t in set(n) | set(o) if t.startswith(prefix))
+            f2p_here = {t for t in feature if o.get(t) == "passed" and n.get(t) != "passed"}
+            fp2p_here = {t for t in feature if o.get(t) == "passed" and n.get(t) == "passed"}
+            base_pass = {t for t, v in n.items() if not t.startswith(prefix) and v == "passed"}
+            p2p_here = base_pass | fp2p_here
+            p2p_new = sorted(set(p2p_old) & p2p_here)
+            row = {
+                "task": slug,
+                "platform": platform.platform(), "python": platform.python_version(),
+                "f2p_broken_here": sorted(set(f2p_old) - f2p_here),
+                "f2p_new_here": sorted(f2p_here - set(f2p_old)),
+                "p2p_removed": sorted(set(p2p_old) - p2p_here),
+                "p2p_removed_status": {t: n.get(t, "missing") for t in sorted(set(p2p_old) - p2p_here)},
+                "oracle_regressions_here": sorted(t for t in set(p2p_old) & p2p_here
+                                                  if o.get(t, "missing") not in P2P_OK),
+                "p2p_before": len(p2p_old), "p2p_after": len(p2p_new),
+            }
+            row["ok"] = not row["f2p_broken_here"] and not row["oracle_regressions_here"]
+            if write and row["ok"] and row["p2p_removed"]:
+                write_json(tests / "pass_to_pass.json", p2p_new)
+                toml_path = task / "task.toml"
+                write_text(toml_path, re.sub(r"(?m)^pass_to_pass_count = .*$", f"pass_to_pass_count = {len(p2p_new)}",
+                                             toml_path.read_text(encoding="utf-8")))
+            rows.append(row)
+            log.info("calibrate %s: ok=%s f2p_broken=%d p2p_removed=%d regressions=%d", slug, row["ok"],
+                     len(row["f2p_broken_here"]), len(row["p2p_removed"]), len(row["oracle_regressions_here"]))
+        write_json(self.ev / "calibration.json", rows)
+        return rows
+
     # ------------------------------------------------------------------ harbor
     def harbor_validate(self, recalibrate: bool = True) -> list[dict]:
         if not harbor.harbor_exe():

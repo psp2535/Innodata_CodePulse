@@ -1,0 +1,5 @@
+16:22:58 INFO    calibrate duration-parameter-type-timedelta: ok=True f2p_broken=0 p2p_removed=0 regressions=0
+16:23:57 INFO    calibrate group-unique-prefix-matching: ok=True f2p_broken=0 p2p_removed=0 regressions=0
+16:25:00 INFO    calibrate option-file-envvar-secrets: ok=True f2p_broken=0 p2p_removed=0 regressions=0
+16:25:56 INFO    calibrate option-help-group-sections: ok=True f2p_broken=0 p2p_removed=0 regressions=0
+16:26:53 INFO    calibrate prompt-max-attempts-limit: ok=True f2p_broken=0 p2p_removed=0 regressions=0

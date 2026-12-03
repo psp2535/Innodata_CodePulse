@@ -1,0 +1,67 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "p2p_before": 2358,
+    "p2p_after": 2358,
+    "ok": true
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "p2p_before": 2357,
+    "p2p_after": 2357,
+    "ok": true
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "p2p_before": 2358,
+    "p2p_after": 2358,
+    "ok": true
+  },
+  {
+    "task": "option-help-group-sections",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "p2p_before": 2358,
+    "p2p_after": 2358,
+    "ok": true
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "p2p_before": 2359,
+    "p2p_after": 2359,
+    "ok": true
+  }
+]
