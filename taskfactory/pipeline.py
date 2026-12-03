@@ -306,8 +306,9 @@ class Factory:
                 "f2p_new_here": sorted(f2p_here - set(f2p_old)),
                 "p2p_removed": sorted(set(p2p_old) - p2p_here),
                 "p2p_removed_status": {t: n.get(t, "missing") for t in sorted(set(p2p_old) - p2p_here)},
-                "oracle_regressions_here": sorted(t for t in set(p2p_old) & p2p_here
-                                                  if o.get(t, "missing") not in P2P_OK),
+                # every test that passes at base on this platform (including tests that only
+                # run here) must still pass with the solution
+                "oracle_regressions_here": sorted(t for t in p2p_here if o.get(t, "missing") not in P2P_OK),
                 "p2p_before": len(p2p_old), "p2p_after": len(p2p_new),
             }
             row["ok"] = not row["f2p_broken_here"] and not row["oracle_regressions_here"]

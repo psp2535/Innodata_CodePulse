@@ -27,7 +27,7 @@ from taskfactory.edits import apply_edits
 from taskfactory.gitrepo import Repo, diff_against_base
 from taskfactory.llm import LLMClient
 from taskfactory.mutation import run_mutation_testing
-from taskfactory.quality import llm_review, static_checks
+from taskfactory.quality import llm_review, static_checks, static_warnings
 from taskfactory.runner import LocalRunner
 from taskfactory.synthesis import sanitize
 from taskfactory.util import Timer, log
@@ -49,6 +49,7 @@ class Evaluation:
     mutation: dict = field(default_factory=dict)
     review: dict = field(default_factory=dict)
     alignment: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     seconds: float = 0.0
 
     def summary(self) -> dict:
@@ -58,6 +59,7 @@ class Evaluation:
             "matrix_runs": self.matrix_runs,
             "mutation_score": self.mutation.get("score"),
             "review_passed": self.review.get("passed"),
+            "warnings": self.warnings,
             "seconds": self.seconds,
         }
 
@@ -192,6 +194,9 @@ class Validator:
 
         # G4 alignment -------------------------------------------------
         ev.alignment = static_checks(cand, package, ev.solution_patch, self.known_text)
+        ev.warnings = static_warnings(package)
+        for w in ev.warnings:
+            log.warning("  %s: %s", slug, w)
         if ev.alignment:
             self._fail(ev, "alignment", ev.alignment)
             return

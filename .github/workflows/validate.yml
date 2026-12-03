@@ -46,6 +46,26 @@ jobs:
           name: evidence-local
           path: evidence/
 
+  replay:
+    # What a judge does: regenerate everything from scratch on Linux with the recorded
+    # model responses (no API key), then run the official Harbor matrix on the result.
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[harbor,dev]"
+      - name: Offline replay of the full pipeline + official Harbor matrix
+        run: python -m taskfactory --llm replay --tasks-dir /tmp/replay/tasks --evidence-dir /tmp/replay/evidence run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-replay
+          path: /tmp/replay/
+
   harbor:
     runs-on: ubuntu-latest
     needs: tasks

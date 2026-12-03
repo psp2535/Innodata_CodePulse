@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import os
 import shutil
 from pathlib import Path
 
@@ -35,6 +36,14 @@ def _toml_str(s: str) -> str:
 
 def _toml_list(items: list[str]) -> str:
     return "[" + ", ".join(_toml_str(i) for i in items) + "]"
+
+
+def _build_date() -> str:
+    """Build date; honours SOURCE_DATE_EPOCH (reproducible-builds convention) for replays."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return _dt.datetime.fromtimestamp(int(epoch), _dt.timezone.utc).date().isoformat()
+    return _dt.date.today().isoformat()
 
 
 def task_dir_for(cfg: Config, slug: str) -> Path:
@@ -89,7 +98,7 @@ def render_task_toml(cfg: Config, cand: dict, result: dict) -> str:
         f"mutation_score = {m['mutation']['score'] if m['mutation']['score'] is not None else 0.0}",
         f"generator = {_toml_str('click-task-factory ' + __version__)}",
         f"generator_model = {_toml_str(m.get('model', ''))}",
-        f"created = {_toml_str(_dt.date.today().isoformat())}",
+        f"created = {_toml_str(_build_date())}",
         "",
         "[verifier]",
         f"timeout_sec = {float(cfg.env.verifier_timeout_sec)}",

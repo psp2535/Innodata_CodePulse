@@ -227,3 +227,31 @@ vocabulary, not titles.
   robustness against tag removal. pytest is pinned exactly.
 * **The model reviewer is advisory.** Only its blocking criteria gate a task; all
   verdicts are kept in `evidence/tasks/<slug>/review.json`.
+
+## 9. Evaluation-platform calibration and CI evidence
+
+pytest node ids can depend on the platform. Windows-only tests are skipped on Linux,
+and parametrize values may embed `os.sep` or `os.pathsep`. The sample tasks were generated
+on Windows but are graded by Harbor on Linux, so the factory calibrates them on the
+evaluation platform:
+
+1. `python -m taskfactory calibrate` (run in CI on Linux) re-derives the lists from fresh
+   nop/oracle runs and reports the differences. It never rewrites a task whose feature
+   tests or solution misbehave there.
+2. `python -m taskfactory calibrate --from evidence/linux_calibration.json` applies the result:
+   * it drops pass_to_pass ids that don't pass at base on Linux;
+   * it renames a fail_to_pass id only when the same test function has the same number of
+     Linux ids that fail on base and pass with the solution;
+   * it records `calibrated_platform` in `task.toml`.
+3. CI publishes its Linux verify, calibration and official Harbor results as public
+   annotations (job logs need admin rights). `python -m taskfactory ci-evidence --run <id>`
+   imports them into `evidence/`.
+
+In the sample run, Linux calibration removed 27 Windows-only regression ids per task and
+renamed one feature id. GitHub Actions run 47093440068 then gave Harbor nop **0.0** and
+oracle **1.0** for all five tasks.
+
+Reproduction: `python -m taskfactory --llm replay run`, followed by
+`calibrate --from evidence/linux_calibration.json`, rebuilds the committed packages
+byte for byte on the generation platform. Set `SOURCE_DATE_EPOCH` so the `created` date
+matches. On Linux, `run` derives the Linux lists natively.

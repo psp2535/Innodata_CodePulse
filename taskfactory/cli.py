@@ -75,16 +75,37 @@ def main(argv: list[str] | None = None) -> int:
 
             f.prepare()
             f.build(args.target)
-            f.verify_all()
+            verified = {r["task"]: r for r in f.verify_all()}
             f.compliance_all()
             if harbor.harbor_exe():
                 f.lint_all()  # static, no Docker needed
+            harbor_rows = []
             if harbor.harbor_exe() and harbor.docker_ok():
-                f.harbor_validate()
+                harbor_rows = f.harbor_validate()
             else:
                 log.warning("Docker/Harbor not available: skipped the official Harbor matrix "
                             "(run `python -m taskfactory harbor` on a machine with Docker)")
             print(f.report())
+            from taskfactory.util import read_json
+
+            ledger = read_json(cfg.evidence_dir / "ledger.json", [])
+            target = args.target or cfg.factory.target_tasks
+            ok = len(ledger) >= target and all(v["passed"] for v in verified.values()) and all(
+                r["passed"] for r in harbor_rows)
+            if on_ci:  # publish the end-to-end result (job logs are not public)
+                for e in ledger:
+                    v = verified.get(e["slug"], {})
+                    annotate("replay", e["slug"], {"accepted": True, "category": e["category"], "f2p": e["f2p"],
+                                                   "p2p": e["p2p"], "mutation_score": e["mutation_score"],
+                                                   "attempts": e["attempts"], "nop": v.get("nop"),
+                                                   "oracle": v.get("oracle"), "platform": platform.platform()},
+                             bool(v.get("passed")), f"accepted f2p={e['f2p']} nop={v.get('nop')} oracle={v.get('oracle')}")
+                for r in harbor_rows:
+                    annotate("replay-harbor", r["task"], r, r["passed"],
+                             f"nop={r['nop_reward']} oracle={r['oracle_reward']}")
+            log.info("run complete: %d/%d tasks accepted, verify ok=%s, harbor ok=%s", len(ledger), target,
+                     all(v["passed"] for v in verified.values()), all(r["passed"] for r in harbor_rows))
+            return 0 if ok else 1
         elif args.cmd == "verify":
             res = f.verify_all()
             f.report()
@@ -110,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
             data = fetch_run(args.repo, args.run)
             write_json(cfg.evidence_dir / "ci_run.json", data["run"])
             names = {"verify": "ci_linux_verify.json", "calibrate": "ci_linux_calibration.json",
-                     "harbor": "harbor_validation.json"}
+                     "harbor": "harbor_validation.json", "replay": "ci_linux_replay.json",
+                     "replay-harbor": "ci_linux_replay_harbor.json"}
             for kind, rows in data["results"].items():
                 if kind in names:
                     write_json(cfg.evidence_dir / names[kind], rows)

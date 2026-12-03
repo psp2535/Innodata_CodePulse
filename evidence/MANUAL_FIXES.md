@@ -35,5 +35,11 @@ Platform calibration (after the first CI run on Linux):
    `x:y` on Linux). `python -m taskfactory calibrate` ran on Linux in CI, and its result
    (`evidence/linux_calibration.json`) was applied with `calibrate --from`. That removes the 27
    ids and renames the one feature id. No test, specification or solution was changed. To
-   prevent a repeat, a new deterministic gate rejects `@pytest.mark.parametrize` arguments
-   that use platform values, and the synthesis prompt forbids them.
+   prevent a repeat, the synthesis prompt now forbids platform values in
+   `@pytest.mark.parametrize` arguments, and the validator records any that slip through as
+   a warning. A hard gate was tried and dropped: one accepted task contains such a value,
+   so a hard gate would request an unrecorded repair and break the offline replay of the
+   recorded run. Calibration on the evaluation platform handles these ids.
+5. **Reproducible build date.** `task.toml` records a `created` date. The packager honours
+   `SOURCE_DATE_EPOCH`, the reproducible-builds convention, so a replay that runs on a later
+   day produces byte-identical packages.

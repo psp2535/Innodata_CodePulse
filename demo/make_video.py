@@ -4,8 +4,8 @@ Inputs (all real):
   demo/build/captures.json      terminal sessions recorded by demo/capture.py
   demo/build/shots/*.png        screenshots of the public GitHub repo / Actions run
   evidence/*, tasks/*           the committed evidence and task packages
-Narration uses the offline Windows SAPI voices (System.Speech); frames are drawn with
-Pillow and encoded with ffmpeg (imageio-ffmpeg's bundled binary or ffmpeg on PATH).
+Narration uses offline Windows WinRT voices (default: Microsoft Ravi, Indian English male;
+choose with --voice="Microsoft Heera" etc.); frames are drawn with Pillow and encoded with ffmpeg.
 
     python demo/capture.py && python demo/make_video.py
 """
@@ -32,7 +32,7 @@ TASKS = ROOT / "tasks" / "click-8.5.1"
 EV = ROOT / "evidence"
 
 W, H, FPS = 1920, 1080, 10
-VOICE = "Microsoft Zira Desktop"
+VOICE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--voice=")), "Microsoft Ravi")
 
 BG = (13, 17, 23)
 PANEL = (22, 27, 34)
@@ -584,22 +584,32 @@ SCENES = [
 
 
 # ---------------------------------------------------------------------------
-# narration (Windows SAPI, offline)
+# narration (Windows WinRT speech synthesis, offline)
 # ---------------------------------------------------------------------------
+# WinRT (Windows.Media.SpeechSynthesis) exposes every installed OneCore voice, including
+# the en-IN voices Microsoft Ravi (male) and Microsoft Heera (female), which the older
+# System.Speech API does not list.  Choose with --voice "Microsoft Ravi" (default).
 PS_TTS = r"""
 param([string]$JsonPath, [string]$OutDir, [string]$Voice)
-Add-Type -AssemblyName System.Speech
-$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$s.SelectVoice($Voice)
-$s.Rate = 0
-$fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(24000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
+function Await($op, [type]$t) { $task = $asTaskGeneric.MakeGenericMethod($t).Invoke($null, @($op)); $task.Wait(-1) | Out-Null; $task.Result }
+[Windows.Media.SpeechSynthesis.SpeechSynthesizer,Windows.Media.SpeechSynthesis,ContentType=WindowsRuntime] | Out-Null
+[Windows.Storage.Streams.DataReader,Windows.Storage.Streams,ContentType=WindowsRuntime] | Out-Null
+$synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
+$v = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -eq $Voice } | Select-Object -First 1
+if (-not $v) { throw "voice not installed: $Voice" }
+$synth.Voice = $v
 $items = Get-Content $JsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach ($it in $items) {
   $path = Join-Path $OutDir ($it.id + ".wav")
   if (-not (Test-Path $path)) {
-    $s.SetOutputToWaveFile($path, $fmt)
-    $s.Speak($it.text)
-    $s.SetOutputToNull()
+    $stream = Await ($synth.SynthesizeTextToStreamAsync($it.text)) ([Windows.Media.SpeechSynthesis.SpeechSynthesisStream])
+    $reader = New-Object Windows.Storage.Streams.DataReader($stream.GetInputStreamAt(0))
+    $n = Await ($reader.LoadAsync([uint32]$stream.Size)) ([uint32])
+    $bytes = New-Object byte[] $n
+    $reader.ReadBytes($bytes)
+    [System.IO.File]::WriteAllBytes($path, $bytes)
   }
 }
 """

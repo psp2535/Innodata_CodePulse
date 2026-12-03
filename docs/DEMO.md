@@ -6,7 +6,8 @@ The submitted walkthrough video is generated reproducibly from real material:
 
 ```bash
 python demo/capture.py      # runs the real commands, records their output (evidence goes to a scratch dir)
-python demo/make_video.py   # renders 1080p frames + offline Windows SAPI narration + subtitles -> MP4
+python demo/make_video.py   # 1080p frames + offline narration (Microsoft Ravi, Indian English male) + subtitles -> MP4
+# another installed voice: python demo/make_video.py --voice="Microsoft Heera"
 ```
 
 - Terminal scenes replay output captured from actually running `prepare`, `ideate --llm replay`,

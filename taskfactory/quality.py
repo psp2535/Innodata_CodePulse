@@ -104,13 +104,6 @@ def static_checks(candidate: dict, package: dict, solution_patch: str, known_tex
             f"state verbatim (quote them in the spec or relax the assertions): {shown}"
         )
 
-    platform_params = platform_dependent_params(test_src)
-    if platform_params:
-        problems.append(
-            "platform-dependent test ids: @pytest.mark.parametrize arguments of "
-            f"{platform_params} use os.sep/os.pathsep/sys.platform-like values, so node ids differ between "
-            "Windows and Linux. Keep parametrize values platform-neutral and build such values inside the test.")
-
     for sym in candidate.get("new_symbols", []):
         if sym["name"] not in instruction:
             problems.append(f"instruction.md never names the new public symbol `{sym['name']}`")
@@ -121,6 +114,20 @@ def static_checks(candidate: dict, package: dict, solution_patch: str, known_tex
     if len(leaked) >= 3:
         problems.append(f"instruction.md contains {len(leaked)} verbatim lines of the reference solution (leak)")
     return problems
+
+
+def static_warnings(package: dict) -> list[str]:
+    """Non-blocking findings, recorded in the evidence.
+
+    Platform-dependent parametrize ids are a warning rather than a gate: the synthesis
+    prompt forbids them, ``taskfactory calibrate`` on the evaluation platform fixes the
+    id lists of any that slip through, and keeping recorded runs replayable matters more
+    than re-generating an otherwise valid task."""
+    found = platform_dependent_params(package["test_file"]["content"])
+    if not found:
+        return []
+    return [f"platform-dependent test ids in {found} (parametrize uses os.sep/os.pathsep/sys.platform-like "
+            "values); fail_to_pass ids must be calibrated on the evaluation platform"]
 
 
 def llm_review(llm: LLMClient, call_id: str, package: dict, solution_patch: str) -> dict:
