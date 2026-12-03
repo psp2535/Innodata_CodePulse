@@ -1,8 +1,27 @@
-# Walkthrough demo script (about 6 minutes)
+# Walkthrough demo
 
-A shot list for recording the required end-to-end video. Commands are copy-paste ready.
-Run each one beforehand once so the outputs are known, and record in a terminal with a
-large font.
+## Generated video
+
+The submitted walkthrough video is generated reproducibly from real material:
+
+```bash
+python demo/capture.py      # runs the real commands, records their output (evidence goes to a scratch dir)
+python demo/make_video.py   # renders 1080p frames + offline Windows SAPI narration + subtitles -> MP4
+```
+
+- Terminal scenes replay output captured from actually running `prepare`, `ideate --llm replay`,
+  the unit tests, `check` and `ci-evidence`.
+- The build scene shows the recorded generation log (`evidence/logs/build.log`).
+- The package scenes render the committed task files.
+- The validation scenes are screenshots of the public GitHub Actions run, taken with headless
+  Chrome and saved in `demo/build/shots/`.
+- The output is `demo/build/CodePulse_ClickTaskFactory_demo.mp4`. `python demo/make_video.py --preview`
+  writes one still per scene.
+
+## Shot list for a live recording (about 6 minutes)
+
+Use this list to record the demo by hand instead. Commands are copy-paste ready. Run each one
+once beforehand so you know its output, and record in a terminal with a large font.
 
 ## 0. Intro (20 s)
 "This is our Track 1 task factory for pallets/click. It turns a pinned release into

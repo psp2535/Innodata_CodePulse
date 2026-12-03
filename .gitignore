@@ -8,3 +8,6 @@ venv/
 *.egg-info/
 .pytest_cache/
 .env
+
+# demo video build outputs (frames, audio, mp4)
+demo/build/
