@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-03T13:55:12",
+    "backend": "auto",
+    "calls": 17,
+    "live_calls": 17,
+    "replayed_calls": 0,
+    "input_tokens": 831709,
+    "output_tokens": 262719,
+    "cost_usd": 11.3645,
+    "seconds": 2074.7,
+    "prompt_drift": []
+  }
+]

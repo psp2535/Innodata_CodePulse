@@ -1,0 +1,369 @@
+{
+  "generated": 38,
+  "equivalent_filtered": 6,
+  "evaluated": 32,
+  "killed": 32,
+  "survived": 0,
+  "score": 1.0,
+  "clean_run_ok": true,
+  "by_kind": {
+    "hunk-revert": {
+      "total": 6,
+      "killed": 6
+    },
+    "compare-flip": {
+      "total": 2,
+      "killed": 2
+    },
+    "negate-if": {
+      "total": 10,
+      "killed": 10
+    },
+    "string-corrupt": {
+      "total": 4,
+      "killed": 4
+    },
+    "remove-call": {
+      "total": 1,
+      "killed": 1
+    },
+    "remove-not": {
+      "total": 2,
+      "killed": 2
+    },
+    "return-none": {
+      "total": 4,
+      "killed": 4
+    },
+    "remove-raise": {
+      "total": 1,
+      "killed": 1
+    },
+    "int-change": {
+      "total": 2,
+      "killed": 2
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3014,
+      "description": "reverted changed lines 3014-3014",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3013,3 +3013,2 @@\n         deprecated: bool | str = False,\n-        file_envvar: str | cabc.Sequence[str] | None = None,\n         **attrs: t.Any,\n"
+    },
+    {
+      "id": "M02",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3069,
+      "description": "reverted changed lines 3069-3069",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3068,3 +3068,2 @@\n         self.show_envvar = show_envvar\n-        self.file_envvar = file_envvar\n \n"
+    },
+    {
+      "id": "M03",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3237,
+      "description": "reverted changed lines 3237-3242",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3236,8 +3236,2 @@\n         )\n-\n-        # Only report the opt-in ``*_FILE`` source when it is configured, so the\n-        # info dict of options not using it stays unchanged.\n-        if self.file_envvar is not None:\n-            info_dict[\"file_envvar\"] = self.file_envvar\n-\n         return info_dict\n"
+    },
+    {
+      "id": "M04",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 3240,
+      "description": "self.file_envvar is not None -> self.file_envvar is None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3239,3 +3239,3 @@\n         # info dict of options not using it stays unchanged.\n-        if self.file_envvar is not None:\n+        if (self.file_envvar is None):\n             info_dict[\"file_envvar\"] = self.file_envvar\n"
+    },
+    {
+      "id": "M05",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3240,
+      "description": "if-condition negated: self.file_envvar is not None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3239,3 +3239,3 @@\n         # info dict of options not using it stays unchanged.\n-        if self.file_envvar is not None:\n+        if not (self.file_envvar is not None):\n             info_dict[\"file_envvar\"] = self.file_envvar\n"
+    },
+    {
+      "id": "M06",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3241,
+      "description": "string 'file_envvar' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_attribute_and_info_dict",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3240,3 +3240,3 @@\n         if self.file_envvar is not None:\n-            info_dict[\"file_envvar\"] = self.file_envvar\n+            info_dict['file_#MUT#envvar'] = self.file_envvar\n \n"
+    },
+    {
+      "id": "M07",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3433,
+      "description": "reverted changed lines 3433-3439",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3432,9 +3432,2 @@\n             )\n-        if self.show_envvar:\n-            file_envvars = self._file_envvar_names()\n-\n-            if file_envvars:\n-                extra_items.append(\n-                    _(\"file env var: {var}\").format(var=\", \".join(file_envvars))\n-                )\n         if \"default\" in extra:\n"
+    },
+    {
+      "id": "M08",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3433,
+      "description": "if-condition negated: self.show_envvar",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3432,3 +3432,3 @@\n             )\n-        if self.show_envvar:\n+        if not (self.show_envvar):\n             file_envvars = self._file_envvar_names()\n"
+    },
+    {
+      "id": "M09",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3436,
+      "description": "if-condition negated: file_envvars",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3435,3 +3435,3 @@\n \n-            if file_envvars:\n+            if not (file_envvars):\n                 extra_items.append(\n"
+    },
+    {
+      "id": "M10",
+      "kind": "remove-call",
+      "path": "src/click/core.py",
+      "line": 3437,
+      "description": "removed call extra_items.append(_('file env var: {var}').format",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3436,5 +3436,3 @@\n             if file_envvars:\n-                extra_items.append(\n-                    _(\"file env var: {var}\").format(var=\", \".join(file_envvars))\n-                )\n+                pass\n         if \"default\" in extra:\n"
+    },
+    {
+      "id": "M11",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3438,
+      "description": "string 'file env var: {var}' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3437,3 +3437,3 @@\n                 extra_items.append(\n-                    _(\"file env var: {var}\").format(var=\", \".join(file_envvars))\n+                    _('file env #MUT#var: {var}').format(var=\", \".join(file_envvars))\n                 )\n"
+    },
+    {
+      "id": "M12",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3609,
+      "description": "reverted changed lines 3609-3666",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3608,60 +3608,2 @@\n \n-    def _file_envvar_names(self) -> tuple[str, ...]:\n-        \"\"\"Return the configured :attr:`file_envvar` names as a tuple.\"\"\"\n-        if not self.file_envvar:\n-            return ()\n-\n-        if isinstance(self.file_envvar, str):\n-            return (self.file_envvar,)\n-\n-        return tuple(str(name) for name in self.file_envvar)\n-\n-    def _read_file_envvar(self, ctx: Context) -> str | None:\n-        \"\"\"Read the value from the file named by the first set and non-empty\n-        environment variable listed in :attr:`file_envvar`.\n-\n-        The file is decoded as UTF-8 and exactly one trailing line ending (LF or\n-        CRLF) is removed. Returns ``None`` if no variable is set.\n-\n-        :raises BadParameter: if the file cannot be read or decoded.\n-\n-        .. versionadded:: 8.6.0\n-\n-        :meta private:\n-        \"\"\"\n-        for envvar in self._file_envvar_names():\n-            path = os.environ.get(envvar)\n-\n-            # An empty value is interpreted as an unset environment variable.\n-            if not path:\n-                continue\n-\n-            try:\n-                # ``newline=\"\"`` keeps line endings untranslated, so only the\n-                # final one is removed below.\n-                with open(path, encoding=\"utf-8\", newline=\"\") as f:\n-                    content = f.read()\n-            except (OSError, UnicodeDecodeError) as e:\n-                # Never fail during resilient pars"
+    },
+    {
+      "id": "M13",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3611,
+      "description": "if-condition negated: not self.file_envvar",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3610,3 +3610,3 @@\n         \"\"\"Return the configured :attr:`file_envvar` names as a tuple.\"\"\"\n-        if not self.file_envvar:\n+        if not (not self.file_envvar):\n             return ()\n"
+    },
+    {
+      "id": "M14",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 3611,
+      "description": "removed `not` in not self.file_envvar",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3610,3 +3610,3 @@\n         \"\"\"Return the configured :attr:`file_envvar` names as a tuple.\"\"\"\n-        if not self.file_envvar:\n+        if (self.file_envvar):\n             return ()\n"
+    },
+    {
+      "id": "M15",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 3612,
+      "description": "return () -> return None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3611,3 +3611,3 @@\n         if not self.file_envvar:\n-            return ()\n+            return None\n \n"
+    },
+    {
+      "id": "M16",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3614,
+      "description": "if-condition negated: isinstance(self.file_envvar, str)",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3613,3 +3613,3 @@\n \n-        if isinstance(self.file_envvar, str):\n+        if not (isinstance(self.file_envvar, str)):\n             return (self.file_envvar,)\n"
+    },
+    {
+      "id": "M17",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 3615,
+      "description": "return (self.file_envvar,) -> return None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3614,3 +3614,3 @@\n         if isinstance(self.file_envvar, str):\n-            return (self.file_envvar,)\n+            return None\n \n"
+    },
+    {
+      "id": "M18",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 3617,
+      "description": "return tuple((str(name) for name in self.file_envvar)) -> return None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_sequence_uses_first_set_nonempty[unset-b-value]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3616,3 +3616,3 @@\n \n-        return tuple(str(name) for name in self.file_envvar)\n+        return None\n \n"
+    },
+    {
+      "id": "M19",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3636,
+      "description": "if-condition negated: not path",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3635,3 +3635,3 @@\n             # An empty value is interpreted as an unset environment variable.\n-            if not path:\n+            if not (not path):\n                 continue\n"
+    },
+    {
+      "id": "M20",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 3636,
+      "description": "removed `not` in not path",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3635,3 +3635,3 @@\n             # An empty value is interpreted as an unset environment variable.\n-            if not path:\n+            if (path):\n                 continue\n"
+    },
+    {
+      "id": "M21",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3642,
+      "description": "string 'utf-8' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3641,3 +3641,3 @@\n                 # final one is removed below.\n-                with open(path, encoding=\"utf-8\", newline=\"\") as f:\n+                with open(path, encoding='ut#MUT#f-8', newline=\"\") as f:\n                     content = f.read()\n"
+    },
+    {
+      "id": "M22",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3646,
+      "description": "if-condition negated: ctx.resilient_parsing",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_unreadable_file_error[missing]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3645,3 +3645,3 @@\n                 # Never fail during resilient parsing (shell completion).\n-                if ctx.resilient_parsing:\n+                if not (ctx.resilient_parsing):\n                     return None\n"
+    },
+    {
+      "id": "M23",
+      "kind": "remove-raise",
+      "path": "src/click/core.py",
+      "line": 3649,
+      "description": "removed raise BadParameter(_(\"Could not read file '{path}' named",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_unreadable_file_error[missing]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3648,10 +3648,3 @@\n \n-                raise BadParameter(\n-                    _(\n-                        \"Could not read file '{path}' named by environment\"\n-                        \" variable '{name}'.\"\n-                    ).format(path=path, name=envvar),\n-                    ctx=ctx,\n-                    param=self,\n-                ) from e\n+                pass\n \n"
+    },
+    {
+      "id": "M24",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3651,
+      "description": "string \"Could not read file '{path}' n\" corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_unreadable_file_error[missing]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3650,4 +3650,3 @@\n                     _(\n-                        \"Could not read file '{path}' named by environment\"\n-                        \" variable '{name}'.\"\n+                        \"Could not read file '{path}' named#MUT# by environment variable '{name}'.\"\n                     ).format(path=path, name=envvar),\n"
+    },
+    {
+      "id": "M25",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3658,
+      "description": "if-condition negated: content.endswith('\\r\\n')",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3657,3 +3657,3 @@\n \n-            if content.endswith(\"\\r\\n\"):\n+            if not (content.endswith('\\r\\n')):\n                 content = content[:-2]\n"
+    },
+    {
+      "id": "M26",
+      "kind": "int-change",
+      "path": "src/click/core.py",
+      "line": 3659,
+      "description": "2 -> 3",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[abc\\r\\n-abc]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3658,3 +3658,3 @@\n             if content.endswith(\"\\r\\n\"):\n-                content = content[:-2]\n+                content = content[:-3]\n             elif content.endswith(\"\\n\"):\n"
+    },
+    {
+      "id": "M27",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3660,
+      "description": "if-condition negated: content.endswith('\\n')",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3659,3 +3659,3 @@\n                 content = content[:-2]\n-            elif content.endswith(\"\\n\"):\n+            elif not (content.endswith('\\n')):\n                 content = content[:-1]\n"
+    },
+    {
+      "id": "M28",
+      "kind": "int-change",
+      "path": "src/click/core.py",
+      "line": 3661,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3660,3 +3660,3 @@\n             elif content.endswith(\"\\n\"):\n-                content = content[:-1]\n+                content = content[:-2]\n \n"
+    },
+    {
+      "id": "M29",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 3663,
+      "description": "return content -> return None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3662,3 +3662,3 @@\n \n-            return content\n+            return None\n \n"
+    },
+    {
+      "id": "M30",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3687,
+      "description": "reverted changed lines 3687-3690",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3687,6 +3687,2 @@\n \n-        # The ``*_FILE`` source sits right below regular environment variables.\n-        if rv is None:\n-            rv = self._read_file_envvar(ctx)\n-\n         # Absent environment variable or an empty string is interpreted as unset.\n"
+    },
+    {
+      "id": "M31",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 3689,
+      "description": "rv is None -> rv is not None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3688,3 +3688,3 @@\n         # The ``*_FILE`` source sits right below regular environment variables.\n-        if rv is None:\n+        if (rv is not None):\n             rv = self._read_file_envvar(ctx)\n"
+    },
+    {
+      "id": "M32",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3689,
+      "description": "if-condition negated: rv is None",
+      "killed": true,
+      "killed_by": "tests/test_option_file_envvar.py::test_reads_value_from_file",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3688,3 +3688,3 @@\n         # The ``*_FILE`` source sits right below regular environment variables.\n-        if rv is None:\n+        if not (rv is None):\n             rv = self._read_file_envvar(ctx)\n"
+    }
+  ]
+}

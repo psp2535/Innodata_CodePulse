@@ -1,0 +1,194 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..3a902a4 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,14 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `file_envvar` parameter to {class}`Option`, following the Docker and
++  Kubernetes `*_FILE` secrets convention. If the named environment variable is
++  set, the option's value is read from the file it points to (UTF-8, one trailing
++  newline removed). It takes precedence over `default_map` but not over `envvar`,
++  is reported as `ParameterSource.ENVIRONMENT`, prevents prompting, and is shown
++  in help as `file env var: NAME` with `show_envvar=True`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0ae02ba 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2932,8 +2932,19 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param file_envvar: Environment variable(s) naming a file to read the
++        value from, following the ``*_FILE`` secrets convention used by
++        Docker and Kubernetes. This can be a string or a sequence of
++        strings, in which case the first set and non-empty variable is
++        used. The file is read as UTF-8 and one trailing line ending is
++        removed. It is consulted after :attr:`envvar` and before
++        :attr:`Context.default_map`. It is never derived from
++        :attr:`Context.auto_envvar_prefix`.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``file_envvar`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +2990,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    file_envvar: str | cabc.Sequence[str] | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3011,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        file_envvar: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3066,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.file_envvar = file_envvar
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3199,6 +3213,9 @@ class Option(Parameter):
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
++        .. versionchanged:: 8.6.0
++            Includes ``file_envvar`` when it is set.
++
+         .. versionchanged:: 8.5.0
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+             for unset boolean-flag defaults, ``True`` for unset boolean-flag activation
+@@ -3217,6 +3234,12 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        # Only report the opt-in ``*_FILE`` source when it is configured, so the
++        # info dict of options not using it stays unchanged.
++        if self.file_envvar is not None:
++            info_dict["file_envvar"] = self.file_envvar
++
+         return info_dict
+ 
+     def get_default(
+@@ -3407,6 +3430,13 @@ class Option(Parameter):
+             extra_items.append(
+                 _("env var: {var}").format(var=", ".join(extra["envvars"]))
+             )
++        if self.show_envvar:
++            file_envvars = self._file_envvar_names()
++
++            if file_envvars:
++                extra_items.append(
++                    _("file env var: {var}").format(var=", ".join(file_envvars))
++                )
+         if "default" in extra:
+             extra_items.append(_("default: {default}").format(default=extra["default"]))
+         if "range" in extra:
+@@ -3576,10 +3606,71 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _file_envvar_names(self) -> tuple[str, ...]:
++        """Return the configured :attr:`file_envvar` names as a tuple."""
++        if not self.file_envvar:
++            return ()
++
++        if isinstance(self.file_envvar, str):
++            return (self.file_envvar,)
++
++        return tuple(str(name) for name in self.file_envvar)
++
++    def _read_file_envvar(self, ctx: Context) -> str | None:
++        """Read the value from the file named by the first set and non-empty
++        environment variable listed in :attr:`file_envvar`.
++
++        The file is decoded as UTF-8 and exactly one trailing line ending (LF or
++        CRLF) is removed. Returns ``None`` if no variable is set.
++
++        :raises BadParameter: if the file cannot be read or decoded.
++
++        .. versionadded:: 8.6.0
++
++        :meta private:
++        """
++        for envvar in self._file_envvar_names():
++            path = os.environ.get(envvar)
++
++            # An empty value is interpreted as an unset environment variable.
++            if not path:
++                continue
++
++            try:
++                # ``newline=""`` keeps line endings untranslated, so only the
++                # final one is removed below.
++                with open(path, encoding="utf-8", newline="") as f:
++                    content = f.read()
++            except (OSError, UnicodeDecodeError) as e:
++                # Never fail during resilient parsing (shell completion).
++                if ctx.resilient_parsing:
++                    return None
++
++                raise BadParameter(
++                    _(
++                        "Could not read file '{path}' named by environment"
++                        " variable '{name}'."
++                    ).format(path=path, name=envvar),
++                    ctx=ctx,
++                    param=self,
++                ) from e
++
++            if content.endswith("\r\n"):
++                content = content[:-2]
++            elif content.endswith("\n"):
++                content = content[:-1]
++
++            return content
++
++        return None
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.
+ 
++        If no environment variable provides a value, the content of the file named
++        by :attr:`file_envvar` is used instead and processed the same way.
++
+         But in the case of non-boolean flags, the value is analyzed to determine if the
+         flag is activated or not, and returns a boolean of its activation, or the
+         :attr:`flag_value` if the latter is set.
+@@ -3587,10 +3678,17 @@ class Option(Parameter):
+         This method also takes care of repeated options (i.e. options with
+         :attr:`multiple` set to ``True``).
+ 
++        .. versionchanged:: 8.6.0
++            Falls back on the file named by :attr:`file_envvar`.
++
+         :meta private:
+         """
+         rv = self.resolve_envvar_value(ctx)
+ 
++        # The ``*_FILE`` source sits right below regular environment variables.
++        if rv is None:
++            rv = self._read_file_envvar(ctx)
++
+         # Absent environment variable or an empty string is interpreted as unset.
+         if rv is None:
+             return None

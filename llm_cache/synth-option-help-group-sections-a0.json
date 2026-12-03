@@ -1,0 +1,133 @@
+{
+  "call_id": "synth-option-help-group-sections-a0",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_hash": "4587d451cc74bc2d8d6adb401c63f6b69f433238ae4d9e3bb85792d8d7026311",
+  "prompt_chars": 165732,
+  "meta": {
+    "input_tokens": 56801,
+    "output_tokens": 15928,
+    "cost_usd": 0.765,
+    "session_id": "e67b8490-5e51-4be9-a150-5e06fc5626c3",
+    "seconds": 126.9
+  },
+  "response": {
+    "instruction_md": "# Group options under custom help-page headings\n\n**Background**\n\nCommands with dozens of options (network settings, output formatting, authentication, ...) currently render one long `Options:` list on the help page, which is hard to scan. Users coming from `argparse` expect \"argument groups\", and today the only way to get them in Click is to override `Command.format_options` or install a third-party package such as `click-option-group`. This feature adds a small, opt-in, presentation-only way to list related options under their own help section.\n\n## Requirements\n\n1. `click.Option` must accept a new keyword argument `help_group: str | None = None`. The value must be stored on the instance as `Option.help_group`. With the default it is `None`. The argument must also work through the `@click.option(...)` decorator, which passes keyword arguments through to `Option`.\n2. Passing an empty string (`help_group=\"\"`) must raise `ValueError` with exactly this message: `'help_group' must be a non-empty string or None.`\n3. Options whose `help_group` is `None`, plus the automatic help option (for example `--help`), must stay in the existing `Options` section. That section keeps its current heading (`Options:`), position and formatting.\n4. Each distinct non-`None` `help_group` value must become its own help section. The heading is the group string, formatted like every other section heading: the text followed by a colon with no indentation (for example `Network:`), and rows indented the same way as in `Options:`. These sections must come right after the `Options` section, before the epilog. They are ordered by each group's first appearance in the command's parameter order (`Command.get_params(ctx)`). Within a section, options keep their declaration order.\n5. Each section, including `Options`, must be laid out on its own. The width of the left column is computed only from the rows in that section, so one very long option name in one group does not change the padding in another section.\n6. Hidden options (`hidden=True`, whose help record is `None`) must not be listed. A group with no visible option must not produce a section, not even an empty heading. If every user option is grouped, the `Options` section still lists the help option. The `Options` section is left out only when it would have no rows at all (for example, every option is grouped and `add_help_option=False`).\n7. For a `click.Group`, the `Commands` section must still come after all option sections, including the group sections. The `Positional arguments` section is unchanged and keeps its current place before `Options`.\n8. `help_group` only affects help output. Parsing, values passed to the callback, and other option behaviour do not change.\n9. If no option uses `help_group`, help output must be byte-for-byte identical to the current output, for both commands and groups.\n10. `Option.to_info_dict()` (and therefore `Context.to_info_dict()`) must include a `\"help_group\"` key whose value is the option's `help_group` (`None` when not set).\n\n## Public API\n\n- `click.Option(param_decls=None, ..., help_group: str | None = None, **attrs)`\n- `@click.option(*param_decls, help_group=..., ...)`\n- Attribute `Option.help_group: str | None`\n- `Option.to_info_dict()[\"help_group\"]`\n\n## Examples\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--verbose\", is_flag=True, help=\"Be loud.\")\n@click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n@click.option(\"--port\", type=int, help=\"Server port.\", help_group=\"Network\")\n@click.option(\"--token\", help=\"API token.\", help_group=\"Auth\")\ndef cli(verbose, host, port, token):\n    pass\n```\n\n`cli --help` prints:\n\n```\nUsage: cli [OPTIONS]\n\nOptions:\n  --verbose  Be loud.\n  --help     Show this message and exit.\n\nNetwork:\n  --host TEXT     Server host.\n  --port INTEGER  Server port.\n\nAuth:\n  --token TEXT  API token.\n```\n\nEach section's left column is padded on its own. `Network` and `Auth` come after `Options`, in order of first appearance.\n\n```python\nclick.Option([\"--x\"], help_group=\"\")\n# ValueError: 'help_group' must be a non-empty string or None.\n```\n\n## Compatibility\n\n`help_group` defaults to `None`. Commands and groups that don't use it must produce exactly the same help output as before. No existing public signature changes except for the new optional keyword argument.\n",
+    "edits": [
+      {
+        "path": "src/click/core.py",
+        "search": "    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes all the options into the formatter if they exist.\"\"\"\n        opts = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and not isinstance(param, Argument):\n                opts.append(rv)\n\n        if opts:\n            with formatter.section(_(\"Options\")):\n                formatter.write_dl(opts)",
+        "replace": "    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes all the options into the formatter if they exist.\n\n        Options without a :attr:`Option.help_group` are listed in the\n        ``Options`` section. Each distinct help group is then written as\n        its own section, headed by the group name, in order of first\n        appearance. Hidden options are skipped and empty sections are\n        omitted.\n\n        .. versionchanged:: 8.6.0\n            Options with a ``help_group`` are listed in their own sections\n            after the ``Options`` section.\n        \"\"\"\n        opts: list[tuple[str, str]] = []\n        groups: dict[str, list[tuple[str, str]]] = {}\n\n        for param in self.get_params(ctx):\n            if isinstance(param, Argument):\n                continue\n\n            help_group: str | None = getattr(param, \"help_group\", None)\n\n            if help_group is None:\n                rows = opts\n            else:\n                rows = groups.setdefault(help_group, [])\n\n            rv = param.get_help_record(ctx)\n\n            if rv is not None:\n                rows.append(rv)\n\n        if opts:\n            with formatter.section(_(\"Options\")):\n                formatter.write_dl(opts)\n\n        for heading, group_rows in groups.items():\n            if group_rows:\n                with formatter.section(heading):\n                    formatter.write_dl(group_rows)"
+      },
+      {
+        "path": "src/click/core.py",
+        "search": "    :param help: the help string.\n    :param hidden: hide this option from help outputs.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n\n    .. versionchanged:: 8.4.0",
+        "replace": "    :param help: the help string.\n    :param hidden: hide this option from help outputs.\n    :param help_group: If set, the option is listed in the help page under\n        its own section with this heading, instead of the ``Options``\n        section. Options sharing the same value share a section. Must be a\n        non-empty string or ``None``.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n\n    .. versionchanged:: 8.6.0\n        Added the ``help_group`` parameter.\n\n    .. versionchanged:: 8.4.0"
+      },
+      {
+        "path": "src/click/core.py",
+        "search": "    show_default: bool | str | None\n    show_choices: bool\n    show_envvar: bool\n\n    def __init__(",
+        "replace": "    show_default: bool | str | None\n    show_choices: bool\n    show_envvar: bool\n    help_group: str | None\n\n    def __init__("
+      },
+      {
+        "path": "src/click/core.py",
+        "search": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )",
+        "replace": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        help_group: str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\n\n        if help_group is not None and not help_group:\n            raise ValueError(\"'help_group' must be a non-empty string or None.\")\n\n        #: The heading of the help section this option is listed under, or\n        #: ``None`` to list it in the ``Options`` section.\n        #:\n        #: .. versionadded:: 8.6.0\n        self.help_group = help_group"
+      },
+      {
+        "path": "src/click/core.py",
+        "search": "    def to_info_dict(self) -> dict[str, t.Any]:\n        \"\"\"\n        .. versionchanged:: 8.5.0\n            ``default`` and ``flag_value`` reflect the auto-derived values",
+        "replace": "    def to_info_dict(self) -> dict[str, t.Any]:\n        \"\"\"\n        .. versionchanged:: 8.6.0\n            Includes ``help_group``.\n\n        .. versionchanged:: 8.5.0\n            ``default`` and ``flag_value`` reflect the auto-derived values"
+      },
+      {
+        "path": "src/click/core.py",
+        "search": "            count=self.count,\n            hidden=self.hidden,\n        )\n        return info_dict",
+        "replace": "            count=self.count,\n            hidden=self.hidden,\n            help_group=self.help_group,\n        )\n        return info_dict"
+      },
+      {
+        "path": "CHANGES.md",
+        "search": "## Version 8.5.1\n\nReleased 2026-11-09\n",
+        "replace": "## Version 8.6.0\n\nUnreleased\n\n- Add the `help_group` parameter to {class}`Option`. Options sharing a\n  `help_group` are listed in the help page under their own section with that\n  heading, after the `Options` section. Help output is unchanged when it is not\n  used. {meth}`Option.to_info_dict` reports `help_group`.\n\n## Version 8.5.1\n\nReleased 2026-11-09\n"
+      }
+    ],
+    "new_files": [],
+    "test_file": {
+      "name": "test_option_help_group.py",
+      "content": "import pytest\n\nimport click\n\n\ndef _sections(output):\n    \"\"\"Split help output into a list of (heading, indented lines).\"\"\"\n    sections = []\n    for line in output.splitlines():\n        if line and not line[0].isspace() and line.endswith(\":\"):\n            sections.append((line[:-1], []))\n        elif sections and line.startswith(\"  \"):\n            sections[-1][1].append(line)\n    return sections\n\n\ndef _headings(output):\n    return [heading for heading, _ in _sections(output)]\n\n\ndef _names(output, heading):\n    for name, lines in _sections(output):\n        if name == heading:\n            return [line.split()[0] for line in lines]\n    raise AssertionError(f\"section {heading!r} not found in:\\n{output}\")\n\n\n# --- Construction and validation -----------------------------------------\n\n\ndef test_help_group_defaults_to_none_and_is_stored():\n    \"\"\"Req 1: Option accepts help_group, defaults to None, stores it.\"\"\"\n    assert click.Option([\"--x\"]).help_group is None\n    assert click.Option([\"--x\"], help_group=\"Network\").help_group == \"Network\"\n\n\ndef test_help_group_through_decorator():\n    \"\"\"Req 1: @click.option forwards help_group to the Option.\"\"\"\n\n    @click.command()\n    @click.option(\"--host\", help_group=\"Network\")\n    @click.option(\"--name\")\n    def cli(host, name):\n        pass\n\n    by_name = {p.name: p for p in cli.params}\n    assert by_name[\"host\"].help_group == \"Network\"\n    assert by_name[\"name\"].help_group is None\n\n\ndef test_empty_help_group_raises():\n    \"\"\"Req 2: an empty help_group raises ValueError with the exact message.\"\"\"\n    message = \"'help_group' must be a non-empty string or None.\"\n\n    with pytest.raises(ValueError) as exc_info:\n        click.Option([\"--x\"], help_group=\"\")\n\n    assert str(exc_info.value) == message\n\n    with pytest.raises(ValueError, match=\"non-empty string or None\"):\n\n        @click.option(\"--y\", help_group=\"\")\n        def f(y):\n            pass\n\n\n# --- Section layout ------------------------------------------------------\n\n\ndef test_grouped_options_get_own_section(runner):\n    \"\"\"Req 3, 4: grouped options leave Options and appear under their heading.\"\"\"\n\n    @click.command()\n    @click.option(\"--verbose\", is_flag=True, help=\"Be loud.\")\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    @click.option(\"--port\", type=int, help=\"Server port.\", help_group=\"Network\")\n    def cli(verbose, host, port):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert _headings(result.output) == [\"Options\", \"Network\"]\n    assert _names(result.output, \"Options\") == [\"--verbose\", \"--help\"]\n    assert _names(result.output, \"Network\") == [\"--host\", \"--port\"]\n    assert \"\\nNetwork:\\n\" in result.output\n\n\ndef test_sections_ordered_by_first_appearance(runner):\n    \"\"\"Req 4: sections ordered by first appearance; declaration order inside.\"\"\"\n\n    @click.command()\n    @click.option(\"--a\", help=\"A.\", help_group=\"Zeta\")\n    @click.option(\"--b\", help=\"B.\", help_group=\"Alpha\")\n    @click.option(\"--c\", help=\"C.\")\n    @click.option(\"--d\", help=\"D.\", help_group=\"Zeta\")\n    @click.option(\"--e\", help=\"E.\", help_group=\"Alpha\")\n    def cli(a, b, c, d, e):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert _headings(result.output) == [\"Options\", \"Zeta\", \"Alpha\"]\n    assert _names(result.output, \"Options\") == [\"--c\", \"--help\"]\n    assert _names(result.output, \"Zeta\") == [\"--a\", \"--d\"]\n    assert _names(result.output, \"Alpha\") == [\"--b\", \"--e\"]\n\n\ndef test_group_sections_come_before_epilog(runner):\n    \"\"\"Req 4: group sections are written right after Options, before epilog.\"\"\"\n\n    @click.command(epilog=\"THE-EPILOG\")\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    def cli(host):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    out = result.output\n    assert out.index(\"Options:\") < out.index(\"Network:\") < out.index(\"THE-EPILOG\")\n\n\ndef test_column_widths_are_per_section(runner):\n    \"\"\"Req 5: each section computes its own column width.\"\"\"\n\n    @click.command()\n    @click.option(\"--x\", help=\"X help.\")\n    @click.option(\"--very-long-option-name\", help=\"Long help.\", help_group=\"Adv\")\n    def cli(x, very_long_option_name):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    lines = result.output.splitlines()\n    assert \"  --x TEXT  X help.\" in lines\n    assert \"  --help    Show this message and exit.\" in lines\n    assert \"  --very-long-option-name TEXT  Long help.\" in lines\n\n\n# --- Hidden options and empty sections -----------------------------------\n\n\ndef test_hidden_grouped_option_not_listed(runner):\n    \"\"\"Req 6: hidden options are skipped inside a group section.\"\"\"\n\n    @click.command()\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    @click.option(\"--secret-port\", hidden=True, help_group=\"Network\")\n    def cli(host, secret_port):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert _names(result.output, \"Network\") == [\"--host\"]\n    assert \"--secret-port\" not in result.output\n\n\ndef test_group_with_only_hidden_options_has_no_section(runner):\n    \"\"\"Req 6: a group without visible options produces no section.\"\"\"\n\n    @click.command()\n    @click.option(\"--name\", help=\"Name.\")\n    @click.option(\"--token\", hidden=True, help_group=\"Secret\")\n    def cli(name, token):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert \"Secret\" not in result.output\n    assert _headings(result.output) == [\"Options\"]\n\n\ndef test_all_grouped_options_section_keeps_help(runner):\n    \"\"\"Req 3, 6: with every user option grouped, Options holds the help option.\"\"\"\n\n    @click.command(context_settings={\"help_option_names\": [\"-h\", \"--help\"]})\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    def cli(host):\n        pass\n\n    result = runner.invoke(cli, [\"-h\"])\n    assert result.exit_code == 0\n    assert _headings(result.output) == [\"Options\", \"Network\"]\n    options_lines = dict(_sections(result.output))[\"Options\"]\n    assert len(options_lines) == 1\n    assert \"-h, --help\" in options_lines[0]\n\n\ndef test_options_section_omitted_when_empty(runner):\n    \"\"\"Req 6: Options section is omitted only when it has no rows.\"\"\"\n\n    @click.command(add_help_option=False)\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    def cli(host):\n        pass\n\n    with click.Context(cli, info_name=\"cli\") as ctx:\n        text = cli.get_help(ctx)\n\n    assert \"Options:\" not in text\n    assert _headings(text) == [\"Network\"]\n\n\n# --- Interaction with groups and arguments -------------------------------\n\n\ndef test_commands_section_after_group_sections(runner):\n    \"\"\"Req 7: Commands section follows all option sections for a Group.\"\"\"\n\n    @click.group()\n    @click.option(\"--debug\", is_flag=True, help=\"Debug.\")\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    @click.option(\"--token\", help=\"API token.\", help_group=\"Auth\")\n    def cli(debug, host, token):\n        pass\n\n    @cli.command()\n    def sync():\n        \"\"\"Sync things.\"\"\"\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert _headings(result.output) == [\"Options\", \"Network\", \"Auth\", \"Commands\"]\n    assert _names(result.output, \"Commands\") == [\"sync\"]\n\n\ndef test_positional_arguments_section_unchanged(runner):\n    \"\"\"Req 7: Positional arguments section keeps its content and position.\"\"\"\n\n    @click.command()\n    @click.argument(\"src\", help=\"Source file.\")\n    @click.option(\"--host\", help=\"Server host.\", help_group=\"Network\")\n    def cli(src, host):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert _headings(result.output) == [\"Positional arguments\", \"Options\", \"Network\"]\n    assert _names(result.output, \"Positional arguments\") == [\"SRC\"]\n    assert \"  SRC  Source file.\" in result.output.splitlines()\n\n\ndef test_help_group_does_not_affect_parsing(runner):\n    \"\"\"Req 8: grouped options parse and pass values as usual.\"\"\"\n\n    @click.command()\n    @click.option(\"--host\", default=\"localhost\", help_group=\"Network\")\n    @click.option(\"--port\", type=int, help_group=\"Network\")\n    @click.option(\"--flag\", is_flag=True, help_group=\"Misc\")\n    def cli(host, port, flag):\n        click.echo(f\"{host}:{port}:{flag}\")\n\n    result = runner.invoke(cli, [\"--port\", \"8080\", \"--flag\"])\n    assert result.exit_code == 0\n    assert result.output == \"localhost:8080:True\\n\"\n\n    result = runner.invoke(cli, [\"--port\", \"nope\"])\n    assert result.exit_code == 2\n\n\n# --- Compatibility --------------------------------------------------------\n\n\ndef test_command_help_unchanged_without_help_group(runner):\n    \"\"\"Req 9: command help output is unchanged when help_group is unused.\"\"\"\n\n    @click.command()\n    @click.option(\"--name\", help=\"Your name.\")\n    @click.option(\"-v\", \"--verbose\", is_flag=True, help=\"Be loud.\")\n    def cli(name, verbose):\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert result.output == (\n        \"Usage: cli [OPTIONS]\\n\"\n        \"\\n\"\n        \"Options:\\n\"\n        \"  --name TEXT    Your name.\\n\"\n        \"  -v, --verbose  Be loud.\\n\"\n        \"  --help         Show this message and exit.\\n\"\n    )\n\n\ndef test_group_help_unchanged_without_help_group(runner):\n    \"\"\"Req 9: group help output is unchanged when help_group is unused.\"\"\"\n\n    @click.group()\n    @click.option(\"--debug\", is_flag=True, help=\"Debug mode.\")\n    def cli(debug):\n        pass\n\n    @cli.command()\n    def sync():\n        \"\"\"Sync things.\"\"\"\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert result.output == (\n        \"Usage: cli [OPTIONS] COMMAND [ARGS]...\\n\"\n        \"\\n\"\n        \"Options:\\n\"\n        \"  --debug  Debug mode.\\n\"\n        \"  --help   Show this message and exit.\\n\"\n        \"\\n\"\n        \"Commands:\\n\"\n        \"  sync  Sync things.\\n\"\n    )\n\n\n# --- Introspection --------------------------------------------------------\n\n\ndef test_to_info_dict_includes_help_group():\n    \"\"\"Req 10: Option.to_info_dict and Context.to_info_dict report help_group.\"\"\"\n    assert click.Option([\"--x\"]).to_info_dict()[\"help_group\"] is None\n    assert (\n        click.Option([\"--x\"], help_group=\"Network\").to_info_dict()[\"help_group\"]\n        == \"Network\"\n    )\n\n    @click.command()\n    @click.option(\"--host\", help_group=\"Network\")\n    def cli(host):\n        pass\n\n    with click.Context(cli) as ctx:\n        info = ctx.to_info_dict()\n\n    params = {p[\"name\"]: p for p in info[\"command\"][\"params\"]}\n    assert params[\"host\"][\"help_group\"] == \"Network\"\n"
+    },
+    "requirement_trace": [
+      {
+        "requirement": "1. Option accepts help_group (default None), stored as Option.help_group, works via @click.option",
+        "tests": [
+          "test_help_group_defaults_to_none_and_is_stored",
+          "test_help_group_through_decorator"
+        ]
+      },
+      {
+        "requirement": "2. Empty help_group raises ValueError with exact message",
+        "tests": [
+          "test_empty_help_group_raises"
+        ]
+      },
+      {
+        "requirement": "3. Ungrouped options and the help option stay in the Options section",
+        "tests": [
+          "test_grouped_options_get_own_section",
+          "test_all_grouped_options_section_keeps_help",
+          "test_sections_ordered_by_first_appearance"
+        ]
+      },
+      {
+        "requirement": "4. Each group becomes a '<group>:' section after Options, ordered by first appearance, declaration order within",
+        "tests": [
+          "test_grouped_options_get_own_section",
+          "test_sections_ordered_by_first_appearance",
+          "test_group_sections_come_before_epilog"
+        ]
+      },
+      {
+        "requirement": "5. Column widths computed per section",
+        "tests": [
+          "test_column_widths_are_per_section"
+        ]
+      },
+      {
+        "requirement": "6. Hidden options skipped; empty groups have no section; Options keeps help option and is omitted only when empty",
+        "tests": [
+          "test_hidden_grouped_option_not_listed",
+          "test_group_with_only_hidden_options_has_no_section",
+          "test_all_grouped_options_section_keeps_help",
+          "test_options_section_omitted_when_empty"
+        ]
+      },
+      {
+        "requirement": "7. Commands after all option sections for Group; Positional arguments unchanged",
+        "tests": [
+          "test_commands_section_after_group_sections",
+          "test_positional_arguments_section_unchanged"
+        ]
+      },
+      {
+        "requirement": "8. help_group does not affect parsing",
+        "tests": [
+          "test_help_group_does_not_affect_parsing"
+        ]
+      },
+      {
+        "requirement": "9. Help output byte-for-byte unchanged when help_group is unused",
+        "tests": [
+          "test_command_help_unchanged_without_help_group",
+          "test_group_help_unchanged_without_help_group"
+        ]
+      },
+      {
+        "requirement": "10. to_info_dict includes help_group",
+        "tests": [
+          "test_to_info_dict_includes_help_group"
+        ]
+      }
+    ],
+    "notes": "The only code change is in src/click/core.py. Option.__init__ gets a help_group keyword argument. The empty-string check is unconditional, not under __debug__, so it also fires under python -O. Option.to_info_dict reports help_group. Command.format_options buckets option rows into the Options section and one section per group, in a dict keyed by group name and ordered by first appearance. The bucket is created before checking visibility, so a group whose first option is hidden keeps that position. Each section gets its own write_dl call, and empty sections are skipped. Group.format_options is unchanged: it calls super() and then format_commands, so Commands still comes last. The decorator needs no change because it forwards **attrs. No new top-level exports. CHANGES.md gets a new 8.6.0 Unreleased section. Two tests compare full help output for a small command and group without help_group, to check the byte-for-byte compatibility requirement. The expected padding was worked out by hand from HelpFormatter.write_dl (col_max=30, col_spacing=2, indent 2), not from an actual run. Tests avoid the unspecified case of a group whose first option is hidden."
+  }
+}

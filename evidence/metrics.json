@@ -1,0 +1,114 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "proposed": 12,
+  "novel": 12,
+  "built": 5,
+  "accepted": 5,
+  "tasks": [
+    {
+      "slug": "option-file-envvar-secrets",
+      "category": "value-sources",
+      "f2p": 38,
+      "p2p": 2358,
+      "mutation_score": 1.0,
+      "attempts": 3,
+      "local_matrix": {
+        "nop": 0.0,
+        "oracle": 1.0
+      },
+      "solution_lines_added": 109,
+      "build_seconds": 855.73,
+      "harbor": {
+        "nop": null,
+        "oracle": null
+      }
+    },
+    {
+      "slug": "prompt-max-attempts-limit",
+      "category": "terminal-ui",
+      "f2p": 22,
+      "p2p": 2359,
+      "mutation_score": 1.0,
+      "attempts": 2,
+      "local_matrix": {
+        "nop": 0.0,
+        "oracle": 1.0
+      },
+      "solution_lines_added": 78,
+      "build_seconds": 591.31,
+      "harbor": {
+        "nop": null,
+        "oracle": null
+      }
+    },
+    {
+      "slug": "duration-parameter-type-timedelta",
+      "category": "param-type",
+      "f2p": 58,
+      "p2p": 2358,
+      "mutation_score": 0.95,
+      "attempts": 2,
+      "local_matrix": {
+        "nop": 0.0,
+        "oracle": 1.0
+      },
+      "solution_lines_added": 162,
+      "build_seconds": 585.78,
+      "harbor": {
+        "nop": null,
+        "oracle": null
+      }
+    },
+    {
+      "slug": "option-help-group-sections",
+      "category": "help-output",
+      "f2p": 18,
+      "p2p": 2358,
+      "mutation_score": 1.0,
+      "attempts": 3,
+      "local_matrix": {
+        "nop": 0.0,
+        "oracle": 1.0
+      },
+      "solution_lines_added": 69,
+      "build_seconds": 6337.78,
+      "harbor": {
+        "nop": null,
+        "oracle": null
+      }
+    },
+    {
+      "slug": "group-unique-prefix-matching",
+      "category": "command-dispatch",
+      "f2p": 25,
+      "p2p": 2357,
+      "mutation_score": 1.0,
+      "attempts": 2,
+      "local_matrix": {
+        "nop": 0.0,
+        "oracle": 1.0
+      },
+      "solution_lines_added": 84,
+      "build_seconds": 753.2,
+      "harbor": {
+        "nop": null,
+        "oracle": null
+      }
+    }
+  ],
+  "min_pairwise_distance": 0.77,
+  "llm_usage": [
+    {
+      "at": "2026-12-03T13:55:12",
+      "backend": "auto",
+      "calls": 17,
+      "live_calls": 17,
+      "replayed_calls": 0,
+      "input_tokens": 831709,
+      "output_tokens": 262719,
+      "cost_usd": 11.3645,
+      "seconds": 2074.7,
+      "prompt_drift": []
+    }
+  ]
+}

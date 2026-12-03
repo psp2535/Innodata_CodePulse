@@ -1,0 +1,50 @@
+{
+  "criteria": [
+    {
+      "name": "feature_not_bugfix",
+      "verdict": "pass",
+      "explanation": "The task adds a new opt-in keyword argument, `file_envvar`, to `click.Option`. It also adds a new value source, a new help item and a new `to_info_dict` key. Existing behaviour is unchanged when the argument isn't used, so this is a feature, not a fix or refactor."
+    },
+    {
+      "name": "realistic",
+      "verdict": "pass",
+      "explanation": "Docker and Kubernetes commonly pass secrets as `*_FILE` variables, and click users have asked for this support. The design follows click's existing conventions: it reports `ParameterSource.ENVIRONMENT`, uses `split_envvar_value` and joins help extras with `; `. A maintainer could plausibly accept it."
+    },
+    {
+      "name": "behavior_in_task_description",
+      "verdict": "pass",
+      "explanation": "Every tested detail appears in the spec. This includes the exact error message `Could not read file '{path}' named by environment variable '{name}'.`, the exit code 2 and the `BadParameter` type. It also covers the help strings (`[env var: A; file env var: A_FILE, B_FILE; default: x]`, `[file env var: T_FILE; required]`, `Secret.  [file env var: T_FILE]`), the item ordering, the rule that removes exactly one LF or CRLF (including the cases `abc\\n\\n`→`abc\\n` and `a\\r\\nb\\r\\n`→`a\\r\\nb`), and UTF-8 decoding. Empty variables count as unset, an empty file gives `\"\"` with source ENVIRONMENT, and the precedence order includes the auto prefix. Prompt suppression, splitting for `multiple`/`nargs`/`Path`, the flag value `true`, the `to_info_dict` key being present only when set, the rule that `auto_envvar_prefix` never derives a name, and the `Missing option` compatibility case are all stated explicitly."
+    },
+    {
+      "name": "behavior_in_tests",
+      "verdict": "pass",
+      "explanation": "Every requirement is tested. Req 1/10: attribute and info-dict tests. Req 2: sequence unset/empty/set cases and the empty-variable case. Req 3: command line wins with a missing file, explicit and automatic envvar win with a missing file, file beats `default_map` and `default`, and the prompt is suppressed or still shown. Req 4: newline cases, UTF-8 and empty files. Req 5: multiple, nargs, multiple+nargs, Path splitting, int conversion, flags and bad int. Req 6: missing file, directory, invalid UTF-8 and the `BadParameter` type. Req 7: source checks. Req 8: five help formats plus the hidden case. Req 9: no automatic name. Req 11: compatibility tests. Only the `range` item's position is untested, which is minor."
+    },
+    {
+      "name": "implementation_agnostic_tests",
+      "verdict": "pass",
+      "explanation": "The tests use only public APIs: `CliRunner.invoke`, `get_parameter_source`, `Option.get_help_record`, `to_info_dict` and `Option.file_envvar`. They don't patch private helpers or rely on internal call order. Any correct implementation, whether it hooks into `value_from_envvar` or `consume_value`, would pass."
+    },
+    {
+      "name": "unambiguous",
+      "verdict": "pass",
+      "explanation": "The spec is precise and has no contradictions. It defines the precedence chain in full, the lookup rule for sequences, exactly what is stripped from the file, the error message format and help placement, with worked examples. Shell completion (resilient parsing) behaviour isn't specified, but no test checks it."
+    },
+    {
+      "name": "no_solution_leak",
+      "verdict": "pass",
+      "explanation": "The instructions describe only observable behaviour and the public API. They don't mention private helpers, `value_from_envvar`, `newline=\"\"` or other code-level hints."
+    },
+    {
+      "name": "informative_test_structure",
+      "verdict": "pass",
+      "explanation": "Tests are grouped under section comments (constructor, lookup, precedence, file contents, conversion, read errors, source, help, auto prefix, compatibility). Each test has a docstring naming the requirement it checks, and test data is held in named constants."
+    }
+  ],
+  "required_fixes": [],
+  "difficulty": "medium",
+  "summary": "This is a well-built feature task that adds `file_envvar` (the Docker/Kubernetes `*_FILE` secrets convention) to `click.Option`. The spec and hidden tests agree exactly. Every tested detail is stated in the spec, every requirement is tested, and the tests use only public APIs. The code change is small (about 60 lines hooked into envvar resolution and help extras). The difficulty comes from many exact edge cases: precedence including the automatic envvar, CRLF handling via `newline=\\\"\\\"`, UTF-8 decoding regardless of locale, help item ordering, `to_info_dict` compatibility and prompt suppression. It rates medium for a strong engineer.",
+  "blocking_failures": [],
+  "non_blocking_failures": [],
+  "passed": true
+}

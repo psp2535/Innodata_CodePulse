@@ -1,0 +1,54 @@
+{
+  "criteria": [
+    {
+      "name": "feature_not_bugfix",
+      "verdict": "pass",
+      "explanation": "Adds a brand-new public parameter type `click.Duration`; purely additive, existing types are unchanged."
+    },
+    {
+      "name": "realistic",
+      "verdict": "pass",
+      "explanation": "Duration inputs (timeouts, TTLs, retry intervals) are a common CLI need. The design (ParamType subclass, inclusive min/max like IntRange/FloatRange, to_info_dict extension, metavar) fits click's existing patterns."
+    },
+    {
+      "name": "behavior_in_task_description",
+      "verdict": "pass",
+      "explanation": "Every asserted behaviour is spelled out. This includes the exact messages `'{value}' is not a valid duration.`, `... : unit '{unit}' is repeated.`, `{value} is shorter than the minimum duration of {min}.` and `{value} is longer than the maximum duration of {max}.`. The spec also covers repr-style quoting of the stripped input, the malformed-beats-repeated precedence (tested by `1h1h1x`), number syntax (`.5`/`1.` invalid), case-sensitive units, the overflow-as-invalid rule, str() conversion of int/float, to_info_dict float seconds, the `DURATION` metavar, envvar whitespace splitting with multiple, and the re-prompt error text."
+    },
+    {
+      "name": "behavior_in_tests",
+      "verdict": "fail",
+      "explanation": "The Public API section states \"Instance attributes `default_unit`, `min`, `max`\", but no test reads these attributes. They are only checked indirectly through `to_info_dict()`, so an implementation storing them under private names (e.g. `_min`) would pass every test. Every other numbered requirement (1–13 and Compatibility) has at least one test."
+    },
+    {
+      "name": "implementation_agnostic_tests",
+      "verdict": "pass",
+      "explanation": "Tests use only public API: `click.Duration`, `convert(value, None, None)`, `to_info_dict()`, `.name`, CliRunner output and `click.BadParameter`. They use substring checks on specified messages and reference no private helpers, regexes or call order."
+    },
+    {
+      "name": "unambiguous",
+      "verdict": "pass",
+      "explanation": "The grammar is precisely defined: ASCII digits with an optional fractional part, a fixed case-sensitive unit set, no separators, a single bare number only, and each unit at most once. Error precedence (repeated-unit message only when otherwise well-formed) and bound formatting via str(timedelta) are explicit. Tokenizing `ms` vs `m`+`s` is unambiguous because `s` needs a number in front of it."
+    },
+    {
+      "name": "no_solution_leak",
+      "verdict": "pass",
+      "explanation": "The instruction describes behaviour and public API only. It does not mention the regex structure, the `_DURATION_UNITS` mapping, the `_parse` helper or the parse/validate ordering internals."
+    },
+    {
+      "name": "informative_test_structure",
+      "verdict": "pass",
+      "explanation": "Tests are grouped by section comments (Public API, Parsing, Bounds, Metadata, Interactions, Existing behaviour). Each test has a docstring citing the requirement numbers it covers, and parametrization is clear."
+    }
+  ],
+  "required_fixes": [
+    "Add a test asserting the public instance attributes listed in the spec, e.g. `ty = click.Duration(default_unit=\"m\", min=td(seconds=1), max=td(hours=1)); assert ty.default_unit == \"m\" and ty.min == td(seconds=1) and ty.max == td(hours=1)`, plus `click.Duration().min is None and .max is None` and `.default_unit == \"s\"`. Alternatively, remove \"Instance attributes `default_unit`, `min`, `max`\" from the Public API section."
+  ],
+  "difficulty": "medium",
+  "summary": "This is a well-specified, additive feature task: a `click.Duration` parameter type that parses compact duration strings into `timedelta`, with a default unit for bare numbers, inclusive bounds and exact error messages. Spec and tests agree closely. Every asserted message, edge case and precedence rule (malformed beats repeated, stripped repr-quoted values, overflow treated as invalid, str(timedelta) in bounds messages) is stated in instruction.md. The tests use only public API and are well organised with requirement-referencing docstrings. The one gap: the spec's Public API promises instance attributes `default_unit`, `min` and `max`, but no test checks them directly, so `behavior_in_tests` fails until a small attribute test is added or the line is removed. A strong engineer would need roughly 30–60 minutes because of the grammar edge cases and error-precedence rules.",
+  "blocking_failures": [],
+  "non_blocking_failures": [
+    "behavior_in_tests"
+  ],
+  "passed": true
+}

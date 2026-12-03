@@ -1,0 +1,69 @@
+# Continuous validation of the task factory and its sample tasks.
+#
+# * unit         - factory unit tests (no LLM, no Docker)
+# * tasks        - Docker-free package verification + static compliance audit + harbor lint
+# * harbor       - the OFFICIAL validation matrix on Linux (GitHub runners ship Docker):
+#                  harbor run -a nop (expect 0.0) and -a oracle (expect 1.0) for every task
+# Evidence (rewards, grading.json, logs, REPORT.md) is uploaded as a build artifact.
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[harbor,dev]"
+      - run: python -m pytest tests -q
+
+  tasks:
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"   # same Python as the task image (python:3.14-slim)
+      - run: pip install -e ".[harbor,dev]"
+      - run: python -m taskfactory prepare
+      - run: python -m taskfactory verify
+      - run: python -m taskfactory check
+      - run: python -m taskfactory lint
+      - run: TASKFACTORY_INTEGRATION=1 python -m pytest tests -q -k fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-local
+          path: evidence/
+
+  harbor:
+    runs-on: ubuntu-latest
+    needs: tasks
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[harbor,dev]"
+      - run: docker info
+      - name: Official validation matrix (harbor run -a nop / -a oracle)
+        run: python -m taskfactory harbor
+      - name: Same matrix with plain harbor commands
+        if: always()
+        run: bash scripts/harbor_matrix.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-harbor
+          path: |
+            evidence/
+            jobs/
+            .work/harbor-jobs/

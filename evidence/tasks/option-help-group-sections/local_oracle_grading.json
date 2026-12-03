@@ -1,0 +1,60 @@
+{
+  "reward": 1.0,
+  "reason": "18/18 feature (fail_to_pass) tests passed",
+  "fail_to_pass": {
+    "total": 18,
+    "passed": [
+      "tests/test_option_help_group.py::test_all_grouped_options_section_keeps_help",
+      "tests/test_option_help_group.py::test_column_widths_are_per_section",
+      "tests/test_option_help_group.py::test_commands_section_after_group_sections",
+      "tests/test_option_help_group.py::test_empty_help_group_raises",
+      "tests/test_option_help_group.py::test_explicit_none_matches_default",
+      "tests/test_option_help_group.py::test_group_sections_after_options_before_epilog",
+      "tests/test_option_help_group.py::test_group_with_only_hidden_options_has_no_section",
+      "tests/test_option_help_group.py::test_grouped_options_leave_options_section",
+      "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "tests/test_option_help_group.py::test_help_group_does_not_affect_parsing",
+      "tests/test_option_help_group.py::test_help_group_through_decorator",
+      "tests/test_option_help_group.py::test_hidden_grouped_option_not_listed",
+      "tests/test_option_help_group.py::test_options_section_omitted_when_empty",
+      "tests/test_option_help_group.py::test_positional_arguments_section_unchanged",
+      "tests/test_option_help_group.py::test_sections_ordered_by_first_appearance",
+      "tests/test_option_help_group.py::test_spec_example_layout",
+      "tests/test_option_help_group.py::test_to_info_dict_omits_unset_help_group",
+      "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group"
+    ],
+    "failed": [],
+    "status": {
+      "tests/test_option_help_group.py::test_all_grouped_options_section_keeps_help": "passed",
+      "tests/test_option_help_group.py::test_column_widths_are_per_section": "passed",
+      "tests/test_option_help_group.py::test_commands_section_after_group_sections": "passed",
+      "tests/test_option_help_group.py::test_empty_help_group_raises": "passed",
+      "tests/test_option_help_group.py::test_explicit_none_matches_default": "passed",
+      "tests/test_option_help_group.py::test_group_sections_after_options_before_epilog": "passed",
+      "tests/test_option_help_group.py::test_group_with_only_hidden_options_has_no_section": "passed",
+      "tests/test_option_help_group.py::test_grouped_options_leave_options_section": "passed",
+      "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored": "passed",
+      "tests/test_option_help_group.py::test_help_group_does_not_affect_parsing": "passed",
+      "tests/test_option_help_group.py::test_help_group_through_decorator": "passed",
+      "tests/test_option_help_group.py::test_hidden_grouped_option_not_listed": "passed",
+      "tests/test_option_help_group.py::test_options_section_omitted_when_empty": "passed",
+      "tests/test_option_help_group.py::test_positional_arguments_section_unchanged": "passed",
+      "tests/test_option_help_group.py::test_sections_ordered_by_first_appearance": "passed",
+      "tests/test_option_help_group.py::test_spec_example_layout": "passed",
+      "tests/test_option_help_group.py::test_to_info_dict_omits_unset_help_group": "passed",
+      "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group": "passed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2358,
+    "failed": [],
+    "failed_status": {}
+  },
+  "collect_errors": [],
+  "pytest_exit_code": 0,
+  "pytest_duration_sec": 22.62,
+  "installed_feature_tests": [
+    "test_option_help_group.py"
+  ],
+  "notes": []
+}

@@ -1,0 +1,68 @@
+{
+  "reward": 1.0,
+  "reason": "22/22 feature (fail_to_pass) tests passed",
+  "fail_to_pass": {
+    "total": 22,
+    "passed": [
+      "tests/test_prompt_max_attempts.py::test_attempts_are_counted_per_call",
+      "tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm",
+      "tests/test_prompt_max_attempts.py::test_confirm_aborts_after_max_invalid_answers",
+      "tests/test_prompt_max_attempts.py::test_confirm_default_applies_without_failure",
+      "tests/test_prompt_max_attempts.py::test_confirm_empty_input_without_default_counts",
+      "tests/test_prompt_max_attempts.py::test_confirm_unlimited_by_default[kwargs1]",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-confirm]",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-prompt]",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "tests/test_prompt_max_attempts.py::test_option_callback_bad_parameter_counts",
+      "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts_command",
+      "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_attribute",
+      "tests/test_prompt_max_attempts.py::test_option_to_info_dict_unchanged",
+      "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "tests/test_prompt_max_attempts.py::test_prompt_confirmation_mismatch_counts",
+      "tests/test_prompt_max_attempts.py::test_prompt_empty_input_with_default_is_not_a_failure",
+      "tests/test_prompt_max_attempts.py::test_prompt_empty_input_without_default_counts",
+      "tests/test_prompt_max_attempts.py::test_prompt_failure_kinds_share_one_counter",
+      "tests/test_prompt_max_attempts.py::test_prompt_limit_raises_abort_exception",
+      "tests/test_prompt_max_attempts.py::test_prompt_unlimited_by_default[kwargs1]",
+      "tests/test_prompt_max_attempts.py::test_prompt_valid_value_on_last_attempt"
+    ],
+    "failed": [],
+    "status": {
+      "tests/test_prompt_max_attempts.py::test_attempts_are_counted_per_call": "passed",
+      "tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm": "passed",
+      "tests/test_prompt_max_attempts.py::test_confirm_aborts_after_max_invalid_answers": "passed",
+      "tests/test_prompt_max_attempts.py::test_confirm_default_applies_without_failure": "passed",
+      "tests/test_prompt_max_attempts.py::test_confirm_empty_input_without_default_counts": "passed",
+      "tests/test_prompt_max_attempts.py::test_confirm_unlimited_by_default[kwargs1]": "passed",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-confirm]": "passed",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-prompt]": "passed",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]": "passed",
+      "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]": "passed",
+      "tests/test_prompt_max_attempts.py::test_option_callback_bad_parameter_counts": "passed",
+      "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts_command": "passed",
+      "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_attribute": "passed",
+      "tests/test_prompt_max_attempts.py::test_option_to_info_dict_unchanged": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_confirmation_mismatch_counts": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_empty_input_with_default_is_not_a_failure": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_empty_input_without_default_counts": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_failure_kinds_share_one_counter": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_limit_raises_abort_exception": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_unlimited_by_default[kwargs1]": "passed",
+      "tests/test_prompt_max_attempts.py::test_prompt_valid_value_on_last_attempt": "passed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2359,
+    "failed": [],
+    "failed_status": {}
+  },
+  "collect_errors": [],
+  "pytest_exit_code": 0,
+  "pytest_duration_sec": 20.61,
+  "installed_feature_tests": [
+    "test_prompt_max_attempts.py"
+  ],
+  "notes": []
+}

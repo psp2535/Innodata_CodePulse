@@ -1,0 +1,56 @@
+{
+  "criteria": [
+    {
+      "name": "feature_not_bugfix",
+      "verdict": "pass",
+      "explanation": "Adds a new opt-in keyword argument `allow_prefix_matching` to `Group` with new resolution behaviour. With the default of False, behaviour is unchanged. This is a feature, not a fix."
+    },
+    {
+      "name": "realistic",
+      "verdict": "pass",
+      "explanation": "Click already documents a prefix-matching recipe that overrides `get_command`. Making it a built-in switch that handles hidden commands, ambiguity and `command_path` correctly is something a maintainer could plausibly accept."
+    },
+    {
+      "name": "behavior_in_task_description",
+      "verdict": "pass",
+      "explanation": "Every asserted detail is in the spec: the parameter name and default, the attribute being read on each resolution, where the keyword is forwarded (`click.group`, `Group.group`, `CommandCollection`), the `resolve_command` return tuple with the full name, `info_name`/`command_path`/`invoked_subcommand`/`default_map`, the exact ambiguity message using the typed token and sorted names, exit code 2, the empty-token rule, hidden-command rules, chain mode, `CommandCollection` sources, nested-group independence, and completion behaviour."
+    },
+    {
+      "name": "behavior_in_tests",
+      "verdict": "fail",
+      "explanation": "Several stated requirements are untested. (1) Req 11 says an ambiguous prefix during resilient parsing is \"treated like an unknown command\", but test_shell_completion_unchanged only asserts `isinstance(items, list)`, so an implementation that picks an arbitrary candidate during completion passes. (2) Req 2 says the normalized exact lookup runs before prefix matching, but no test has a normalized token that exactly matches a command which is also a prefix of another (e.g. `STAT` with `stat`/`status` and `str.lower`). (3) Req 3's condition that `get_command(ctx, name)` must return a command (names listed but not loadable) is untested."
+    },
+    {
+      "name": "implementation_agnostic_tests",
+      "verdict": "pass",
+      "explanation": "Tests use only public APIs: `CliRunner` output and exit codes, `Group.resolve_command`, `UsageError.format_message`, `ShellComplete.get_completions` and public attributes. They do not reference `_get_prefix_matches` or depend on internal call order."
+    },
+    {
+      "name": "unambiguous",
+      "verdict": "pass",
+      "explanation": "The resolution order, candidate definition, normalization of both sides, the typed-versus-normalized token in the message, sorting, hidden handling and resilient-parsing behaviour are all stated explicitly, and the worked examples remove remaining doubt. No contradictions found."
+    },
+    {
+      "name": "no_solution_leak",
+      "verdict": "pass",
+      "explanation": "The spec describes observable behaviour and the public API (`resolve_command`'s return value is already public). It does not mention the private helper or give code for the resolution branch."
+    },
+    {
+      "name": "informative_test_structure",
+      "verdict": "pass",
+      "explanation": "Tests are grouped under section comments, and each test has a docstring naming the requirement it checks (e.g. \"Req 5: ...\"). The helpers `_add` and `_make_cli` are documented and clear."
+    }
+  ],
+  "required_fixes": [
+    "Strengthen test_shell_completion_unchanged so it checks the 'treated like an unknown command' rule in Req 11. For example, assert that `comp.get_completions([\"st\"], \"\")` returns the same values as `comp.get_completions([\"xyz\"], \"\")` (i.e. `[\"commit\", \"stash\", \"status\"]`), not just that the result is a list.",
+    "Add a test for the normalized-exact-match precedence in Req 2: commands `stat` and `status` with `context_settings={\"token_normalize_func\": str.lower}` and `allow_prefix_matching=True`; invoking `STAT` must run `stat` (exit 0), not raise the ambiguity error.",
+    "Optionally add a test for the Req 3 condition that listed names whose `get_command` returns None are not candidates (e.g. a Group subclass whose `list_commands` includes a name that `get_command` cannot load, and a prefix that would otherwise be ambiguous resolves uniquely)."
+  ],
+  "difficulty": "easy",
+  "summary": "This is a well-specified, realistic opt-in feature: unique-prefix subcommand resolution on `click.Group`. The spec states every detail the hidden tests assert, including the exact ambiguity message, the typed token, the sorted candidates, the full name in `resolve_command`/`info_name`/`command_path`/`default_map`, hidden-command rules, chain mode, `CommandCollection` and nested-group independence. The tests use only public APIs and are clearly organised by requirement. The one failed criterion is test coverage: the 'treated like an unknown command' half of Req 11 is only checked as 'does not raise', and the normalized-exact-match-first part of Req 2 and the 'get_command returns a command' filter in Req 3 have no tests. A strong engineer could implement this in under 30 minutes.",
+  "blocking_failures": [],
+  "non_blocking_failures": [
+    "behavior_in_tests"
+  ],
+  "passed": true
+}

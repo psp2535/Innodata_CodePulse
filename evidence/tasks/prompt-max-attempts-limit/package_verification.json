@@ -1,0 +1,10 @@
+{
+  "task": "prompt-max-attempts-limit",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+  "oracle_reason": "22/22 feature (fail_to_pass) tests passed",
+  "nop_pytest_seconds": 21.93,
+  "oracle_pytest_seconds": 20.61,
+  "passed": true
+}

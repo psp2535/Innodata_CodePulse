@@ -1,0 +1,48 @@
+11:23:08 INFO    === building option-file-envvar-secrets [value-sources] Read option values from files named by environment variables
+11:27:10 INFO    LLM synth-option-file-envvar-secrets-a0    claude-code 242s in=56981 out=31008 $1.076
+11:27:43 INFO      gate matrix     FAILED: the reference implementation breaks 6 existing test(s) (existing behaviour must stay the default): ['tests/test_info_dict.py::test_command[Command]', 'tests/tes
+11:27:43 INFO      repairing option-file-envvar-secrets (attempt 1, failed gate matrix)
+11:29:47 INFO    LLM repair-option-file-envvar-secrets-a1   claude-code 124s in=70969 out=18011 $0.920
+11:31:03 INFO      gate alignment  FAILED: spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): "' named by
+11:31:03 INFO      repairing option-file-envvar-secrets (attempt 2, failed gate alignment)
+11:33:41 INFO    LLM repair-option-file-envvar-secrets-a2   claude-code 158s in=69733 out=21967 $0.989
+11:36:12 INFO      mutation score 0.842 (32/38)
+11:36:57 INFO    LLM judge-option-file-envvar-secrets-a2    claude-code 45s in=15150 out=4793 $0.217
+11:37:24 INFO    ACCEPTED option-file-envvar-secrets: f2p=38 p2p=2358 mutation=0.842 attempts=3 (856s)
+11:37:24 INFO    === building prompt-max-attempts-limit [terminal-ui] Limit invalid prompt attempts with max_attempts
+11:40:10 INFO    LLM synth-prompt-max-attempts-limit-a0     claude-code 166s in=69155 out=21770 $0.981
+11:41:46 INFO      gate alignment  FAILED: spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): 'Continue? 
+11:41:46 INFO      repairing prompt-max-attempts-limit (attempt 1, failed gate alignment)
+11:43:45 INFO    LLM repair-prompt-max-attempts-limit-a1    claude-code 118s in=78812 out=16295 $0.948
+11:45:53 INFO      mutation score 0.825 (33/40)
+11:46:36 INFO    LLM judge-prompt-max-attempts-limit-a1     claude-code 44s in=11541 out=4754 $0.181
+11:47:15 INFO    ACCEPTED prompt-max-attempts-limit: f2p=22 p2p=2359 mutation=0.825 attempts=2 (591s)
+11:47:15 INFO    === building duration-parameter-type-timedelta [param-type] Add a Duration parameter type returning datetime.timedelta
+11:50:04 INFO    LLM synth-duration-parameter-type-timedelta-a0 claude-code 169s in=23872 out=21231 $0.608
+11:51:36 INFO      gate alignment  FAILED: spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): "'90s' is n
+11:51:36 INFO      repairing duration-parameter-type-timedelta (attempt 1, failed gate alignment)
+11:53:14 INFO    LLM repair-duration-parameter-type-timedelta-a1 claude-code 98s in=33507 out=14090 $0.542
+11:55:37 INFO      mutation score 0.95 (38/40)
+11:56:21 INFO    LLM judge-duration-parameter-type-timedelta-a1 claude-code 44s in=11514 out=4558 $0.177
+11:57:01 INFO    ACCEPTED duration-parameter-type-timedelta: f2p=58 p2p=2358 mutation=0.95 attempts=2 (586s)
+11:57:01 INFO    === building option-help-group-sections [help-output] Group options under custom help-page headings
+11:59:08 INFO    LLM synth-option-help-group-sections-a0    claude-code 127s in=56801 out=15928 $0.765
+11:59:43 INFO      gate matrix     FAILED: the reference implementation breaks 6 existing test(s) (existing behaviour must stay the default): ['tests/test_info_dict.py::test_command[Command]', 'tests/tes
+11:59:43 INFO      repairing option-help-group-sections (attempt 1, failed gate matrix)
+12:01:16 INFO    LLM repair-option-help-group-sections-a1   claude-code 93s in=66219 out=12931 $0.780
+12:02:47 INFO      gate alignment  FAILED: spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): '--secret-p
+12:02:47 INFO      repairing option-help-group-sections (attempt 2, failed gate alignment)
+12:05:16 INFO    LLM repair-option-help-group-sections-a2   claude-code 148s in=64868 out=19387 $0.899
+12:07:17 INFO      mutation score 0.862 (25/29)
+12:07:49 INFO    LLM judge-option-help-group-sections-a2    claude-code 32s in=10901 out=3353 $0.148
+13:42:38 INFO    ACCEPTED option-help-group-sections: f2p=18 p2p=2358 mutation=0.862 attempts=3 (6338s)
+13:42:39 INFO    === building group-unique-prefix-matching [command-dispatch] Opt-in unique-prefix resolution of subcommands
+13:47:31 INFO    LLM synth-group-unique-prefix-matching-a0  claude-code 292s in=113834 out=30294 $1.073
+13:49:17 INFO      gate alignment  FAILED: spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): "Command 'S
+13:49:17 INFO      repairing group-unique-prefix-matching (attempt 1, failed gate alignment)
+13:51:13 INFO    LLM repair-group-unique-prefix-matching-a1 claude-code 116s in=66407 out=16027 $0.844
+13:53:38 INFO      mutation score 0.879 (29/33)
+13:54:36 INFO    LLM judge-group-unique-prefix-matching-a1  claude-code 58s in=11445 out=6322 $0.218
+13:55:12 INFO    ACCEPTED group-unique-prefix-matching: f2p=25 p2p=2357 mutation=0.879 attempts=2 (753s)
+13:55:12 INFO    LLM usage: {'calls': 17, 'live_calls': 17, 'replayed_calls': 0, 'input_tokens': 831709, 'output_tokens': 262719, 'cost_usd': 11.3645, 'seconds': 2074.7, 'prompt_drift': []}
+EXIT 0

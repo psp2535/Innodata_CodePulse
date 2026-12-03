@@ -1,0 +1,5 @@
+14:03:43 INFO    mutation duration-parameter-type-timedelta: 38/40 = 0.95 (0 equivalent filtered)
+14:04:47 INFO    mutation group-unique-prefix-matching: 29/29 = 1.0 (4 equivalent filtered)
+14:05:52 INFO    mutation option-file-envvar-secrets: 32/32 = 1.0 (6 equivalent filtered)
+14:06:50 INFO    mutation option-help-group-sections: 25/25 = 1.0 (4 equivalent filtered)
+14:07:55 INFO    mutation prompt-max-attempts-limit: 34/34 = 1.0 (7 equivalent filtered)

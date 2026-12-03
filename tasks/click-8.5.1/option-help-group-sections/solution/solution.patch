@@ -1,0 +1,143 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..75ad6f2 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `help_group` parameter to {class}`Option`. Options sharing a
++  `help_group` are listed in the help page under their own section with that
++  heading, after the `Options` section. Help output is unchanged when it is not
++  used. {meth}`Option.to_info_dict` reports `help_group` when it is set.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..532bd5d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,17 +1294,46 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
+-        opts = []
++        """Writes all the options into the formatter if they exist.
++
++        Options without a :attr:`Option.help_group` are listed in the
++        ``Options`` section. Each distinct help group is then written as
++        its own section, headed by the group name, in order of first
++        appearance. Hidden options are skipped and empty sections are
++        omitted.
++
++        .. versionchanged:: 8.6.0
++            Options with a ``help_group`` are listed in their own sections
++            after the ``Options`` section.
++        """
++        opts: list[tuple[str, str]] = []
++        groups: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
++
++            help_group: str | None = getattr(param, "help_group", None)
++
++            if help_group is None:
++                rows = opts
++            else:
++                rows = groups.setdefault(help_group, [])
++
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++
++            if rv is not None:
++                rows.append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for heading, group_rows in groups.items():
++            if group_rows:
++                with formatter.section(heading):
++                    formatter.write_dl(group_rows)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2932,8 +2961,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: If set, the option is listed in the help page under
++        its own section with this heading, instead of the ``Options``
++        section. Options sharing the same value share a section. Must be a
++        non-empty string or ``None``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``help_group`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3015,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3036,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3048,15 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if help_group is not None and not help_group:
++            raise ValueError("'help_group' must be a non-empty string or None.")
++
++        #: The heading of the help section this option is listed under, or
++        #: ``None`` to list it in the ``Options`` section.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.help_group = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3199,6 +3246,9 @@ class Option(Parameter):
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
++        .. versionchanged:: 8.6.0
++            Includes ``help_group`` when it is set.
++
+         .. versionchanged:: 8.5.0
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+             for unset boolean-flag defaults, ``True`` for unset boolean-flag activation
+@@ -3217,6 +3267,12 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        # Only report the group when one is set, so the info dict of options
++        # that don't use the feature stays unchanged.
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
++
+         return info_dict
+ 
+     def get_default(

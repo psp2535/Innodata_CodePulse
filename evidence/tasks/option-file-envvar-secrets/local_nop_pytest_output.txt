@@ -1,0 +1,488 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+.......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FF.......................... [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+.....................................................................ss. [ 63%]
+.........................ssss................................sssssssssss [ 66%]
+s....................................................................... [ 69%]
+........................................................................ [ 72%]
+................................................ssss.ssssss............. [ 74%]
+.................s.s...................................................s [ 77%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........... [ 80%]
+................................sssss...sssss........................... [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+...................................................                      [100%]
+================================== FAILURES ===================================
+________________________ test_attribute_and_info_dict _________________________
+tests\test_option_file_envvar.py:49: in test_attribute_and_info_dict
+    assert opt.file_envvar is None
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'file_envvar'. Did you mean: 'show_envvar'?
+_________________________ test_reads_value_from_file __________________________
+tests\test_option_file_envvar.py:74: in test_reads_value_from_file
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________ test_sequence_uses_first_set_nonempty[unset-b-value] _____________
+tests\test_option_file_envvar.py:89: in test_sequence_uses_first_set_nonempty
+    cli, seen = _token_cli(file_envvar=["CLICKFE_A_FILE", "CLICKFE_B_FILE"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________ test_sequence_uses_first_set_nonempty[empty-b-value] _____________
+tests\test_option_file_envvar.py:89: in test_sequence_uses_first_set_nonempty
+    cli, seen = _token_cli(file_envvar=["CLICKFE_A_FILE", "CLICKFE_B_FILE"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_____________ test_sequence_uses_first_set_nonempty[set-a-value] ______________
+tests\test_option_file_envvar.py:89: in test_sequence_uses_first_set_nonempty
+    cli, seen = _token_cli(file_envvar=["CLICKFE_A_FILE", "CLICKFE_B_FILE"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________ test_empty_variable_treated_as_unset _____________________
+tests\test_option_file_envvar.py:101: in test_empty_variable_treated_as_unset
+    cli, seen = _token_cli(default=DEFAULT_VALUE, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________________ test_commandline_wins_and_file_not_read ___________________
+tests\test_option_file_envvar.py:114: in test_commandline_wins_and_file_not_read
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________ test_envvar_beats_file_envvar[False] _____________________
+tests\test_option_file_envvar.py:131: in test_envvar_beats_file_envvar
+    cli, seen = _token_cli(**kwargs)
+                ^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_____________________ test_envvar_beats_file_envvar[True] _____________________
+tests\test_option_file_envvar.py:131: in test_envvar_beats_file_envvar
+    cli, seen = _token_cli(**kwargs)
+                ^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_______________ test_file_envvar_beats_default_map_and_default ________________
+tests\test_option_file_envvar.py:149: in test_file_envvar_beats_default_map_and_default
+    cli, seen = _token_cli(default=DEFAULT_VALUE, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________________ test_prompt_only_when_file_envvar_unset ___________________
+tests\test_option_file_envvar.py:180: in test_prompt_only_when_file_envvar_unset
+    cli, seen = _token_cli(prompt=True, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________ test_exactly_one_trailing_newline_removed[abc\n-abc] _____________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________ test_exactly_one_trailing_newline_removed[abc\r\n-abc] ____________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_____________ test_exactly_one_trailing_newline_removed[abc-abc] ______________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+__________ test_exactly_one_trailing_newline_removed[abc\n\n-abc\n] ___________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+__________ test_exactly_one_trailing_newline_removed[ abc \n- abc ] ___________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+________ test_exactly_one_trailing_newline_removed[a\r\nb\r\n-a\r\nb] _________
+tests\test_option_file_envvar.py:216: in test_exactly_one_trailing_newline_removed
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+__________________________ test_file_decoded_as_utf8 __________________________
+tests\test_option_file_envvar.py:225: in test_file_decoded_as_utf8
+    cli, seen = _token_cli(file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________ test_empty_file_gives_empty_string[] _____________________
+tests\test_option_file_envvar.py:235: in test_empty_file_gives_empty_string
+    cli, seen = _token_cli(default=DEFAULT_VALUE, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________________ test_empty_file_gives_empty_string[\n] ____________________
+tests\test_option_file_envvar.py:235: in test_empty_file_gives_empty_string
+    cli, seen = _token_cli(default=DEFAULT_VALUE, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_________ test_multi_value_options_split[kwargs0-a b  c\n-expected0] __________
+tests\test_option_file_envvar.py:264: in test_multi_value_options_split
+    @click.option("--vals", file_envvar="CLICKFE_VALS_FILE", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________ test_multi_value_options_split[kwargs1-1 2\n-expected1] ___________
+tests\test_option_file_envvar.py:264: in test_multi_value_options_split
+    @click.option("--vals", file_envvar="CLICKFE_VALS_FILE", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_________ test_multi_value_options_split[kwargs2-1 2 3 4\n-expected2] _________
+tests\test_option_file_envvar.py:264: in test_multi_value_options_split
+    @click.option("--vals", file_envvar="CLICKFE_VALS_FILE", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+___________ test_multi_value_options_split[kwargs3-x;y\n-expected3] ___________
+tests\test_option_file_envvar.py:264: in test_multi_value_options_split
+    @click.option("--vals", file_envvar="CLICKFE_VALS_FILE", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________________ test_type_conversion _____________________________
+tests\test_option_file_envvar.py:281: in test_type_conversion
+    @click.option("--debug/--no-debug", file_envvar="CLICKFE_DEBUG_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_____________________ test_unreadable_file_error[missing] _____________________
+tests\test_option_file_envvar.py:322: in test_unreadable_file_error
+    @click.option("--password", file_envvar="CLICKFE_PASSWORD_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________ test_unreadable_file_error[directory] ____________________
+tests\test_option_file_envvar.py:322: in test_unreadable_file_error
+    @click.option("--password", file_envvar="CLICKFE_PASSWORD_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+__________________ test_unreadable_file_error[invalid_utf8] ___________________
+tests\test_option_file_envvar.py:322: in test_unreadable_file_error
+    @click.option("--password", file_envvar="CLICKFE_PASSWORD_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+__________________ test_unreadable_file_raises_bad_parameter __________________
+tests\test_option_file_envvar.py:340: in test_unreadable_file_raises_bad_parameter
+    @click.option("--password", file_envvar="CLICKFE_PASSWORD_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____________________ test_parameter_source_is_environment _____________________
+tests\test_option_file_envvar.py:362: in test_parameter_source_is_environment
+    cli, seen = _token_cli(default=DEFAULT_VALUE, file_envvar=FILE_VAR)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_file_envvar.py:34: in _token_cli
+    @click.option("--token", **option_kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_ test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]] _
+tests\test_option_file_envvar.py:400: in test_help_shows_file_envvar
+    opt = click.Option(["--token"], show_envvar=True, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_ test_help_shows_file_envvar[kwargs1-[env var: A; file env var: A_FILE, B_FILE; default: x]] _
+tests\test_option_file_envvar.py:400: in test_help_shows_file_envvar
+    opt = click.Option(["--token"], show_envvar=True, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_________ test_help_shows_file_envvar[kwargs2-[file env var: T_FILE]] _________
+tests\test_option_file_envvar.py:400: in test_help_shows_file_envvar
+    opt = click.Option(["--token"], show_envvar=True, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____ test_help_shows_file_envvar[kwargs3-[file env var: T_FILE; required]] ____
+tests\test_option_file_envvar.py:400: in test_help_shows_file_envvar
+    opt = click.Option(["--token"], show_envvar=True, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+____ test_help_shows_file_envvar[kwargs4-Secret.  [file env var: T_FILE]] _____
+tests\test_option_file_envvar.py:400: in test_help_shows_file_envvar
+    opt = click.Option(["--token"], show_envvar=True, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+_______________ test_help_hides_file_envvar_without_show_envvar _______________
+tests\test_option_file_envvar.py:407: in test_help_hides_file_envvar_without_show_envvar
+    opt = click.Option(["--token"], envvar="A", file_envvar="A_FILE")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+________________ test_unused_feature_keeps_existing_behaviour _________________
+tests\test_option_file_envvar.py:460: in test_unused_feature_keeps_existing_behaviour
+    assert opt.file_envvar is None
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'file_envvar'. Did you mean: 'show_envvar'?
+___________________ test_unused_feature_info_dict_unchanged ___________________
+tests\test_option_file_envvar.py:474: in test_unused_feature_info_dict_unchanged
+    @click.option("--b", file_envvar="T_FILE")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'file_envvar'
+=========================== short test summary info ===========================
+FAILED tests/test_option_file_envvar.py::test_attribute_and_info_dict - Attri...
+FAILED tests/test_option_file_envvar.py::test_reads_value_from_file - TypeErr...
+FAILED tests/test_option_file_envvar.py::test_sequence_uses_first_set_nonempty[unset-b-value]
+FAILED tests/test_option_file_envvar.py::test_sequence_uses_first_set_nonempty[empty-b-value]
+FAILED tests/test_option_file_envvar.py::test_sequence_uses_first_set_nonempty[set-a-value]
+FAILED tests/test_option_file_envvar.py::test_empty_variable_treated_as_unset
+FAILED tests/test_option_file_envvar.py::test_commandline_wins_and_file_not_read
+FAILED tests/test_option_file_envvar.py::test_envvar_beats_file_envvar[False]
+FAILED tests/test_option_file_envvar.py::test_envvar_beats_file_envvar[True]
+FAILED tests/test_option_file_envvar.py::test_file_envvar_beats_default_map_and_default
+FAILED tests/test_option_file_envvar.py::test_prompt_only_when_file_envvar_unset
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[abc\n-abc]
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[abc\r\n-abc]
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[abc-abc]
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[abc\n\n-abc\n]
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[ abc \n- abc ]
+FAILED tests/test_option_file_envvar.py::test_exactly_one_trailing_newline_removed[a\r\nb\r\n-a\r\nb]
+FAILED tests/test_option_file_envvar.py::test_file_decoded_as_utf8 - TypeErro...
+FAILED tests/test_option_file_envvar.py::test_empty_file_gives_empty_string[]
+FAILED tests/test_option_file_envvar.py::test_empty_file_gives_empty_string[\n]
+FAILED tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs0-a b  c\n-expected0]
+FAILED tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs1-1 2\n-expected1]
+FAILED tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs2-1 2 3 4\n-expected2]
+FAILED tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x;y\n-expected3]
+FAILED tests/test_option_file_envvar.py::test_type_conversion - TypeError: Pa...
+FAILED tests/test_option_file_envvar.py::test_unreadable_file_error[missing]
+FAILED tests/test_option_file_envvar.py::test_unreadable_file_error[directory]
+FAILED tests/test_option_file_envvar.py::test_unreadable_file_error[invalid_utf8]
+FAILED tests/test_option_file_envvar.py::test_unreadable_file_raises_bad_parameter
+FAILED tests/test_option_file_envvar.py::test_parameter_source_is_environment
+FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs0-[env var: DB_PASSWORD; file env var: DB_PASSWORD_FILE]]
+FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs1-[env var: A; file env var: A_FILE, B_FILE; default: x]]
+FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs2-[file env var: T_FILE]]
+FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs3-[file env var: T_FILE; required]]
+FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs4-Secret.  [file env var: T_FILE]]
+FAILED tests/test_option_file_envvar.py::test_help_hides_file_envvar_without_show_envvar
+FAILED tests/test_option_file_envvar.py::test_unused_feature_keeps_existing_behaviour
+FAILED tests/test_option_file_envvar.py::test_unused_feature_info_dict_unchanged
+38 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 24.33s

@@ -1,0 +1,301 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+.....................................F.FFFFFFFFFFFFFFFFFFFFFFFF......... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+.......................................................ss............... [ 63%]
+...........ssss................................ssssssssssss............. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..................................ssss.ssssss........................... [ 75%]
+...s.s...................................................sssssssssssssss [ 78%]
+sssssssssssssssssssssssssssssssssssssssssssssss......................... [ 81%]
+..................sssss...sssss......................................... [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+_____________________ test_parameter_default_and_storage ______________________
+tests\test_group_unique_prefix_matching.py:38: in test_parameter_default_and_storage
+    assert click.Group("cli").allow_prefix_matching is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'allow_prefix_matching'
+____________________ test_attribute_set_after_construction ____________________
+tests\test_group_unique_prefix_matching.py:79: in test_attribute_set_after_construction
+    assert result.exit_code == 0, result.output
+E   AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E     Try 'cli --help' for help.
+E     
+E     Error: No such command 'st'.
+E     
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+________________ test_unique_prefix_invokes_command[s-status] _________________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________ test_unique_prefix_invokes_command[stat-status] _______________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+______________ test_unique_prefix_invokes_command[statu-status] _______________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+________________ test_unique_prefix_invokes_command[c-commit] _________________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________ test_unique_prefix_invokes_command[comm-commit] _______________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_________________ test_unique_prefix_invokes_command[p-push] __________________
+tests\test_group_unique_prefix_matching.py:99: in test_unique_prefix_invokes_command
+    cli, calls = _make_cli(allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________ test_exact_match_wins_over_longer_names ___________________
+tests\test_group_unique_prefix_matching.py:108: in test_exact_match_wins_over_longer_names
+    cli, calls = _make_cli(("stat", "status"), allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________ test_resolve_command_returns_full_name ____________________
+tests\test_group_unique_prefix_matching.py:130: in test_resolve_command_returns_full_name
+    cli, _calls = _make_cli(allow_prefix_matching=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________________ test_subcontext_uses_full_name ________________________
+tests\test_group_unique_prefix_matching.py:143: in test_subcontext_uses_full_name
+    @click.group(allow_prefix_matching=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________________ test_default_map_uses_full_name _______________________
+tests\test_group_unique_prefix_matching.py:174: in test_default_map_uses_full_name
+    @click.group(allow_prefix_matching=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+________________________ test_ambiguous_prefix_errors _________________________
+tests\test_group_unique_prefix_matching.py:193: in test_ambiguous_prefix_errors
+    cli, calls = _make_cli(("status", "stash", "commit"), allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+______________ test_ambiguous_candidates_sorted_and_usage_error _______________
+tests\test_group_unique_prefix_matching.py:209: in test_ambiguous_candidates_sorted_and_usage_error
+    cli = InsertionOrderGroup("cli", allow_prefix_matching=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________ test_ambiguous_message_uses_typed_token ___________________
+tests\test_group_unique_prefix_matching.py:226: in test_ambiguous_message_uses_typed_token
+    cli, calls = _make_cli(
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________ test_no_candidate_error_unchanged[xyz] ____________________
+tests\test_group_unique_prefix_matching.py:246: in test_no_candidate_error_unchanged
+    enabled, _calls_on = _make_cli(allow_prefix_matching=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_________________ test_no_candidate_error_unchanged[statusx] __________________
+tests\test_group_unique_prefix_matching.py:246: in test_no_candidate_error_unchanged
+    enabled, _calls_on = _make_cli(allow_prefix_matching=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+______________________ test_empty_token_is_not_a_prefix _______________________
+tests\test_group_unique_prefix_matching.py:260: in test_empty_token_is_not_a_prefix
+    cli, calls = _make_cli(("status",), allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________ test_token_normalize_func_applies_to_candidates _______________
+tests\test_group_unique_prefix_matching.py:273: in test_token_normalize_func_applies_to_candidates
+    cli, calls = _make_cli(
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________ test_hidden_command_requires_exact_name ___________________
+tests\test_group_unique_prefix_matching.py:297: in test_hidden_command_requires_exact_name
+    cli, calls = _make_cli(("status",), hidden=("secret",), allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+________________ test_hidden_command_not_counted_as_candidate _________________
+tests\test_group_unique_prefix_matching.py:311: in test_hidden_command_not_counted_as_candidate
+    cli, calls = _make_cli(("deploy",), hidden=("debug",), allow_prefix_matching=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________________________ test_chain_mode _______________________________
+tests\test_group_unique_prefix_matching.py:323: in test_chain_mode
+    cli, calls = _make_cli(
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+___________________________ test_command_collection ___________________________
+tests\test_group_unique_prefix_matching.py:346: in test_command_collection
+    cli = click.CommandCollection("cli", sources=[g1, g2], allow_prefix_matching=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:2165: in __init__
+    super().__init__(name, **kwargs)
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_____________________ test_nested_groups_have_own_setting _____________________
+tests\test_group_unique_prefix_matching.py:368: in test_nested_groups_have_own_setting
+    @click.group(allow_prefix_matching=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+_______________________ test_shell_completion_unchanged _______________________
+tests\test_group_unique_prefix_matching.py:418: in test_shell_completion_unchanged
+    cli, _calls = _make_cli(("status", "stash", "commit"), allow_prefix_matching=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_group_unique_prefix_matching.py:19: in _make_cli
+    cli = click.Group("cli", **group_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_matching'
+=========================== short test summary info ===========================
+FAILED tests/test_group_unique_prefix_matching.py::test_parameter_default_and_storage
+FAILED tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[s-status]
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[stat-status]
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[statu-status]
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[c-commit]
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[comm-commit]
+FAILED tests/test_group_unique_prefix_matching.py::test_unique_prefix_invokes_command[p-push]
+FAILED tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names
+FAILED tests/test_group_unique_prefix_matching.py::test_resolve_command_returns_full_name
+FAILED tests/test_group_unique_prefix_matching.py::test_subcontext_uses_full_name
+FAILED tests/test_group_unique_prefix_matching.py::test_default_map_uses_full_name
+FAILED tests/test_group_unique_prefix_matching.py::test_ambiguous_prefix_errors
+FAILED tests/test_group_unique_prefix_matching.py::test_ambiguous_candidates_sorted_and_usage_error
+FAILED tests/test_group_unique_prefix_matching.py::test_ambiguous_message_uses_typed_token
+FAILED tests/test_group_unique_prefix_matching.py::test_no_candidate_error_unchanged[xyz]
+FAILED tests/test_group_unique_prefix_matching.py::test_no_candidate_error_unchanged[statusx]
+FAILED tests/test_group_unique_prefix_matching.py::test_empty_token_is_not_a_prefix
+FAILED tests/test_group_unique_prefix_matching.py::test_token_normalize_func_applies_to_candidates
+FAILED tests/test_group_unique_prefix_matching.py::test_hidden_command_requires_exact_name
+FAILED tests/test_group_unique_prefix_matching.py::test_hidden_command_not_counted_as_candidate
+FAILED tests/test_group_unique_prefix_matching.py::test_chain_mode - TypeErro...
+FAILED tests/test_group_unique_prefix_matching.py::test_command_collection - ...
+FAILED tests/test_group_unique_prefix_matching.py::test_nested_groups_have_own_setting
+FAILED tests/test_group_unique_prefix_matching.py::test_shell_completion_unchanged
+25 failed, 2357 passed, 102 skipped, 31000 deselected, 1 xfailed in 19.76s

@@ -1,0 +1,68 @@
+[
+  {
+    "attempt": 0,
+    "ok": false,
+    "stage": "alignment",
+    "problems": [
+      "spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): 'Continue? [y/N]:'; \"Error: 'y' is not a valid integer.\"; 'Error: must be even'"
+    ],
+    "f2p": 22,
+    "p2p": 2359,
+    "feature_p2p": [
+      "tests/test_prompt_max_attempts.py::test_confirm_unlimited_by_default[kwargs0]",
+      "tests/test_prompt_max_attempts.py::test_option_without_limit_keeps_prompting",
+      "tests/test_prompt_max_attempts.py::test_prompt_unlimited_by_default[kwargs0]"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+        "oracle_reason": "22/22 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+        "oracle_reason": "22/22 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": null,
+    "review_passed": null,
+    "seconds": 96.12
+  },
+  {
+    "attempt": 1,
+    "ok": true,
+    "stage": "accepted",
+    "problems": [],
+    "f2p": 22,
+    "p2p": 2359,
+    "feature_p2p": [
+      "tests/test_prompt_max_attempts.py::test_confirm_unlimited_by_default[kwargs0]",
+      "tests/test_prompt_max_attempts.py::test_option_without_limit_keeps_prompting",
+      "tests/test_prompt_max_attempts.py::test_prompt_unlimited_by_default[kwargs0]"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+        "oracle_reason": "22/22 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+        "oracle_reason": "22/22 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": 0.825,
+    "review_passed": true,
+    "seconds": 171.35
+  }
+]

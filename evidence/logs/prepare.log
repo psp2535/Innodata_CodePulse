@@ -1,0 +1,4 @@
+11:14:44 INFO    cloning https://github.com/pallets/click.git -> .\.work\repos\click
+11:14:46 INFO    base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (8.5.1, 2026-11-05T22:25:43-08:00) verified
+11:14:46 INFO    creating local test virtualenv .\.work\venv
+11:15:36 INFO    baseline green: {'passed': 2356, 'xfailed': 1, 'skipped': 102} (10.5s)

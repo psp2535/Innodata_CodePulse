@@ -1,0 +1,62 @@
+{
+  "call_id": "judge-prompt-max-attempts-limit-a1",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_hash": "420c6cf33118ca6d50a6ca711607a3e2f3fb9d6c64ce9ef22b8563899ca0570a",
+  "prompt_chars": 26011,
+  "meta": {
+    "input_tokens": 11541,
+    "output_tokens": 4754,
+    "cost_usd": 0.1809,
+    "session_id": "7c1a8500-4f45-4e4b-a6d2-596a9cd77ae2",
+    "seconds": 43.5
+  },
+  "response": {
+    "criteria": [
+      {
+        "name": "feature_not_bugfix",
+        "verdict": "pass",
+        "explanation": "Adds new opt-in keyword arguments (`max_attempts` on prompt/confirm, `prompt_max_attempts` on Option) with new abort behaviour; defaults preserve existing behaviour. Not a bug fix or refactor."
+      },
+      {
+        "name": "realistic",
+        "verdict": "pass",
+        "explanation": "A retry limit like sudo/ssh's \"three strikes\" is a reasonable request for CI and piped-input scripts. It fits click's existing Abort / 'Aborted!' handling and its style of adding keyword arguments to prompt/confirm/Option."
+      },
+      {
+        "name": "behavior_in_task_description",
+        "verdict": "pass",
+        "explanation": "Every asserted detail is in the spec: parameter names and defaults, the exact ValueError message, the error strings ('Error: <message>', 'Error: must be even', 'Error: invalid input', 'Error: The two entered values do not match.'), 'Aborted!' with exit code 1, the prompt shown exactly max_attempts times, empty input counting only without a default (prompt) or with default=None (confirm), per-call counting, the bool flag going through confirm, the Option.prompt_max_attempts attribute defaulting to None, and to_info_dict being unchanged."
+      },
+      {
+        "name": "behavior_in_tests",
+        "verdict": "pass",
+        "explanation": "Requirements 1–11 are all covered: ValueError for 0 and -1 before prompting (output checked); conversion, empty-input, mismatch and callback BadParameter failures; the shared counter; a valid value on the last attempt; per-call reset; confirm with invalid answers, empty input, and defaults; the Option attribute, value prompts and bool-flag prompts; the callback not being invoked on abort; the to_info_dict comparison; and unlimited behaviour for both omitted and explicit None."
+      },
+      {
+        "name": "implementation_agnostic_tests",
+        "verdict": "pass",
+        "explanation": "Tests use only public APIs through CliRunner and check output, exit codes, exception types and the public attribute. They do not depend on private helpers or call order. Output checks use substring and count matches on strings the spec defines."
+      },
+      {
+        "name": "unambiguous",
+        "verdict": "pass",
+        "explanation": "The counting rules, when the abort happens, error output and defaults are stated precisely, with worked examples. One untested edge (whether empty input at the confirmation prompt counts) is left unstated, but no test depends on it, so it does not block a correct implementation."
+      },
+      {
+        "name": "no_solution_leak",
+        "verdict": "pass",
+        "explanation": "The spec describes only public signatures and observable behaviour. It does not mention private helpers (_check_max_attempts/_attempt_failed), where in the loop the counting happens, or how process_value is wired in."
+      },
+      {
+        "name": "informative_test_structure",
+        "verdict": "pass",
+        "explanation": "Tests are grouped by section comments (argument validation / prompt / confirm / Option), and each has a docstring naming the requirement numbers it checks. Shared helpers keep them short."
+      }
+    ],
+    "required_fixes": [],
+    "difficulty": "easy",
+    "summary": "This is a well-specified, opt-in feature task: add max_attempts to click.prompt/click.confirm and prompt_max_attempts to click.Option. The spec and hidden tests agree: every exact string, exit code, prompt count and counting rule the tests check is in instruction.md, and every requirement is tested through public behaviour only. The only gap is that the spec doesn't say whether empty input at the confirmation prompt counts as a failure; nothing tests it, so it is harmless. The reference change is about 40 lines across termui.py and core.py, so this is easy for a strong engineer."
+  }
+}

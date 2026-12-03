@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "innodata-click/click-duration-parameter-type-timedelta"
+version = "1.0.0"
+description = "Add a Duration parameter type returning datetime.timedelta - Add `click.Duration(default_unit=\"s\", min=None, max=None)`, which parses compact duration strings like `1h30m`, `250ms` or `1.5d` into `datetime.timedelta`. It supports a configurable unit for bare numbers and inclusive "
+authors = [{ name = "Pathange Sai Pranav" }, { name = "Chakali Surendra" }, { name = "Satwik Duppala" }, { name = "Gedela Sasidhar Chakrapani" }]
+keywords = ["click", "python", "feature-development", "param-type"]
+
+[metadata]
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+license_file = "LICENSE.txt"
+license_note = "Repository code is BSD-3-Clause (pallets/click). Task specification, tests and reference patch are released under the same licence."
+task_type = "feature"
+category = "param-type"
+difficulty = "medium"
+fail_to_pass_count = 58
+pass_to_pass_count = 2358
+mutation_score = 0.95
+generator = "click-task-factory 1.0.0"
+generator_model = "claude-opus-5-5"
+created = "2026-12-03"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+os = "linux"

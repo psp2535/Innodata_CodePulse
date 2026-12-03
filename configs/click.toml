@@ -1,0 +1,66 @@
+# Task-factory configuration for pallets/click.
+# Every path below is relative to the task-factory checkout unless absolute.
+
+[repo]
+name = "click"
+slug = "pallets/click"
+url = "https://github.com/pallets/click.git"
+# Real, stable upstream release tag; the factory verifies the tag resolves to the
+# recorded 40-character commit and that the full test-suite passes there.
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+# Upstream branch used for the novelty check ("generated features must not exist upstream").
+upstream_ref = "origin/main"
+license = "BSD-3-Clause"
+license_file = "LICENSE.txt"
+language = "python"
+package = "click"
+source_dir = "src/click"
+test_dir = "tests"
+changelog = "CHANGES.md"
+# The next upstream release; reference solutions use it for `versionadded`/changelog.
+next_version = "8.6.0"
+
+[environment]
+# Multi-arch (amd64 + arm64) index digest of python:3.14-slim, resolved from Docker Hub
+# on 2026-12-03; the tag is kept for readability, the digest makes builds reproducible.
+base_image = "python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+# Documented upstream dev install (`pip install -e .` + pytest). pytest is pinned to
+# the version recorded in the repository's own uv.lock at the base commit.
+install_command = "pip install -e . \"pytest==9.0.2\""
+local_requirements = ["pytest==9.0.2"]
+pytest_args = []
+pytest_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+build_timeout_sec = 900
+agent_timeout_sec = 3600
+verifier_timeout_sec = 900
+
+[factory]
+org = "innodata-click"
+# Team CodePulse - authors written into every task.toml [task].authors.
+authors = [
+    { name = "Pathange Sai Pranav" },
+    { name = "Chakali Surendra" },
+    { name = "Satwik Duppala" },
+    { name = "Gedela Sasidhar Chakrapani" },
+]
+target_tasks = 5
+candidates_per_round = 12
+max_rounds = 3
+max_repair_rounds = 3
+min_fail_to_pass = 6
+min_mutation_score = 0.70
+max_mutants = 40
+flake_runs = 2
+
+[llm]
+# backend: "claude-code" (headless `claude -p`), "anthropic" (Anthropic Python SDK),
+# "replay" (recorded responses only, no network, fully deterministic), or "auto"
+# (replay when a recording exists, otherwise the live backend in `live_backend`).
+backend = "auto"
+live_backend = "claude-code"
+model = "claude-opus-5-5"
+effort = "high"
+cache_dir = "llm_cache"

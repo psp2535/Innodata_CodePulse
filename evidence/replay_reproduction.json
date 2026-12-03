@@ -1,0 +1,43 @@
+{
+  "command": "python -m taskfactory --llm replay --tasks-dir <fresh> --evidence-dir <fresh> run",
+  "date": "2026-12-03",
+  "llm_calls": 18,
+  "live_calls": 0,
+  "replayed_calls": 18,
+  "cost_usd": 0.0,
+  "prompt_drift": [
+    "repair-option-file-envvar-secrets-a1",
+    "repair-option-help-group-sections-a1"
+  ],
+  "task_files_compared": 65,
+  "byte_identical": 65,
+  "readme_note": "README.md task cards differed only in the wording of the mutation row (packager vs `mutate` template); the packager template was aligned and re-rendering confirms identical READMEs. After the replay, the team's names were added to configs/click.toml and written into every task.toml `authors` line with `python -m taskfactory render-env` (one line per task, no regeneration); a replay with the current config renders the same authors line.",
+  "replayed_local_matrix": [
+    {
+      "task": "duration-parameter-type-timedelta",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "group-unique-prefix-matching",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "option-file-envvar-secrets",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "option-help-group-sections",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "prompt-max-attempts-limit",
+      "nop": 0.0,
+      "oracle": 1.0
+    }
+  ],
+  "accepted": 5
+}

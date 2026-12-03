@@ -1,0 +1,449 @@
+{
+  "generated": 53,
+  "equivalent_filtered": 0,
+  "evaluated": 40,
+  "killed": 38,
+  "survived": 2,
+  "score": 0.95,
+  "clean_run_ok": true,
+  "by_kind": {
+    "hunk-revert": {
+      "total": 4,
+      "killed": 4
+    },
+    "string-corrupt": {
+      "total": 6,
+      "killed": 6
+    },
+    "compare-flip": {
+      "total": 7,
+      "killed": 7
+    },
+    "negate-if": {
+      "total": 7,
+      "killed": 7
+    },
+    "remove-raise": {
+      "total": 1,
+      "killed": 1
+    },
+    "return-none": {
+      "total": 5,
+      "killed": 3
+    },
+    "int-change": {
+      "total": 2,
+      "killed": 2
+    },
+    "remove-call": {
+      "total": 6,
+      "killed": 6
+    },
+    "boolop-swap": {
+      "total": 2,
+      "killed": 2
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "kind": "hunk-revert",
+      "path": "src/click/__init__.py",
+      "line": 59,
+      "description": "reverted changed lines 59-59",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_exported_top_level",
+      "diff": "--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -58,3 +58,2 @@\n from .types import DateTime as DateTime\n-from .types import Duration as Duration\n from .types import File as File\n"
+    },
+    {
+      "id": "M02",
+      "kind": "hunk-revert",
+      "path": "src/click/types.py",
+      "line": 7,
+      "description": "reverted changed lines 7-7",
+      "killed": true,
+      "killed_by": "",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -6,3 +6,2 @@\n import os\n-import re\n import stat\n"
+    },
+    {
+      "id": "M03",
+      "kind": "hunk-revert",
+      "path": "src/click/types.py",
+      "line": 13,
+      "description": "reverted changed lines 13-13",
+      "killed": true,
+      "killed_by": "",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -12,3 +12,2 @@\n from datetime import datetime\n-from datetime import timedelta\n from gettext import gettext as _\n"
+    },
+    {
+      "id": "M04",
+      "kind": "hunk-revert",
+      "path": "src/click/types.py",
+      "line": 593,
+      "description": "reverted changed lines 593-742",
+      "killed": true,
+      "killed_by": "",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -592,152 +592,2 @@\n         return \"DateTime\"\n-\n-\n-#: Maps the unit suffixes accepted by :class:`Duration` to the matching\n-#: :class:`datetime.timedelta` keyword argument.\n-_DURATION_UNITS: dict[str, str] = {\n-    \"ms\": \"milliseconds\",\n-    \"s\": \"seconds\",\n-    \"m\": \"minutes\",\n-    \"h\": \"hours\",\n-    \"d\": \"days\",\n-    \"w\": \"weeks\",\n-}\n-_DURATION_NUMBER = r\"\\d+(?:\\.\\d+)?\"\n-# ``ms`` must come before ``m`` so it is matched as a whole.\n-_DURATION_UNIT = r\"ms|s|m|h|d|w\"\n-_duration_number_re = re.compile(_DURATION_NUMBER, re.ASCII)\n-_duration_component_re = re.compile(\n-    rf\"({_DURATION_NUMBER})({_DURATION_UNIT})\", re.ASCII\n-)\n-_duration_re = re.compile(rf\"(?:{_DURATION_NUMBER}(?:{_DURATION_UNIT}))+\", re.ASCII)\n-\n-\n-class DurationInfoDict(ParamTypeInfoDict):\n-    default_unit: str\n-    min: float | None\n-    max: float | None\n-\n-\n-class Duration(ParamType[timedelta]):\n-    \"\"\"Convert compact duration strings such as ``1h30m``, ``250ms`` or\n-    ``1.5d`` into :class:`datetime.timedelta` objects.\n-\n-    A duration is a sequence of ``<number><unit>`` components without\n-    separators. The number may have a fractional part. Units are\n-    case-sensitive: ``ms`` (milliseconds), ``s`` (seconds), ``m``\n-    (minutes), ``h`` (hours), ``d`` (days) and ``w`` (weeks). Each unit\n-    may appear at most once, in any order. A single bare number without\n-    a unit is interpreted using ``default_unit``.\n-\n-    :param default_unit: The unit "
+    },
+    {
+      "id": "M05",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 598,
+      "description": "string 'milliseconds' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[ms-250-expected1]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -597,3 +597,3 @@\n _DURATION_UNITS: dict[str, str] = {\n-    \"ms\": \"milliseconds\",\n+    \"ms\": 'millis#MUT#econds',\n     \"s\": \"seconds\",\n"
+    },
+    {
+      "id": "M06",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 602,
+      "description": "string 'days' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[d-2-expected4]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -601,3 +601,3 @@\n     \"h\": \"hours\",\n-    \"d\": \"days\",\n+    \"d\": 'da#MUT#ys',\n     \"w\": \"weeks\",\n"
+    },
+    {
+      "id": "M07",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 640,
+      "description": "string 'duration' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_name_and_metavar_in_help",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -639,3 +639,3 @@\n \n-    name = \"duration\"\n+    name = 'dura#MUT#tion'\n \n"
+    },
+    {
+      "id": "M08",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 652,
+      "description": "default_unit not in _DURATION_UNITS -> default_unit in _DURATION_UNITS",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_exported_top_level",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -651,3 +651,3 @@\n     ) -> None:\n-        if default_unit not in _DURATION_UNITS:\n+        if (default_unit in _DURATION_UNITS):\n             units = \", \".join(map(repr, _DURATION_UNITS))\n"
+    },
+    {
+      "id": "M09",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 652,
+      "description": "if-condition negated: default_unit not in _DURATION_UNITS",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_exported_top_level",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -651,3 +651,3 @@\n     ) -> None:\n-        if default_unit not in _DURATION_UNITS:\n+        if not (default_unit not in _DURATION_UNITS):\n             units = \", \".join(map(repr, _DURATION_UNITS))\n"
+    },
+    {
+      "id": "M10",
+      "kind": "remove-raise",
+      "path": "src/click/types.py",
+      "line": 654,
+      "description": "removed raise ValueError(f\"'default_unit' must be one of {units}",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_invalid_default_unit_raises[sec]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -653,5 +653,3 @@\n             units = \", \".join(map(repr, _DURATION_UNITS))\n-            raise ValueError(\n-                f\"'default_unit' must be one of {units}, got {default_unit!r}.\"\n-            )\n+            pass\n \n"
+    },
+    {
+      "id": "M11",
+      "kind": "return-none",
+      "path": "src/click/types.py",
+      "line": 663,
+      "description": "return {'default_unit': self.default_unit, 'min': None if -> return None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_to_info_dict",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -662,8 +662,3 @@\n     def to_info_dict(self) -> DurationInfoDict:\n-        return {\n-            \"default_unit\": self.default_unit,\n-            \"min\": None if self.min is None else self.min.total_seconds(),\n-            \"max\": None if self.max is None else self.max.total_seconds(),\n-            **super().to_info_dict(),\n-        }\n+        return None\n \n"
+    },
+    {
+      "id": "M12",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 664,
+      "description": "string 'default_unit' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_to_info_dict",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -663,3 +663,3 @@\n         return {\n-            \"default_unit\": self.default_unit,\n+            'defaul#MUT#t_unit': self.default_unit,\n             \"min\": None if self.min is None else self.min.total_seconds(),\n"
+    },
+    {
+      "id": "M13",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 665,
+      "description": "self.min is None -> self.min is not None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_to_info_dict",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -664,3 +664,3 @@\n             \"default_unit\": self.default_unit,\n-            \"min\": None if self.min is None else self.min.total_seconds(),\n+            \"min\": None if (self.min is not None) else self.min.total_seconds(),\n             \"max\": None if self.max is None else self.max.total_seconds(),\n"
+    },
+    {
+      "id": "M14",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 666,
+      "description": "self.max is None -> self.max is not None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_to_info_dict",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -665,3 +665,3 @@\n             \"min\": None if self.min is None else self.min.total_seconds(),\n-            \"max\": None if self.max is None else self.max.total_seconds(),\n+            \"max\": None if (self.max is not None) else self.max.total_seconds(),\n             **super().to_info_dict(),\n"
+    },
+    {
+      "id": "M15",
+      "kind": "return-none",
+      "path": "src/click/types.py",
+      "line": 671,
+      "description": "return 'DURATION' -> return None",
+      "killed": false,
+      "killed_by": "",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -670,3 +670,3 @@\n     def get_metavar(self, param: Parameter, ctx: Context) -> str:\n-        return \"DURATION\"\n+        return None\n \n"
+    },
+    {
+      "id": "M16",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 671,
+      "description": "string 'DURATION' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_name_and_metavar_in_help",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -670,3 +670,3 @@\n     def get_metavar(self, param: Parameter, ctx: Context) -> str:\n-        return \"DURATION\"\n+        return 'DURA#MUT#TION'\n \n"
+    },
+    {
+      "id": "M17",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 679,
+      "description": "if-condition negated: _duration_number_re.fullmatch(text)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -678,3 +678,3 @@\n \n-        if _duration_number_re.fullmatch(text):\n+        if not (_duration_number_re.fullmatch(text)):\n             components = [(text, self.default_unit)]\n"
+    },
+    {
+      "id": "M18",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 681,
+      "description": "if-condition negated: _duration_re.fullmatch(text)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_valid_strings_on_command_line[1h30m-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -680,3 +680,3 @@\n             components = [(text, self.default_unit)]\n-        elif _duration_re.fullmatch(text):\n+        elif not (_duration_re.fullmatch(text)):\n             components = [\n"
+    },
+    {
+      "id": "M19",
+      "kind": "int-change",
+      "path": "src/click/types.py",
+      "line": 683,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_valid_strings_on_command_line[1h30m-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -682,3 +682,3 @@\n             components = [\n-                (match.group(1), match.group(2))\n+                (match.group(2), match.group(2))\n                 for match in _duration_component_re.finditer(text)\n"
+    },
+    {
+      "id": "M20",
+      "kind": "int-change",
+      "path": "src/click/types.py",
+      "line": 683,
+      "description": "2 -> 3",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_valid_strings_on_command_line[1h30m-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -682,3 +682,3 @@\n             components = [\n-                (match.group(1), match.group(2))\n+                (match.group(1), match.group(3))\n                 for match in _duration_component_re.finditer(text)\n"
+    },
+    {
+      "id": "M21",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 687,
+      "description": "removed call self.fail(invalid, param, ctx)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_malformed_input_fails[-'']",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -686,3 +686,3 @@\n         else:\n-            self.fail(invalid, param, ctx)\n+            pass\n \n"
+    },
+    {
+      "id": "M22",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 692,
+      "description": "unit in seen -> unit not in seen",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -691,3 +691,3 @@\n         for _number, unit in components:\n-            if unit in seen:\n+            if (unit not in seen):\n                 self.fail(\n"
+    },
+    {
+      "id": "M23",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 692,
+      "description": "if-condition negated: unit in seen",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -691,3 +691,3 @@\n         for _number, unit in components:\n-            if unit in seen:\n+            if not (unit in seen):\n                 self.fail(\n"
+    },
+    {
+      "id": "M24",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 693,
+      "description": "removed call self.fail(_('{value!r} is not a valid duration: un",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_repeated_unit_fails[1h2h-h]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -692,9 +692,3 @@\n             if unit in seen:\n-                self.fail(\n-                    _(\n-                        \"{value!r} is not a valid duration: unit {unit!r} is repeated.\"\n-                    ).format(value=text, unit=unit),\n-                    param,\n-                    ctx,\n-                )\n+                pass\n \n"
+    },
+    {
+      "id": "M25",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 701,
+      "description": "removed call seen.add(unit)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_repeated_unit_fails[1h2h-h]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -700,3 +700,3 @@\n \n-            seen.add(unit)\n+            pass\n \n"
+    },
+    {
+      "id": "M26",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 709,
+      "description": "removed call self.fail(invalid, param, ctx)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_huge_value_is_invalid",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -708,3 +708,3 @@\n         except (OverflowError, ValueError):\n-            self.fail(invalid, param, ctx)\n+            pass\n \n"
+    },
+    {
+      "id": "M27",
+      "kind": "return-none",
+      "path": "src/click/types.py",
+      "line": 711,
+      "description": "return rv -> return None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -710,3 +710,3 @@\n \n-        return rv\n+        return None\n \n"
+    },
+    {
+      "id": "M28",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 716,
+      "description": "if-condition negated: isinstance(value, timedelta)",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -715,3 +715,3 @@\n     ) -> timedelta:\n-        if isinstance(value, timedelta):\n+        if not (isinstance(value, timedelta)):\n             rv = value\n"
+    },
+    {
+      "id": "M29",
+      "kind": "boolop-swap",
+      "path": "src/click/types.py",
+      "line": 721,
+      "description": "and/or swapped in self.min is not None and rv < self.min",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -720,3 +720,3 @@\n \n-        if self.min is not None and rv < self.min:\n+        if (self.min is not None or rv < self.min):\n             self.fail(\n"
+    },
+    {
+      "id": "M30",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 721,
+      "description": "rv < self.min -> rv >= self.min",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bounds_are_inclusive[10s-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -720,3 +720,3 @@\n \n-        if self.min is not None and rv < self.min:\n+        if self.min is not None and (rv >= self.min):\n             self.fail(\n"
+    },
+    {
+      "id": "M31",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 721,
+      "description": "self.min is not None -> self.min is None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -720,3 +720,3 @@\n \n-        if self.min is not None and rv < self.min:\n+        if (self.min is None) and rv < self.min:\n             self.fail(\n"
+    },
+    {
+      "id": "M32",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 721,
+      "description": "if-condition negated: self.min is not None and rv < self.min",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -720,3 +720,3 @@\n \n-        if self.min is not None and rv < self.min:\n+        if not (self.min is not None and rv < self.min):\n             self.fail(\n"
+    },
+    {
+      "id": "M33",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 722,
+      "description": "removed call self.fail(_('{value} is shorter than the minimum d",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_below_minimum_fails",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -721,9 +721,3 @@\n         if self.min is not None and rv < self.min:\n-            self.fail(\n-                _(\"{value} is shorter than the minimum duration of {min}.\").format(\n-                    value=str(rv), min=str(self.min)\n-                ),\n-                param,\n-                ctx,\n-            )\n+            pass\n \n"
+    },
+    {
+      "id": "M34",
+      "kind": "boolop-swap",
+      "path": "src/click/types.py",
+      "line": 730,
+      "description": "and/or swapped in self.max is not None and rv > self.max",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -729,3 +729,3 @@\n \n-        if self.max is not None and rv > self.max:\n+        if (self.max is not None or rv > self.max):\n             self.fail(\n"
+    },
+    {
+      "id": "M35",
+      "kind": "compare-flip",
+      "path": "src/click/types.py",
+      "line": 730,
+      "description": "rv > self.max -> rv <= self.max",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bounds_are_inclusive[10s-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -729,3 +729,3 @@\n \n-        if self.max is not None and rv > self.max:\n+        if self.max is not None and (rv <= self.max):\n             self.fail(\n"
+    },
+    {
+      "id": "M36",
+      "kind": "negate-if",
+      "path": "src/click/types.py",
+      "line": 730,
+      "description": "if-condition negated: self.max is not None and rv > self.max",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -729,3 +729,3 @@\n \n-        if self.max is not None and rv > self.max:\n+        if not (self.max is not None and rv > self.max):\n             self.fail(\n"
+    },
+    {
+      "id": "M37",
+      "kind": "remove-call",
+      "path": "src/click/types.py",
+      "line": 731,
+      "description": "removed call self.fail(_('{value} is longer than the maximum du",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_above_maximum_fails",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -730,9 +730,3 @@\n         if self.max is not None and rv > self.max:\n-            self.fail(\n-                _(\"{value} is longer than the maximum duration of {max}.\").format(\n-                    value=str(rv), max=str(self.max)\n-                ),\n-                param,\n-                ctx,\n-            )\n+            pass\n \n"
+    },
+    {
+      "id": "M38",
+      "kind": "string-corrupt",
+      "path": "src/click/types.py",
+      "line": 732,
+      "description": "string '{value} is longer than the max' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_above_maximum_fails",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -731,3 +731,3 @@\n             self.fail(\n-                _(\"{value} is longer than the maximum duration of {max}.\").format(\n+                _('{value} is longer than the#MUT# maximum duration of {max}.').format(\n                     value=str(rv), max=str(self.max)\n"
+    },
+    {
+      "id": "M39",
+      "kind": "return-none",
+      "path": "src/click/types.py",
+      "line": 739,
+      "description": "return rv -> return None",
+      "killed": true,
+      "killed_by": "tests/test_duration_parameter_type.py::test_bare_number_uses_default_unit[s-90-expected0]",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -738,3 +738,3 @@\n \n-        return rv\n+        return None\n \n"
+    },
+    {
+      "id": "M40",
+      "kind": "return-none",
+      "path": "src/click/types.py",
+      "line": 742,
+      "description": "return 'Duration' -> return None",
+      "killed": false,
+      "killed_by": "",
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -741,3 +741,3 @@\n     def __repr__(self) -> str:\n-        return \"Duration\"\n+        return None\n \n"
+    }
+  ]
+}

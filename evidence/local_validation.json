@@ -1,0 +1,52 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+    "oracle_reason": "58/58 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 23.96,
+    "oracle_pytest_seconds": 22.77,
+    "passed": true
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+    "oracle_reason": "25/25 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 24.95,
+    "oracle_pytest_seconds": 22.77,
+    "passed": true
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/38 feature (fail_to_pass) tests passed",
+    "oracle_reason": "38/38 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 28.72,
+    "oracle_pytest_seconds": 24.7,
+    "passed": true
+  },
+  {
+    "task": "option-help-group-sections",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/18 feature (fail_to_pass) tests passed",
+    "oracle_reason": "18/18 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 23.04,
+    "oracle_pytest_seconds": 22.62,
+    "passed": true
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+    "oracle_reason": "22/22 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 21.93,
+    "oracle_pytest_seconds": 20.61,
+    "passed": true
+  }
+]

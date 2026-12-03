@@ -1,0 +1,148 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..c14c601 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add `allow_prefix_matching` to {class}`Group`. When enabled, a subcommand can
++  be invoked by any prefix that identifies exactly one visible command, such as
++  `st` for `status`. An exact match always wins, hidden commands require their
++  exact name, and an ambiguous prefix is a usage error listing the candidates.
++  Works with `token_normalize_func`, chain mode, and {class}`CommandCollection`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9a79ae5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,15 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param allow_prefix_matching: Allow invoking a subcommand by any prefix of
++        its name that identifies exactly one visible command. An exact match
++        always wins, hidden commands are only reachable by their exact name,
++        and an ambiguous prefix is a usage error listing the candidates.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``allow_prefix_matching`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1725,6 +1732,7 @@ class Group(Command):
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
++    allow_prefix_matching: bool
+     _result_callback: t.Callable[..., t.Any] | None
+ 
+     def __init__(
+@@ -1738,6 +1746,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_prefix_matching: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1771,6 +1780,12 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++
++        #: Resolve a subcommand from a unique prefix of its name when no
++        #: command matches exactly. Only applies to this group.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.allow_prefix_matching = allow_prefix_matching
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -2088,7 +2103,20 @@ class Group(Command):
+     def resolve_command(
+         self, ctx: Context, args: list[str]
+     ) -> tuple[str | None, Command | None, list[str]]:
++        """Find the subcommand named by the first item of ``args``.
++
++        Returns the resolved command name, the command, and the remaining
++        arguments. The name is looked up with :meth:`get_command`, then again
++        after applying :attr:`Context.token_normalize_func`. If
++        :attr:`allow_prefix_matching` is enabled and nothing matched exactly,
++        a prefix identifying exactly one visible command is accepted, and that
++        command's full name is returned.
++
++        .. versionchanged:: 8.6.0
++            Supports unique prefix matching with ``allow_prefix_matching``.
++        """
+         cmd_name = make_str(args[0])
++        original_cmd_name = cmd_name
+ 
+         # Get the command
+         cmd = self.get_command(ctx, cmd_name)
+@@ -2099,6 +2127,24 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # Still no exact match, so accept a prefix that identifies exactly
++        # one visible command. An empty name is never treated as a prefix.
++        if cmd is None and self.allow_prefix_matching and cmd_name:
++            matches = self._get_prefix_matches(ctx, cmd_name)
++
++            if len(matches) == 1:
++                cmd_name, cmd = matches[0]
++            elif len(matches) > 1 and not ctx.resilient_parsing:
++                raise UsageError(
++                    _(
++                        "Command '{name}' is ambiguous. Possible matches: {matches}."
++                    ).format(
++                        name=original_cmd_name,
++                        matches=", ".join(sorted(name for name, _cmd in matches)),
++                    ),
++                    ctx,
++                )
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like
+@@ -2111,6 +2157,34 @@ class Group(Command):
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
++    def _get_prefix_matches(
++        self, ctx: Context, prefix: str
++    ) -> list[tuple[str, Command]]:
++        """Return the visible subcommands whose name starts with ``prefix``.
++
++        Each listed name is normalized with
++        :attr:`Context.token_normalize_func` before comparison. Hidden
++        commands are skipped.
++
++        :param ctx: Invocation context for this group.
++        :param prefix: The (already normalized) name typed by the user.
++        """
++        normalize = ctx.token_normalize_func
++        matches: list[tuple[str, Command]] = []
++
++        for name in self.list_commands(ctx):
++            normalized = normalize(name) if normalize is not None else name
++
++            if not normalized.startswith(prefix):
++                continue
++
++            command = self.get_command(ctx, name)
++
++            if command is not None and not command.hidden:
++                matches.append((name, command))
++
++        return matches
++
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks
+         at the names of options, subcommands, and chained

@@ -1,0 +1,205 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..........................................FFFFFFFFFFFF.FFFF.FFFFFF...... [ 57%]
+........................................................................ [ 60%]
+......................................................ss................ [ 63%]
+..........ssss................................ssssssssssss.............. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.................................ssss.ssssss............................ [ 75%]
+..s.s...................................................ssssssssssssssss [ 78%]
+ssssssssssssssssssssssssssssssssssssssssssssss.......................... [ 81%]
+.................sssss...sssss.......................................... [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+....................................                                     [100%]
+================================== FAILURES ===================================
+__________ test_max_attempts_below_one_raises_value_error[0-prompt] ___________
+tests\test_prompt_max_attempts.py:41: in test_max_attempts_below_one_raises_value_error
+    assert isinstance(result.exception, ValueError)
+E   assert False
+E    +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E    +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+__________ test_max_attempts_below_one_raises_value_error[0-confirm] __________
+tests\test_prompt_max_attempts.py:41: in test_max_attempts_below_one_raises_value_error
+    assert isinstance(result.exception, ValueError)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.exception
+__________ test_max_attempts_below_one_raises_value_error[-1-prompt] __________
+tests\test_prompt_max_attempts.py:41: in test_max_attempts_below_one_raises_value_error
+    assert isinstance(result.exception, ValueError)
+E   assert False
+E    +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E    +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+_________ test_max_attempts_below_one_raises_value_error[-1-confirm] __________
+tests\test_prompt_max_attempts.py:41: in test_max_attempts_below_one_raises_value_error
+    assert isinstance(result.exception, ValueError)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.exception
+______________ test_prompt_aborts_after_max_conversion_failures _______________
+tests\test_prompt_max_attempts.py:53: in test_prompt_aborts_after_max_conversion_failures
+    assert "Error: 'abc' is not a valid integer." in result.output
+E   assert "Error: 'abc' is not a valid integer." in ''
+E    +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+__________________ test_prompt_limit_raises_abort_exception ___________________
+tests\test_prompt_max_attempts.py:68: in test_prompt_limit_raises_abort_exception
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+_______________ test_prompt_empty_input_without_default_counts ________________
+tests\test_prompt_max_attempts.py:76: in test_prompt_empty_input_without_default_counts
+    assert "Aborted!" in result.output
+E   assert 'Aborted!' in ''
+E    +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+____________ test_prompt_empty_input_with_default_is_not_a_failure ____________
+tests\test_prompt_max_attempts.py:88: in test_prompt_empty_input_with_default_is_not_a_failure
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+__________________ test_prompt_confirmation_mismatch_counts ___________________
+tests\test_prompt_max_attempts.py:98: in test_prompt_confirmation_mismatch_counts
+    assert result.output.count("Error: The two entered values do not match.") == 2
+E   assert 0 == 2
+E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: The two entered values do not match.')
+E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+_________________ test_prompt_failure_kinds_share_one_counter _________________
+tests\test_prompt_max_attempts.py:113: in test_prompt_failure_kinds_share_one_counter
+    assert "Error: 'abc' is not a valid integer." in result.output
+E   assert "Error: 'abc' is not a valid integer." in ''
+E    +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+___________________ test_prompt_valid_value_on_last_attempt ___________________
+tests\test_prompt_max_attempts.py:122: in test_prompt_valid_value_on_last_attempt
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+_____________________ test_attempts_are_counted_per_call ______________________
+tests\test_prompt_max_attempts.py:138: in test_attempts_are_counted_per_call
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+__________________ test_prompt_unlimited_by_default[kwargs1] __________________
+tests\test_prompt_max_attempts.py:146: in test_prompt_unlimited_by_default
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+________________ test_confirm_aborts_after_max_invalid_answers ________________
+tests\test_prompt_max_attempts.py:158: in test_confirm_aborts_after_max_invalid_answers
+    assert result.output.count("Error: invalid input") == 2
+E   assert 0 == 2
+E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: invalid input')
+E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +      where '' = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.output
+_______________ test_confirm_empty_input_without_default_counts _______________
+tests\test_prompt_max_attempts.py:168: in test_confirm_empty_input_without_default_counts
+    assert result.output.count("Error: invalid input") == 2
+E   assert 0 == 2
+E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: invalid input')
+E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +      where '' = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.output
+________________ test_confirm_default_applies_without_failure _________________
+tests\test_prompt_max_attempts.py:176: in test_confirm_default_applies_without_failure
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.exit_code
+_________________ test_confirm_unlimited_by_default[kwargs1] __________________
+tests\test_prompt_max_attempts.py:188: in test_confirm_unlimited_by_default
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.exit_code
+__________________ test_option_prompt_max_attempts_attribute __________________
+tests\test_prompt_max_attempts.py:198: in test_option_prompt_max_attempts_attribute
+    assert click.Option(["--n"], prompt=True).prompt_max_attempts is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'prompt_max_attempts'
+_______________ test_option_prompt_max_attempts_aborts_command ________________
+tests\test_prompt_max_attempts.py:208: in test_option_prompt_max_attempts_aborts_command
+    @click.option("--port", type=int, prompt=True, prompt_max_attempts=2)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+__________________ test_option_callback_bad_parameter_counts __________________
+tests\test_prompt_max_attempts.py:234: in test_option_callback_bad_parameter_counts
+    @click.option("--n", type=int, prompt=True, callback=even, prompt_max_attempts=2)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+_______________ test_bool_flag_prompt_max_attempts_uses_confirm _______________
+tests\test_prompt_max_attempts.py:250: in test_bool_flag_prompt_max_attempts_uses_confirm
+    @click.option("--yes/--no", "flag", prompt="Continue?", prompt_max_attempts=2)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+_____________________ test_option_to_info_dict_unchanged ______________________
+tests\test_prompt_max_attempts.py:267: in test_option_to_info_dict_unchanged
+    limited = click.Option(["--n"], prompt=True, prompt_max_attempts=3)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+=========================== short test summary info ===========================
+FAILED tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]
+FAILED tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]
+FAILED tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-prompt]
+FAILED tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[-1-confirm]
+FAILED tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures
+FAILED tests/test_prompt_max_attempts.py::test_prompt_limit_raises_abort_exception
+FAILED tests/test_prompt_max_attempts.py::test_prompt_empty_input_without_default_counts
+FAILED tests/test_prompt_max_attempts.py::test_prompt_empty_input_with_default_is_not_a_failure
+FAILED tests/test_prompt_max_attempts.py::test_prompt_confirmation_mismatch_counts
+FAILED tests/test_prompt_max_attempts.py::test_prompt_failure_kinds_share_one_counter
+FAILED tests/test_prompt_max_attempts.py::test_prompt_valid_value_on_last_attempt
+FAILED tests/test_prompt_max_attempts.py::test_attempts_are_counted_per_call
+FAILED tests/test_prompt_max_attempts.py::test_prompt_unlimited_by_default[kwargs1]
+FAILED tests/test_prompt_max_attempts.py::test_confirm_aborts_after_max_invalid_answers
+FAILED tests/test_prompt_max_attempts.py::test_confirm_empty_input_without_default_counts
+FAILED tests/test_prompt_max_attempts.py::test_confirm_default_applies_without_failure
+FAILED tests/test_prompt_max_attempts.py::test_confirm_unlimited_by_default[kwargs1]
+FAILED tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_attribute
+FAILED tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts_command
+FAILED tests/test_prompt_max_attempts.py::test_option_callback_bad_parameter_counts
+FAILED tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm
+FAILED tests/test_prompt_max_attempts.py::test_option_to_info_dict_unchanged
+22 failed, 2359 passed, 102 skipped, 31000 deselected, 1 xfailed in 17.70s

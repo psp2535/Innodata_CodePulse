@@ -1,0 +1,347 @@
+{
+  "generated": 33,
+  "equivalent_filtered": 4,
+  "evaluated": 29,
+  "killed": 29,
+  "survived": 0,
+  "score": 1.0,
+  "clean_run_ok": true,
+  "by_kind": {
+    "bool-flip": {
+      "total": 1,
+      "killed": 1
+    },
+    "hunk-revert": {
+      "total": 5,
+      "killed": 5
+    },
+    "boolop-swap": {
+      "total": 3,
+      "killed": 3
+    },
+    "compare-flip": {
+      "total": 5,
+      "killed": 5
+    },
+    "negate-if": {
+      "total": 5,
+      "killed": 5
+    },
+    "int-change": {
+      "total": 3,
+      "killed": 3
+    },
+    "remove-not": {
+      "total": 3,
+      "killed": 3
+    },
+    "remove-raise": {
+      "total": 1,
+      "killed": 1
+    },
+    "string-corrupt": {
+      "total": 1,
+      "killed": 1
+    },
+    "remove-call": {
+      "total": 1,
+      "killed": 1
+    },
+    "return-none": {
+      "total": 1,
+      "killed": 1
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "kind": "bool-flip",
+      "path": "src/click/core.py",
+      "line": 1749,
+      "description": "False -> True",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_parameter_default_and_storage",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1748,3 +1748,3 @@\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        allow_prefix_matching: bool = False,\n+        allow_prefix_matching: bool = True,\n         **kwargs: t.Any,\n"
+    },
+    {
+      "id": "M02",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1749,
+      "description": "reverted changed lines 1749-1749",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_parameter_default_and_storage",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1748,3 +1748,2 @@\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        allow_prefix_matching: bool = False,\n         **kwargs: t.Any,\n"
+    },
+    {
+      "id": "M03",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1783,
+      "description": "reverted changed lines 1783-1788",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_parameter_default_and_storage",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1782,8 +1782,2 @@\n         self.chain = chain\n-\n-        #: Resolve a subcommand from a unique prefix of its name when no\n-        #: command matches exactly. Only applies to this group.\n-        #:\n-        #: .. versionadded:: 8.6.0\n-        self.allow_prefix_matching = allow_prefix_matching\n         # The result callback that is stored. This can be set or\n"
+    },
+    {
+      "id": "M04",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 2119,
+      "description": "reverted changed lines 2119-2119",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2118,3 +2118,2 @@\n         cmd_name = make_str(args[0])\n-        original_cmd_name = cmd_name\n \n"
+    },
+    {
+      "id": "M05",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 2129,
+      "description": "reverted changed lines 2129-2146",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2129,20 +2129,2 @@\n \n-        # Still no exact match, so accept a prefix that identifies exactly\n-        # one visible command. An empty name is never treated as a prefix.\n-        if cmd is None and self.allow_prefix_matching and cmd_name:\n-            matches = self._get_prefix_matches(ctx, cmd_name)\n-\n-            if len(matches) == 1:\n-                cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n-                raise UsageError(\n-                    _(\n-                        \"Command '{name}' is ambiguous. Possible matches: {matches}.\"\n-                    ).format(\n-                        name=original_cmd_name,\n-                        matches=\", \".join(sorted(name for name, _cmd in matches)),\n-                    ),\n-                    ctx,\n-                )\n-\n         # If we don't find the command we want to show an error message\n"
+    },
+    {
+      "id": "M06",
+      "kind": "boolop-swap",
+      "path": "src/click/core.py",
+      "line": 2132,
+      "description": "and/or swapped in cmd is None and self.allow_prefix_matching and cmd_name",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_prefix_not_matched_by_default",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2131,3 +2131,3 @@\n         # one visible command. An empty name is never treated as a prefix.\n-        if cmd is None and self.allow_prefix_matching and cmd_name:\n+        if (cmd is None or self.allow_prefix_matching or cmd_name):\n             matches = self._get_prefix_matches(ctx, cmd_name)\n"
+    },
+    {
+      "id": "M07",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 2132,
+      "description": "cmd is None -> cmd is not None",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2131,3 +2131,3 @@\n         # one visible command. An empty name is never treated as a prefix.\n-        if cmd is None and self.allow_prefix_matching and cmd_name:\n+        if (cmd is not None) and self.allow_prefix_matching and cmd_name:\n             matches = self._get_prefix_matches(ctx, cmd_name)\n"
+    },
+    {
+      "id": "M08",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 2132,
+      "description": "if-condition negated: cmd is None and self.allow_prefix_matching and cmd_name",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_prefix_not_matched_by_default",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2131,3 +2131,3 @@\n         # one visible command. An empty name is never treated as a prefix.\n-        if cmd is None and self.allow_prefix_matching and cmd_name:\n+        if not (cmd is None and self.allow_prefix_matching and cmd_name):\n             matches = self._get_prefix_matches(ctx, cmd_name)\n"
+    },
+    {
+      "id": "M09",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 2135,
+      "description": "len(matches) == 1 -> len(matches) != 1",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2134,3 +2134,3 @@\n \n-            if len(matches) == 1:\n+            if (len(matches) != 1):\n                 cmd_name, cmd = matches[0]\n"
+    },
+    {
+      "id": "M10",
+      "kind": "int-change",
+      "path": "src/click/core.py",
+      "line": 2135,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2134,3 +2134,3 @@\n \n-            if len(matches) == 1:\n+            if len(matches) == 2:\n                 cmd_name, cmd = matches[0]\n"
+    },
+    {
+      "id": "M11",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 2135,
+      "description": "if-condition negated: len(matches) == 1",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2134,3 +2134,3 @@\n \n-            if len(matches) == 1:\n+            if not (len(matches) == 1):\n                 cmd_name, cmd = matches[0]\n"
+    },
+    {
+      "id": "M12",
+      "kind": "int-change",
+      "path": "src/click/core.py",
+      "line": 2136,
+      "description": "0 -> 1",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2135,3 +2135,3 @@\n             if len(matches) == 1:\n-                cmd_name, cmd = matches[0]\n+                cmd_name, cmd = matches[1]\n             elif len(matches) > 1 and not ctx.resilient_parsing:\n"
+    },
+    {
+      "id": "M13",
+      "kind": "boolop-swap",
+      "path": "src/click/core.py",
+      "line": 2137,
+      "description": "and/or swapped in len(matches) > 1 and (not ctx.resilient_parsing)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_no_candidate_error_unchanged[xyz]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2136,3 +2136,3 @@\n                 cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n+            elif (len(matches) > 1 or not ctx.resilient_parsing):\n                 raise UsageError(\n"
+    },
+    {
+      "id": "M14",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 2137,
+      "description": "len(matches) > 1 -> len(matches) <= 1",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2136,3 +2136,3 @@\n                 cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n+            elif (len(matches) <= 1) and not ctx.resilient_parsing:\n                 raise UsageError(\n"
+    },
+    {
+      "id": "M15",
+      "kind": "int-change",
+      "path": "src/click/core.py",
+      "line": 2137,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2136,3 +2136,3 @@\n                 cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n+            elif len(matches) > 2 and not ctx.resilient_parsing:\n                 raise UsageError(\n"
+    },
+    {
+      "id": "M16",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 2137,
+      "description": "if-condition negated: len(matches) > 1 and (not ctx.resilient_parsing)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2136,3 +2136,3 @@\n                 cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n+            elif not (len(matches) > 1 and (not ctx.resilient_parsing)):\n                 raise UsageError(\n"
+    },
+    {
+      "id": "M17",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 2137,
+      "description": "removed `not` in not ctx.resilient_parsing",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2136,3 +2136,3 @@\n                 cmd_name, cmd = matches[0]\n-            elif len(matches) > 1 and not ctx.resilient_parsing:\n+            elif len(matches) > 1 and (ctx.resilient_parsing):\n                 raise UsageError(\n"
+    },
+    {
+      "id": "M18",
+      "kind": "remove-raise",
+      "path": "src/click/core.py",
+      "line": 2138,
+      "description": "removed raise UsageError(_(\"Command '{name}' is ambiguous. Possi",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2137,11 +2137,3 @@\n             elif len(matches) > 1 and not ctx.resilient_parsing:\n-                raise UsageError(\n-                    _(\n-                        \"Command '{name}' is ambiguous. Possible matches: {matches}.\"\n-                    ).format(\n-                        name=original_cmd_name,\n-                        matches=\", \".join(sorted(name for name, _cmd in matches)),\n-                    ),\n-                    ctx,\n-                )\n+                pass\n \n"
+    },
+    {
+      "id": "M19",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 2140,
+      "description": "string \"Command '{name}' is ambiguous.\" corrupted",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_exact_match_wins_over_longer_names",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2139,3 +2139,3 @@\n                     _(\n-                        \"Command '{name}' is ambiguous. Possible matches: {matches}.\"\n+                        \"Command '{name}' is ambiguous#MUT#. Possible matches: {matches}.\"\n                     ).format(\n"
+    },
+    {
+      "id": "M20",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 2159,
+      "description": "reverted changed lines 2159-2186",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2159,30 +2159,2 @@\n \n-    def _get_prefix_matches(\n-        self, ctx: Context, prefix: str\n-    ) -> list[tuple[str, Command]]:\n-        \"\"\"Return the visible subcommands whose name starts with ``prefix``.\n-\n-        Each listed name is normalized with\n-        :attr:`Context.token_normalize_func` before comparison. Hidden\n-        commands are skipped.\n-\n-        :param ctx: Invocation context for this group.\n-        :param prefix: The (already normalized) name typed by the user.\n-        \"\"\"\n-        normalize = ctx.token_normalize_func\n-        matches: list[tuple[str, Command]] = []\n-\n-        for name in self.list_commands(ctx):\n-            normalized = normalize(name) if normalize is not None else name\n-\n-            if not normalized.startswith(prefix):\n-                continue\n-\n-            command = self.get_command(ctx, name)\n-\n-            if command is not None and not command.hidden:\n-                matches.append((name, command))\n-\n-        return matches\n-\n     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n"
+    },
+    {
+      "id": "M21",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 2176,
+      "description": "normalize is not None -> normalize is None",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2175,3 +2175,3 @@\n         for name in self.list_commands(ctx):\n-            normalized = normalize(name) if normalize is not None else name\n+            normalized = normalize(name) if (normalize is None) else name\n \n"
+    },
+    {
+      "id": "M22",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 2178,
+      "description": "if-condition negated: not normalized.startswith(prefix)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2177,3 +2177,3 @@\n \n-            if not normalized.startswith(prefix):\n+            if not (not normalized.startswith(prefix)):\n                 continue\n"
+    },
+    {
+      "id": "M23",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 2178,
+      "description": "removed `not` in not normalized.startswith(prefix)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2177,3 +2177,3 @@\n \n-            if not normalized.startswith(prefix):\n+            if (normalized.startswith(prefix)):\n                 continue\n"
+    },
+    {
+      "id": "M24",
+      "kind": "boolop-swap",
+      "path": "src/click/core.py",
+      "line": 2183,
+      "description": "and/or swapped in command is not None and (not command.hidden)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_hidden_command_requires_exact_name",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2182,3 +2182,3 @@\n \n-            if command is not None and not command.hidden:\n+            if (command is not None or not command.hidden):\n                 matches.append((name, command))\n"
+    },
+    {
+      "id": "M25",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 2183,
+      "description": "command is not None -> command is None",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2182,3 +2182,3 @@\n \n-            if command is not None and not command.hidden:\n+            if (command is None) and not command.hidden:\n                 matches.append((name, command))\n"
+    },
+    {
+      "id": "M26",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 2183,
+      "description": "if-condition negated: command is not None and (not command.hidden)",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2182,3 +2182,3 @@\n \n-            if command is not None and not command.hidden:\n+            if not (command is not None and (not command.hidden)):\n                 matches.append((name, command))\n"
+    },
+    {
+      "id": "M27",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 2183,
+      "description": "removed `not` in not command.hidden",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2182,3 +2182,3 @@\n \n-            if command is not None and not command.hidden:\n+            if command is not None and (command.hidden):\n                 matches.append((name, command))\n"
+    },
+    {
+      "id": "M28",
+      "kind": "remove-call",
+      "path": "src/click/core.py",
+      "line": 2184,
+      "description": "removed call matches.append((name, command))",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2183,3 +2183,3 @@\n             if command is not None and not command.hidden:\n-                matches.append((name, command))\n+                pass\n \n"
+    },
+    {
+      "id": "M29",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 2186,
+      "description": "return matches -> return None",
+      "killed": true,
+      "killed_by": "tests/test_group_unique_prefix_matching.py::test_attribute_set_after_construction",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2185,3 +2185,3 @@\n \n-        return matches\n+        return None\n \n"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "tasks": [
+    "option-file-envvar-secrets",
+    "prompt-max-attempts-limit",
+    "duration-parameter-type-timedelta",
+    "option-help-group-sections",
+    "group-unique-prefix-matching"
+  ],
+  "distance": [
+    [
+      0.0,
+      0.97,
+      0.96,
+      0.77,
+      0.77
+    ],
+    [
+      0.97,
+      0.0,
+      0.96,
+      0.96,
+      0.97
+    ],
+    [
+      0.96,
+      0.96,
+      0.0,
+      0.97,
+      0.98
+    ],
+    [
+      0.77,
+      0.96,
+      0.97,
+      0.0,
+      0.77
+    ],
+    [
+      0.77,
+      0.97,
+      0.98,
+      0.77,
+      0.0
+    ]
+  ],
+  "min_pairwise_distance": 0.77,
+  "categories": [
+    "command-dispatch",
+    "help-output",
+    "param-type",
+    "terminal-ui",
+    "value-sources"
+  ]
+}

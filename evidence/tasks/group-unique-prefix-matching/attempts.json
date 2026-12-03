@@ -1,0 +1,64 @@
+[
+  {
+    "attempt": 0,
+    "ok": false,
+    "stage": "alignment",
+    "problems": [
+      "spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): \"Command 'ST' is ambiguous. Possible matches: stash, status.\"; \"Command 'st' is ambiguous. Possible matches: start, stash, status.\"; \"Command 'sta' is ambiguous. Possible matches: stat, status.\"; 'path=tool push'; 'ran commit'; 'ran deploy'; 'ran secret'; 'ran stat'"
+    ],
+    "f2p": 25,
+    "p2p": 2357,
+    "feature_p2p": [
+      "tests/test_group_unique_prefix_matching.py::test_prefix_not_matched_by_default"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+        "oracle_reason": "25/25 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+        "oracle_reason": "25/25 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": null,
+    "review_passed": null,
+    "seconds": 105.26
+  },
+  {
+    "attempt": 1,
+    "ok": true,
+    "stage": "accepted",
+    "problems": [],
+    "f2p": 25,
+    "p2p": 2357,
+    "feature_p2p": [
+      "tests/test_group_unique_prefix_matching.py::test_prefix_not_matched_by_default"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+        "oracle_reason": "25/25 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+        "oracle_reason": "25/25 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": 0.879,
+    "review_passed": true,
+    "seconds": 202.68
+  }
+]

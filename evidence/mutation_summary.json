@@ -1,0 +1,42 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "generated": 53,
+    "equivalent_filtered": 0,
+    "evaluated": 40,
+    "killed": 38,
+    "score": 0.95
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "generated": 33,
+    "equivalent_filtered": 4,
+    "evaluated": 29,
+    "killed": 29,
+    "score": 1.0
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "generated": 38,
+    "equivalent_filtered": 6,
+    "evaluated": 32,
+    "killed": 32,
+    "score": 1.0
+  },
+  {
+    "task": "option-help-group-sections",
+    "generated": 29,
+    "equivalent_filtered": 4,
+    "evaluated": 25,
+    "killed": 25,
+    "score": 1.0
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "generated": 41,
+    "equivalent_filtered": 7,
+    "evaluated": 34,
+    "killed": 34,
+    "score": 1.0
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "call_id": "synth-duration-parameter-type-timedelta-a0",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_hash": "2f43580c19b896ffedb3e8e5a51fcae8e1af0294ff821cc47fb588e408fbc5dc",
+  "prompt_chars": 61625,
+  "meta": {
+    "input_tokens": 23872,
+    "output_tokens": 21231,
+    "cost_usd": 0.6076,
+    "session_id": "28e5477a-da4d-4f3e-bb8a-36883ff4f36b",
+    "seconds": 168.9
+  },
+  "response": {
+    "instruction_md": "# Add a `Duration` parameter type returning `datetime.timedelta`\n\n**Background**\n\nTimeouts, retry intervals and cache TTLs are common CLI inputs. Users naturally write `--timeout 90s` or `--ttl 1h30m`, but click only offers `INT`/`FLOAT`, which leaves the unit ambiguous and forces every project to write its own parsing callback. Click should ship a standard parameter type that parses compact duration strings into `datetime.timedelta`, with a configurable unit for bare numbers, optional inclusive bounds, and consistent error messages.\n\n## Requirements\n\n1. A new parameter type class `Duration` must be added to `click.types` and exported at top level as `click.Duration` (the same object as `click.types.Duration`). It is a `click.ParamType` subclass and must work when `convert(value, None, None)` is called without a parameter or context (as happens for prompts).\n\n2. Constructor: `Duration(default_unit: str = \"s\", min: datetime.timedelta | None = None, max: datetime.timedelta | None = None)`. `default_unit` must be one of `ms`, `s`, `m`, `h`, `d`, `w` (case-sensitive); any other value must raise `ValueError` at construction time.\n\n3. A value that is already a `datetime.timedelta` must be returned unchanged (equal value, still a `timedelta`), after the bounds check of requirement 9.\n\n4. A string value is first stripped of surrounding whitespace. It must then be a non-empty sequence of components `<number><unit>` with nothing between them (no spaces, no separators). `<number>` is one or more ASCII digits, optionally followed by `.` and one or more ASCII digits (so `1.5` is valid, `.5` and `1.` are not). Units are case-sensitive: `ms` = milliseconds, `s` = seconds, `m` = minutes, `h` = hours, `d` = days, `w` = weeks. Components may appear in any order, and the result is the sum of all components as a `datetime.timedelta` (e.g. `1h30m` → 90 minutes, `250ms` → 0.25 seconds, `1.5d` → 36 hours, `30m1h` → 90 minutes).\n\n5. A string that is a single bare number with no unit uses `default_unit` (e.g. `90` with the default unit means 90 seconds; `250` with `default_unit=\"ms\"` means 250 milliseconds). A bare number combined with other components (like `1h30`) is invalid (requirement 8).\n\n6. Any other non-`timedelta` value (for example an `int` or `float` used as a `default`) must be converted with `str()` and then parsed as in requirements 4–5. So `default=90` means 90 of `default_unit`.\n\n7. Each unit may appear at most once. If the string is otherwise well-formed but repeats a unit, conversion must fail with `'{value}' is not a valid duration: unit '{unit}' is repeated.` — e.g. `'1h2h' is not a valid duration: unit 'h' is repeated.` A string that is malformed in any other way gets the message of requirement 8 instead, even if it also repeats a unit.\n\n8. Any other malformed input — including an empty (or whitespace-only) string, a negative sign, an unknown or wrongly-cased unit (`1x`, `1H`), embedded spaces (`1h 30m`), a bare number mixed with components, or a value too large to represent as a `timedelta` — must fail with `'{value}' is not a valid duration.` Here `{value}` is the stripped input string rendered as a Python string literal, e.g. `'1x' is not a valid duration.` and `'' is not a valid duration.`\n\n9. Bounds are inclusive and apply to both parsed strings and `timedelta` values. A result below `min` fails with `{value} is shorter than the minimum duration of {min}.`; a result above `max` fails with `{value} is longer than the maximum duration of {max}.` Both `{value}` (the converted duration) and `{min}`/`{max}` use `str(timedelta)`, e.g. `0:00:05 is shorter than the minimum duration of 0:00:10.`\n\n10. All failures use the normal parameter-type failure mechanism (raising `click.BadParameter`), so on the command line they produce a usage error with exit code 2, e.g. `Invalid value for '--timeout': '1x' is not a valid duration.`\n\n11. The type's `name` is `\"duration\"` and its metavar is `\"DURATION\"`, so help shows e.g. `--timeout DURATION`.\n\n12. `to_info_dict()` must return the standard keys (`param_type` is `\"Duration\"`, `name` is `\"duration\"`) plus `default_unit` (the string), `min` and `max`. Bounds are reported as total seconds as `float` (`timedelta.total_seconds()`) or `None` when unset.\n\n13. The type must integrate with existing features: string and `timedelta` defaults, environment variables (`envvar=`), `multiple=True` (including whitespace-split environment variable values), and prompts (an invalid prompt answer shows `Error: '<value>' is not a valid duration.` and re-prompts).\n\n## Public API\n\n- `click.Duration(default_unit=\"s\", min=None, max=None)` — also available as `click.types.Duration`.\n- Instance attributes `default_unit`, `min`, `max`; `name = \"duration\"`; `get_metavar()` returns `\"DURATION\"`.\n\n## Examples\n\n```python\nimport datetime\nimport click\n\n@click.command()\n@click.option(\"--timeout\", type=click.Duration(max=datetime.timedelta(hours=2)),\n              default=\"30s\")\ndef cli(timeout):\n    click.echo(timeout.total_seconds())\n```\n\n```\n$ cli --timeout 1h30m\n5400.0\n$ cli --timeout 90\n90.0\n$ cli --timeout 3h\nError: Invalid value for '--timeout': 3:00:00 is longer than the maximum duration of 2:00:00.\n(exit code 2)\n$ cli --timeout 1h1h\nError: Invalid value for '--timeout': '1h1h' is not a valid duration: unit 'h' is repeated.\n```\n\n```python\n>>> click.Duration(default_unit=\"ms\").convert(\"250\", None, None)\ndatetime.timedelta(microseconds=250000)\n>>> click.Duration(default_unit=\"sec\")\nValueError: ...\n```\n\n## Compatibility\n\nThis is purely additive. Existing types (`INT`, `FLOAT`, `DateTime`, etc.), type inference from defaults, and all existing commands behave exactly as before when `Duration` is not used.\n",
+    "edits": [
+      {
+        "path": "src/click/types.py",
+        "search": "import os\nimport stat\n",
+        "replace": "import os\nimport re\nimport stat\n"
+      },
+      {
+        "path": "src/click/types.py",
+        "search": "from datetime import datetime\n",
+        "replace": "from datetime import datetime\nfrom datetime import timedelta\n"
+      },
+      {
+        "path": "src/click/types.py",
+        "search": "    def __repr__(self) -> str:\n        return \"DateTime\"\n",
+        "replace": "    def __repr__(self) -> str:\n        return \"DateTime\"\n\n\n#: Maps the unit suffixes accepted by :class:`Duration` to the matching\n#: :class:`datetime.timedelta` keyword argument.\n_DURATION_UNITS: dict[str, str] = {\n    \"ms\": \"milliseconds\",\n    \"s\": \"seconds\",\n    \"m\": \"minutes\",\n    \"h\": \"hours\",\n    \"d\": \"days\",\n    \"w\": \"weeks\",\n}\n_DURATION_NUMBER = r\"\\d+(?:\\.\\d+)?\"\n# ``ms`` must come before ``m`` so it is matched as a whole.\n_DURATION_UNIT = r\"ms|s|m|h|d|w\"\n_duration_number_re = re.compile(_DURATION_NUMBER, re.ASCII)\n_duration_component_re = re.compile(\n    rf\"({_DURATION_NUMBER})({_DURATION_UNIT})\", re.ASCII\n)\n_duration_re = re.compile(rf\"(?:{_DURATION_NUMBER}(?:{_DURATION_UNIT}))+\", re.ASCII)\n\n\nclass DurationInfoDict(ParamTypeInfoDict):\n    default_unit: str\n    min: float | None\n    max: float | None\n\n\nclass Duration(ParamType[timedelta]):\n    \"\"\"Convert compact duration strings such as ``1h30m``, ``250ms`` or\n    ``1.5d`` into :class:`datetime.timedelta` objects.\n\n    A duration is a sequence of ``<number><unit>`` components without\n    separators. The number may have a fractional part. Units are\n    case-sensitive: ``ms`` (milliseconds), ``s`` (seconds), ``m``\n    (minutes), ``h`` (hours), ``d`` (days) and ``w`` (weeks). Each unit\n    may appear at most once, in any order. A single bare number without\n    a unit is interpreted using ``default_unit``.\n\n    :param default_unit: The unit used for a bare number. One of\n        ``ms``, ``s``, ``m``, ``h``, ``d`` or ``w``.\n    :param min: The minimum accepted duration, inclusive.\n    :param max: The maximum accepted duration, inclusive.\n\n    .. versionadded:: 8.6.0\n    \"\"\"\n\n    name = \"duration\"\n\n    default_unit: str\n    min: timedelta | None\n    max: timedelta | None\n\n    def __init__(\n        self,\n        default_unit: str = \"s\",\n        min: timedelta | None = None,\n        max: timedelta | None = None,\n    ) -> None:\n        if default_unit not in _DURATION_UNITS:\n            units = \", \".join(map(repr, _DURATION_UNITS))\n            raise ValueError(\n                f\"'default_unit' must be one of {units}, got {default_unit!r}.\"\n            )\n\n        self.default_unit = default_unit\n        self.min = min\n        self.max = max\n\n    def to_info_dict(self) -> DurationInfoDict:\n        return {\n            \"default_unit\": self.default_unit,\n            \"min\": None if self.min is None else self.min.total_seconds(),\n            \"max\": None if self.max is None else self.max.total_seconds(),\n            **super().to_info_dict(),\n        }\n\n    def get_metavar(self, param: Parameter, ctx: Context) -> str:\n        return \"DURATION\"\n\n    def _parse(\n        self, text: str, param: Parameter | None, ctx: Context | None\n    ) -> timedelta:\n        \"\"\"Parse a stripped duration string into a timedelta.\"\"\"\n        invalid = _(\"{value!r} is not a valid duration.\").format(value=text)\n\n        if _duration_number_re.fullmatch(text):\n            components = [(text, self.default_unit)]\n        elif _duration_re.fullmatch(text):\n            components = [\n                (match.group(1), match.group(2))\n                for match in _duration_component_re.finditer(text)\n            ]\n        else:\n            self.fail(invalid, param, ctx)\n\n        seen: set[str] = set()\n\n        for _number, unit in components:  # noqa: B007\n            if unit in seen:\n                self.fail(\n                    _(\"{value!r} is not a valid duration: unit {unit!r} is repeated.\").format(\n                        value=text, unit=unit\n                    ),\n                    param,\n                    ctx,\n                )\n\n            seen.add(unit)\n\n        rv = timedelta()\n\n        try:\n            for number, unit in components:\n                rv += timedelta(**{_DURATION_UNITS[unit]: float(number)})\n        except (OverflowError, ValueError):\n            self.fail(invalid, param, ctx)\n\n        return rv\n\n    def convert(\n        self, value: t.Any, param: Parameter | None, ctx: Context | None\n    ) -> timedelta:\n        if isinstance(value, timedelta):\n            rv = value\n        else:\n            rv = self._parse(str(value).strip(), param, ctx)\n\n        if self.min is not None and rv < self.min:\n            self.fail(\n                _(\"{value} is shorter than the minimum duration of {min}.\").format(\n                    value=str(rv), min=str(self.min)\n                ),\n                param,\n                ctx,\n            )\n\n        if self.max is not None and rv > self.max:\n            self.fail(\n                _(\"{value} is longer than the maximum duration of {max}.\").format(\n                    value=str(rv), max=str(self.max)\n                ),\n                param,\n                ctx,\n            )\n\n        return rv\n\n    def __repr__(self) -> str:\n        return \"Duration\"\n"
+      },
+      {
+        "path": "src/click/__init__.py",
+        "search": "from .types import DateTime as DateTime\n",
+        "replace": "from .types import DateTime as DateTime\nfrom .types import Duration as Duration\n"
+      },
+      {
+        "path": "CHANGES.md",
+        "search": "## Version 8.5.1\n\nReleased 2026-11-09\n",
+        "replace": "## Version 8.6.0\n\nUnreleased\n\n- Add the {class}`Duration` parameter type, which parses compact duration\n  strings such as `1h30m`, `250ms` or `1.5d` into `datetime.timedelta`. It\n  supports a configurable `default_unit` for bare numbers and inclusive\n  `min`/`max` bounds.\n\n## Version 8.5.1\n\nReleased 2026-11-09\n"
+      }
+    ],
+    "new_files": [],
+    "test_file": {
+      "name": "test_duration_parameter_type.py",
+      "content": "import datetime\n\nimport pytest\n\nimport click\n\ntd = datetime.timedelta\n\n\ndef _capture(**option_kwargs):\n    \"\"\"Build a command with a ``--timeout`` option that records its value.\"\"\"\n    seen = {}\n\n    @click.command()\n    @click.option(\"--timeout\", **option_kwargs)\n    def cli(timeout):\n        seen[\"value\"] = timeout\n\n    return cli, seen\n\n\n# --- Public API and constructor ---------------------------------------------\n\n\ndef test_exported_top_level():\n    \"\"\"Req 1: Duration is exported as click.Duration and is a ParamType.\"\"\"\n    assert click.Duration is click.types.Duration\n    assert isinstance(click.Duration(), click.ParamType)\n\n\n@pytest.mark.parametrize(\"unit\", [\"sec\", \"M\", \"\", \"us\", \"H\", \"seconds\"])\ndef test_invalid_default_unit_raises(unit):\n    \"\"\"Req 2: an unknown default_unit raises ValueError.\"\"\"\n    with pytest.raises(ValueError):\n        click.Duration(default_unit=unit)\n\n\n@pytest.mark.parametrize(\n    (\"unit\", \"text\", \"expected\"),\n    [\n        (\"s\", \"90\", td(seconds=90)),\n        (\"ms\", \"250\", td(milliseconds=250)),\n        (\"m\", \"90\", td(minutes=90)),\n        (\"h\", \"1.5\", td(minutes=90)),\n        (\"d\", \"2\", td(days=2)),\n        (\"w\", \"1\", td(weeks=1)),\n    ],\n)\ndef test_bare_number_uses_default_unit(unit, text, expected):\n    \"\"\"Req 2, 5: a bare number is interpreted with default_unit.\"\"\"\n    rv = click.Duration(default_unit=unit).convert(text, None, None)\n    assert isinstance(rv, datetime.timedelta)\n    assert rv == expected\n\n\n# --- Parsing ----------------------------------------------------------------\n\n\n@pytest.mark.parametrize(\n    (\"text\", \"expected\"),\n    [\n        (\"1h30m\", td(minutes=90)),\n        (\"250ms\", td(milliseconds=250)),\n        (\"1.5d\", td(days=1, hours=12)),\n        (\"30m1h\", td(minutes=90)),\n        (\"1w2d3h4m5s6ms\", td(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6)),\n        (\"0.5s\", td(milliseconds=500)),\n        (\"1m30s\", td(seconds=90)),\n        (\"1ms30s\", td(seconds=30, milliseconds=1)),\n        (\"  90s  \", td(seconds=90)),\n        (\"90\", td(seconds=90)),\n    ],\n)\ndef test_valid_strings_on_command_line(runner, text, expected):\n    \"\"\"Req 4, 5: compact duration strings parse into a summed timedelta.\"\"\"\n    cli, seen = _capture(type=click.Duration())\n    result = runner.invoke(cli, [f\"--timeout={text}\"])\n    assert result.exit_code == 0, result.output\n    assert isinstance(seen[\"value\"], datetime.timedelta)\n    assert seen[\"value\"] == expected\n\n\ndef test_timedelta_passthrough():\n    \"\"\"Req 3: a timedelta value is returned unchanged.\"\"\"\n    value = td(minutes=7, seconds=3)\n    rv = click.Duration().convert(value, None, None)\n    assert isinstance(rv, datetime.timedelta)\n    assert rv == value\n\n\ndef test_non_string_values_converted_via_str():\n    \"\"\"Req 6: int/float values are converted with str() and parsed.\"\"\"\n    assert click.Duration().convert(90, None, None) == td(seconds=90)\n    assert click.Duration(default_unit=\"m\").convert(1.5, None, None) == td(seconds=90)\n\n\n@pytest.mark.parametrize(\n    (\"text\", \"shown\"),\n    [\n        (\"\", \"''\"),\n        (\"   \", \"''\"),\n        (\"1x\", \"'1x'\"),\n        (\"-5s\", \"'-5s'\"),\n        (\"1H\", \"'1H'\"),\n        (\"1M\", \"'1M'\"),\n        (\"1h30\", \"'1h30'\"),\n        (\"1h 30m\", \"'1h 30m'\"),\n        (\"h\", \"'h'\"),\n        (\".5s\", \"'.5s'\"),\n        (\"1.s\", \"'1.s'\"),\n        (\"1.5.2s\", \"'1.5.2s'\"),\n        (\"abc\", \"'abc'\"),\n        (\"  1x  \", \"'1x'\"),\n        (\"1h1h1x\", \"'1h1h1x'\"),\n    ],\n)\ndef test_malformed_input_fails(runner, text, shown):\n    \"\"\"Req 8, 10: malformed input is a usage error with the generic message.\"\"\"\n    cli, _seen = _capture(type=click.Duration())\n    result = runner.invoke(cli, [f\"--timeout={text}\"])\n    assert result.exit_code == 2\n    assert f\"{shown} is not a valid duration.\" in result.output\n    assert \"is repeated\" not in result.output\n\n\ndef test_huge_value_is_invalid():\n    \"\"\"Req 8: a value too large for timedelta is reported as invalid.\"\"\"\n    text = \"9\" * 30 + \"w\"\n    with pytest.raises(click.BadParameter) as exc_info:\n        click.Duration().convert(text, None, None)\n    assert f\"'{text}' is not a valid duration.\" in str(exc_info.value)\n\n\n@pytest.mark.parametrize(\n    (\"text\", \"unit\"),\n    [(\"1h2h\", \"h\"), (\"5s1m5s\", \"s\"), (\"1ms2ms\", \"ms\"), (\"1m1m\", \"m\")],\n)\ndef test_repeated_unit_fails(runner, text, unit):\n    \"\"\"Req 7, 10: a repeated unit fails with the dedicated message.\"\"\"\n    cli, _seen = _capture(type=click.Duration())\n    result = runner.invoke(cli, [f\"--timeout={text}\"])\n    assert result.exit_code == 2\n    assert (\n        f\"'{text}' is not a valid duration: unit '{unit}' is repeated.\"\n        in result.output\n    )\n\n\n# --- Bounds -----------------------------------------------------------------\n\n\n@pytest.mark.parametrize(\n    (\"text\", \"expected\"),\n    [(\"10s\", td(seconds=10)), (\"1m\", td(minutes=1)), (\"10000ms\", td(seconds=10))],\n)\ndef test_bounds_are_inclusive(runner, text, expected):\n    \"\"\"Req 9: values equal to min or max are accepted.\"\"\"\n    cli, seen = _capture(type=click.Duration(min=td(seconds=10), max=td(minutes=1)))\n    result = runner.invoke(cli, [f\"--timeout={text}\"])\n    assert result.exit_code == 0, result.output\n    assert seen[\"value\"] == expected\n\n\ndef test_below_minimum_fails(runner):\n    \"\"\"Req 9, 10: a value below min fails with the minimum message.\"\"\"\n    cli, _seen = _capture(type=click.Duration(min=td(seconds=10), max=td(minutes=1)))\n    result = runner.invoke(cli, [\"--timeout=5s\"])\n    assert result.exit_code == 2\n    assert \"0:00:05 is shorter than the minimum duration of 0:00:10.\" in result.output\n    assert \"Invalid value for '--timeout'\" in result.output\n\n\ndef test_above_maximum_fails(runner):\n    \"\"\"Req 9, 10: a value above max fails with the maximum message.\"\"\"\n    cli, _seen = _capture(type=click.Duration(min=td(seconds=10), max=td(minutes=1)))\n    result = runner.invoke(cli, [\"--timeout=2m\"])\n    assert result.exit_code == 2\n    assert \"0:02:00 is longer than the maximum duration of 0:01:00.\" in result.output\n\n\ndef test_bounds_apply_to_timedelta_values():\n    \"\"\"Req 3, 9: timedelta values are bounds-checked too.\"\"\"\n    ty = click.Duration(min=td(seconds=10), max=td(hours=1))\n    with pytest.raises(click.BadParameter) as exc_info:\n        ty.convert(td(seconds=1), None, None)\n    assert \"0:00:01 is shorter than the minimum duration of 0:00:10.\" in str(\n        exc_info.value\n    )\n    with pytest.raises(click.BadParameter) as exc_info:\n        ty.convert(td(hours=2), None, None)\n    assert \"2:00:00 is longer than the maximum duration of 1:00:00.\" in str(\n        exc_info.value\n    )\n    assert ty.convert(td(hours=1), None, None) == td(hours=1)\n\n\n# --- Metadata ---------------------------------------------------------------\n\n\ndef test_name_and_metavar_in_help(runner):\n    \"\"\"Req 11: name is 'duration' and help shows the DURATION metavar.\"\"\"\n    assert click.Duration().name == \"duration\"\n    cli, _seen = _capture(type=click.Duration())\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert \"--timeout DURATION\" in result.output\n\n\ndef test_to_info_dict():\n    \"\"\"Req 12: info dict includes default_unit and bounds in seconds.\"\"\"\n    info = click.Duration().to_info_dict()\n    assert info[\"param_type\"] == \"Duration\"\n    assert info[\"name\"] == \"duration\"\n    assert info[\"default_unit\"] == \"s\"\n    assert info[\"min\"] is None\n    assert info[\"max\"] is None\n\n    info = click.Duration(\n        default_unit=\"m\", min=td(seconds=1.5), max=td(hours=1)\n    ).to_info_dict()\n    assert info[\"default_unit\"] == \"m\"\n    assert isinstance(info[\"min\"], float) and info[\"min\"] == 1.5\n    assert isinstance(info[\"max\"], float) and info[\"max\"] == 3600.0\n\n\n# --- Interactions -----------------------------------------------------------\n\n\n@pytest.mark.parametrize(\n    (\"default\", \"expected\"),\n    [\n        (\"1h30m\", td(minutes=90)),\n        (td(minutes=5), td(minutes=5)),\n        (90, td(seconds=90)),\n    ],\n)\ndef test_defaults_are_converted(runner, default, expected):\n    \"\"\"Req 3, 6, 13: string, timedelta and numeric defaults convert.\"\"\"\n    cli, seen = _capture(type=click.Duration(), default=default)\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0, result.output\n    assert seen[\"value\"] == expected\n\n\ndef test_envvar_and_multiple(runner):\n    \"\"\"Req 13: envvar values and multiple=True are supported.\"\"\"\n    cli, seen = _capture(type=click.Duration(), envvar=\"TTL\", multiple=True)\n    result = runner.invoke(cli, [], env={\"TTL\": \"1h 30m\"})\n    assert result.exit_code == 0, result.output\n    assert tuple(seen[\"value\"]) == (td(hours=1), td(minutes=30))\n\n    result = runner.invoke(cli, [\"--timeout\", \"5s\", \"--timeout\", \"250ms\"])\n    assert result.exit_code == 0, result.output\n    assert tuple(seen[\"value\"]) == (td(seconds=5), td(milliseconds=250))\n\n\ndef test_prompt_conversion_and_reprompt(runner):\n    \"\"\"Req 1, 13: prompt input is converted; invalid input re-prompts.\"\"\"\n    cli, seen = _capture(type=click.Duration(), prompt=True)\n    result = runner.invoke(cli, [], input=\"x\\n2m\\n\")\n    assert result.exit_code == 0, result.output\n    assert \"Error: 'x' is not a valid duration.\" in result.output\n    assert seen[\"value\"] == td(minutes=2)\n\n\n# --- Existing behaviour unchanged -------------------------------------------\n\n\ndef test_int_and_float_types_unchanged(runner):\n    \"\"\"Compatibility: INT and FLOAT options behave as before.\"\"\"\n    seen = {}\n\n    @click.command()\n    @click.option(\"--count\", type=int)\n    @click.option(\"--ratio\", type=float)\n    def cli(count, ratio):\n        seen[\"count\"] = count\n        seen[\"ratio\"] = ratio\n\n    result = runner.invoke(cli, [\"--count\", \"90\", \"--ratio\", \"1.5\"])\n    assert result.exit_code == 0, result.output\n    assert seen == {\"count\": 90, \"ratio\": 1.5}\n\n    result = runner.invoke(cli, [\"--count\", \"90s\"])\n    assert result.exit_code == 2\n    assert \"'90s' is not a valid integer.\" in result.output\n\n\ndef test_datetime_type_unchanged(runner):\n    \"\"\"Compatibility: DateTime parsing and metavar are unaffected.\"\"\"\n    seen = {}\n\n    @click.command()\n    @click.option(\"--when\", type=click.DateTime([\"%Y-%m-%d\"]))\n    def cli(when):\n        seen[\"when\"] = when\n\n    result = runner.invoke(cli, [\"--when\", \"2024-01-02\"])\n    assert result.exit_code == 0, result.output\n    assert seen[\"when\"] == datetime.datetime(2024, 1, 2)\n    result = runner.invoke(cli, [\"--help\"])\n    assert \"[%Y-%m-%d]\" in result.output\n"
+    },
+    "requirement_trace": [
+      {
+        "requirement": "1. Duration exported as click.Duration / click.types.Duration, ParamType subclass, works without ctx/param",
+        "tests": [
+          "test_exported_top_level",
+          "test_bare_number_uses_default_unit",
+          "test_prompt_conversion_and_reprompt"
+        ]
+      },
+      {
+        "requirement": "2. Constructor signature and default_unit validation (ValueError)",
+        "tests": [
+          "test_invalid_default_unit_raises",
+          "test_bare_number_uses_default_unit"
+        ]
+      },
+      {
+        "requirement": "3. timedelta passthrough after bounds check",
+        "tests": [
+          "test_timedelta_passthrough",
+          "test_bounds_apply_to_timedelta_values",
+          "test_defaults_are_converted"
+        ]
+      },
+      {
+        "requirement": "4. String grammar, stripping, units, summing, any order",
+        "tests": [
+          "test_valid_strings_on_command_line",
+          "test_malformed_input_fails"
+        ]
+      },
+      {
+        "requirement": "5. Bare number uses default_unit; mixed bare number invalid",
+        "tests": [
+          "test_bare_number_uses_default_unit",
+          "test_valid_strings_on_command_line",
+          "test_malformed_input_fails"
+        ]
+      },
+      {
+        "requirement": "6. Non-string values converted via str()",
+        "tests": [
+          "test_non_string_values_converted_via_str",
+          "test_defaults_are_converted"
+        ]
+      },
+      {
+        "requirement": "7. Repeated unit message; malformed takes precedence",
+        "tests": [
+          "test_repeated_unit_fails",
+          "test_malformed_input_fails"
+        ]
+      },
+      {
+        "requirement": "8. Generic malformed message with stripped repr value, overflow",
+        "tests": [
+          "test_malformed_input_fails",
+          "test_huge_value_is_invalid"
+        ]
+      },
+      {
+        "requirement": "9. Inclusive bounds and min/max messages",
+        "tests": [
+          "test_bounds_are_inclusive",
+          "test_below_minimum_fails",
+          "test_above_maximum_fails",
+          "test_bounds_apply_to_timedelta_values"
+        ]
+      },
+      {
+        "requirement": "10. Failures raise BadParameter / usage error exit code 2",
+        "tests": [
+          "test_malformed_input_fails",
+          "test_repeated_unit_fails",
+          "test_below_minimum_fails",
+          "test_above_maximum_fails",
+          "test_huge_value_is_invalid"
+        ]
+      },
+      {
+        "requirement": "11. name 'duration' and DURATION metavar in help",
+        "tests": [
+          "test_name_and_metavar_in_help"
+        ]
+      },
+      {
+        "requirement": "12. to_info_dict contents",
+        "tests": [
+          "test_to_info_dict"
+        ]
+      },
+      {
+        "requirement": "13. Interactions: defaults, envvar, multiple, prompt",
+        "tests": [
+          "test_defaults_are_converted",
+          "test_envvar_and_multiple",
+          "test_prompt_conversion_and_reprompt"
+        ]
+      },
+      {
+        "requirement": "Compatibility: existing types unchanged",
+        "tests": [
+          "test_int_and_float_types_unchanged",
+          "test_datetime_type_unchanged"
+        ]
+      }
+    ],
+    "notes": "Choices made where the proposal was ambiguous, all written into the spec: (a) values that are neither strings nor timedelta are converted with str() before parsing, so int/float defaults work. (b) Numbers use ASCII digits only (re.ASCII), and a fractional part needs at least one digit after the dot. (c) Parse errors show the stripped input as a quoted Python string ({value!r}); bounds errors show str(timedelta). (d) The repeated-unit error only appears when the rest of the string is valid; otherwise the general message is used. (e) Too-large values (OverflowError) get the general invalid message. CLI tests pass values as --timeout=VALUE so that empty strings and values starting with '-' reach the parser as values. The prompt test relies on click's standard 'Error: {message}' re-prompt output. The edits and tests were not applied or run."
+  }
+}

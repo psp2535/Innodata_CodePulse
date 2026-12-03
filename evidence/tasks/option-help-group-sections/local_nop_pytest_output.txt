@@ -1,0 +1,233 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+.......FFFFFFFFFFFFFFF..FFF............................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+.................................................ss..................... [ 63%]
+.....ssss................................ssssssssssss................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+............................ssss.ssssss..............................s.s [ 75%]
+...................................................sssssssssssssssssssss [ 78%]
+sssssssssssssssssssssssssssssssssssssssss............................... [ 81%]
+............sssss...sssss............................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...............................                                          [100%]
+================================== FAILURES ===================================
+_______________ test_help_group_defaults_to_none_and_is_stored ________________
+tests\test_option_help_group.py:64: in test_help_group_defaults_to_none_and_is_stored
+    assert click.Option(["--x"]).help_group is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'help_group'
+______________________ test_help_group_through_decorator ______________________
+tests\test_option_help_group.py:72: in test_help_group_through_decorator
+    @click.option("--host", help_group="Network")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+________________________ test_empty_help_group_raises _________________________
+tests\test_option_help_group.py:87: in test_empty_help_group_raises
+    click.Option(["--x"], help_group="")
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+__________________________ test_spec_example_layout ___________________________
+tests\test_option_help_group.py:103: in test_spec_example_layout
+    result = runner.invoke(_example_cli(), ["--help"])
+                           ^^^^^^^^^^^^^^
+tests\test_option_help_group.py:52: in _example_cli
+    @click.option("--token", help="API token.", help_group="Auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_______________ test_group_sections_after_options_before_epilog _______________
+tests\test_option_help_group.py:121: in test_group_sections_after_options_before_epilog
+    result = runner.invoke(_example_cli(), ["--help"])
+                           ^^^^^^^^^^^^^^
+tests\test_option_help_group.py:52: in _example_cli
+    @click.option("--token", help="API token.", help_group="Auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_________________ test_grouped_options_leave_options_section __________________
+tests\test_option_help_group.py:137: in test_grouped_options_leave_options_section
+    @click.option("--port", type=int, help="Server port.", help_group="Network")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+__________________ test_sections_ordered_by_first_appearance __________________
+tests\test_option_help_group.py:156: in test_sections_ordered_by_first_appearance
+    @click.option("--e", help="E.", help_group="Alpha")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_____________________ test_column_widths_are_per_section ______________________
+tests\test_option_help_group.py:174: in test_column_widths_are_per_section
+    @click.option("--y", help="Y help.", help_group="Short")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+____________________ test_hidden_grouped_option_not_listed ____________________
+tests\test_option_help_group.py:198: in test_hidden_grouped_option_not_listed
+    @click.option("--secret-port", hidden=True, help_group="Network")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_____________ test_group_with_only_hidden_options_has_no_section ______________
+tests\test_option_help_group.py:217: in test_group_with_only_hidden_options_has_no_section
+    @click.option("--token", hidden=True, help_group="Secret")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_________________ test_all_grouped_options_section_keeps_help _________________
+tests\test_option_help_group.py:231: in test_all_grouped_options_section_keeps_help
+    @click.option("--host", help="Server host.", help_group="Network")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+___________________ test_options_section_omitted_when_empty ___________________
+tests\test_option_help_group.py:246: in test_options_section_omitted_when_empty
+    @click.option("--host", help="Server host.", help_group="Network")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_________________ test_commands_section_after_group_sections __________________
+tests\test_option_help_group.py:267: in test_commands_section_after_group_sections
+    @click.option("--token", help="API token.", help_group="Auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_________________ test_positional_arguments_section_unchanged _________________
+tests\test_option_help_group.py:293: in test_positional_arguments_section_unchanged
+    grouped = runner.invoke(make("Network"), ["--help"])
+                            ^^^^^^^^^^^^^^^
+tests\test_option_help_group.py:287: in make
+    @click.option("--host", help="Server host.", help_group=group)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+___________________ test_help_group_does_not_affect_parsing ___________________
+tests\test_option_help_group.py:311: in test_help_group_does_not_affect_parsing
+    @click.option("--flag", is_flag=True, help_group="Misc")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+_____________________ test_explicit_none_matches_default ______________________
+tests\test_option_help_group.py:390: in test_explicit_none_matches_default
+    explicit = runner.invoke(make(help_group=None), ["--help"])
+                             ^^^^^^^^^^^^^^^^^^^^^
+tests\test_option_help_group.py:384: in make
+    @click.option("--count", type=int, help="How many.", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+__________________ test_to_info_dict_reports_set_help_group ___________________
+tests\test_option_help_group.py:402: in test_to_info_dict_reports_set_help_group
+    info = click.Option(["--x"], help_group="Network").to_info_dict()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+__________________ test_to_info_dict_omits_unset_help_group ___________________
+tests\test_option_help_group.py:422: in test_to_info_dict_omits_unset_help_group
+    explicit_none = click.Option(["--x"], help_group=None)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+=========================== short test summary info ===========================
+FAILED tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored
+FAILED tests/test_option_help_group.py::test_help_group_through_decorator - T...
+FAILED tests/test_option_help_group.py::test_empty_help_group_raises - TypeEr...
+FAILED tests/test_option_help_group.py::test_spec_example_layout - TypeError:...
+FAILED tests/test_option_help_group.py::test_group_sections_after_options_before_epilog
+FAILED tests/test_option_help_group.py::test_grouped_options_leave_options_section
+FAILED tests/test_option_help_group.py::test_sections_ordered_by_first_appearance
+FAILED tests/test_option_help_group.py::test_column_widths_are_per_section - ...
+FAILED tests/test_option_help_group.py::test_hidden_grouped_option_not_listed
+FAILED tests/test_option_help_group.py::test_group_with_only_hidden_options_has_no_section
+FAILED tests/test_option_help_group.py::test_all_grouped_options_section_keeps_help
+FAILED tests/test_option_help_group.py::test_options_section_omitted_when_empty
+FAILED tests/test_option_help_group.py::test_commands_section_after_group_sections
+FAILED tests/test_option_help_group.py::test_positional_arguments_section_unchanged
+FAILED tests/test_option_help_group.py::test_help_group_does_not_affect_parsing
+FAILED tests/test_option_help_group.py::test_explicit_none_matches_default - ...
+FAILED tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group
+FAILED tests/test_option_help_group.py::test_to_info_dict_omits_unset_help_group
+18 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 18.68s

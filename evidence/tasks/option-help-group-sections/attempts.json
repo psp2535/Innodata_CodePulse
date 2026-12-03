@@ -1,0 +1,84 @@
+[
+  {
+    "attempt": 0,
+    "ok": false,
+    "stage": "matrix",
+    "problems": [
+      "the reference implementation breaks 6 existing test(s) (existing behaviour must stay the default): ['tests/test_info_dict.py::test_command[Command]', 'tests/test_info_dict.py::test_command[Group]', 'tests/test_info_dict.py::test_command[Nested Group]', 'tests/test_info_dict.py::test_context', 'tests/test_info_dict.py::test_parameter[Flag Option]', 'tests/test_info_dict.py::test_parameter[Option]']\n--- tests/test_info_dict.py::test_command[Command]\ntests/test_info_dict.py:256: in test_command\n    assert out == expect\nE   AssertionError: assert {'deprecated'...': False, ...} == {'deprecated'...': False, ...}\nE     \nE     Omitting 6 identical items, use -vv to show\nE     Differing items:\nE     {'params': [{'count': False, 'default': 1, 'envvar': None, 'flag_value': None, ...}, {'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': 1, 'envvar': None, 'flag_value': None, ...}, {'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}\nE     Use -v to get more diff\n--- tests/test_info_dict.py::test_command[Group]\ntests/test_info_dict.py:256: in test_command\n    assert out == expect\nE   AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE     \nE     Omitting 7 identical items, use -vv to show\nE     Differing items:\nE     {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}\nE     {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}\nE     Use -v to get more diff\n--- tests/test_info_dict.py::test_command[Nested Group]\ntests/test_info_dict.py:256: in test_command\n    assert out == expect\nE   AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE     \nE     Omitting 7 identical items, use -vv to show\nE     Differing items:\nE     {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}\nE     {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...\nE     \nE     ...Full output truncated (2 lines hidden), use '-vv' to show\n--- tests/test_info_dict.py::test_context\ntests/test_info_dict.py:262: in test_context\n    assert out == {\nE   AssertionError: assert {'allow_extra...se, ...}, ...} == {'allow_extra...se, ...}, ...}\nE     \nE     Omitting 5 identical items, use -vv to show\nE     Differing items:\nE     {'command': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}} != {'command': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}\nE     Use -v to get more diff\n=========================== short test summary info ===========================\nFAILED tests/test_info_dict.py::test_parameter[Option] - AssertionError: asse...\nFAILED tests/test_info_dict.py::test_parameter[Flag Option] - AssertionError:...\nFAILED tests/test_info_dict.py::test_command[Command] - AssertionError: asser...\nFAILED tests/test_info_dict.py::test_command[Group] - AssertionError: assert ...\nFAILED tests/test_info_dict.py::test_command[Nested Group] - AssertionError: ...\nFAILED tests/test_info_dict.py::test_context - AssertionError: assert {'allow...\n6 failed, 2367 passed, 102 skipped, 31000 deselected, 1 xfailed in ?s\n--- tests/test_info_dict.py::test_parameter[Flag Option]\ntests/test_info_dict.py:214: in test_parameter\n    assert out == expect\nE   AssertionError: assert {'count': Fal...e': True, ...} == {'count': Fal...e': True, ...}\nE     \nE     Omitting 16 identical items, use -vv to show\nE     Left contains 1 more item:\nE     {'help_group': None}\nE     Use -v to get more diff\n--- tests/test_info_dict.py::test_parameter[Option]\ntests/test_info_dict.py:214: in test_parameter\n    assert out == expect\nE   AssertionError: assert {'count': Fal...e': None, ...} == {'count': Fal...e': None, ...}\nE     \nE     Omitting 16 identical items, use -vv to show\nE     Left contains 1 more item:\nE     {'help_group': None}\nE     Use -v to get more diff"
+    ],
+    "f2p": 15,
+    "p2p": 0,
+    "feature_p2p": [
+      "tests/test_option_help_group.py::test_command_help_unchanged_without_help_group",
+      "tests/test_option_help_group.py::test_group_help_unchanged_without_help_group"
+    ],
+    "matrix_runs": [],
+    "mutation_score": null,
+    "review_passed": null,
+    "seconds": 34.66
+  },
+  {
+    "attempt": 1,
+    "ok": false,
+    "stage": "alignment",
+    "problems": [
+      "spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): '--secret-port'; '--very-long-option-name TEXT  Long help.'; '--x TEXT  X help.'; 'SRC  Source file.'; 'THE-EPILOG'; 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --name TEXT    Your name.\\n  -v, --verbose  Be loud.\\n  --help         Show this message and exit.'; 'Usage: cli [OPTIONS] COMMAND [ARGS]...\\n\\nOptions:\\n  --debug  Debug mode.\\n  --help   Show this message and exit.\\n\\nCommands:\\n  sync  Sync things.'; 'localhost:8080:True'"
+    ],
+    "f2p": 16,
+    "p2p": 2358,
+    "feature_p2p": [
+      "tests/test_option_help_group.py::test_command_help_unchanged_without_help_group",
+      "tests/test_option_help_group.py::test_group_help_unchanged_without_help_group"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/16 feature (fail_to_pass) tests passed",
+        "oracle_reason": "16/16 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/16 feature (fail_to_pass) tests passed",
+        "oracle_reason": "16/16 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": null,
+    "review_passed": null,
+    "seconds": 90.85
+  },
+  {
+    "attempt": 2,
+    "ok": true,
+    "stage": "accepted",
+    "problems": [],
+    "f2p": 18,
+    "p2p": 2358,
+    "feature_p2p": [
+      "tests/test_option_help_group.py::test_command_help_unchanged_without_help_group",
+      "tests/test_option_help_group.py::test_group_help_unchanged_without_help_group"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/18 feature (fail_to_pass) tests passed",
+        "oracle_reason": "18/18 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/18 feature (fail_to_pass) tests passed",
+        "oracle_reason": "18/18 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": 0.862,
+    "review_passed": true,
+    "seconds": 153.31
+  }
+]

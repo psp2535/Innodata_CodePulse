@@ -1,0 +1,204 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..de67f0d 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the {class}`Duration` parameter type, which parses compact duration
++  strings such as `1h30m`, `250ms` or `1.5d` into `datetime.timedelta`. It
++  supports a configurable `default_unit` for bare numbers and inclusive
++  `min`/`max` bounds.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..a22a234 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,156 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++#: Maps the unit suffixes accepted by :class:`Duration` to the matching
++#: :class:`datetime.timedelta` keyword argument.
++_DURATION_UNITS: dict[str, str] = {
++    "ms": "milliseconds",
++    "s": "seconds",
++    "m": "minutes",
++    "h": "hours",
++    "d": "days",
++    "w": "weeks",
++}
++_DURATION_NUMBER = r"\d+(?:\.\d+)?"
++# ``ms`` must come before ``m`` so it is matched as a whole.
++_DURATION_UNIT = r"ms|s|m|h|d|w"
++_duration_number_re = re.compile(_DURATION_NUMBER, re.ASCII)
++_duration_component_re = re.compile(
++    rf"({_DURATION_NUMBER})({_DURATION_UNIT})", re.ASCII
++)
++_duration_re = re.compile(rf"(?:{_DURATION_NUMBER}(?:{_DURATION_UNIT}))+", re.ASCII)
++
++
++class DurationInfoDict(ParamTypeInfoDict):
++    default_unit: str
++    min: float | None
++    max: float | None
++
++
++class Duration(ParamType[timedelta]):
++    """Convert compact duration strings such as ``1h30m``, ``250ms`` or
++    ``1.5d`` into :class:`datetime.timedelta` objects.
++
++    A duration is a sequence of ``<number><unit>`` components without
++    separators. The number may have a fractional part. Units are
++    case-sensitive: ``ms`` (milliseconds), ``s`` (seconds), ``m``
++    (minutes), ``h`` (hours), ``d`` (days) and ``w`` (weeks). Each unit
++    may appear at most once, in any order. A single bare number without
++    a unit is interpreted using ``default_unit``.
++
++    :param default_unit: The unit used for a bare number. One of
++        ``ms``, ``s``, ``m``, ``h``, ``d`` or ``w``.
++    :param min: The minimum accepted duration, inclusive.
++    :param max: The maximum accepted duration, inclusive.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "duration"
++
++    default_unit: str
++    min: timedelta | None
++    max: timedelta | None
++
++    def __init__(
++        self,
++        default_unit: str = "s",
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++    ) -> None:
++        if default_unit not in _DURATION_UNITS:
++            units = ", ".join(map(repr, _DURATION_UNITS))
++            raise ValueError(
++                f"'default_unit' must be one of {units}, got {default_unit!r}."
++            )
++
++        self.default_unit = default_unit
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "default_unit": self.default_unit,
++            "min": None if self.min is None else self.min.total_seconds(),
++            "max": None if self.max is None else self.max.total_seconds(),
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "DURATION"
++
++    def _parse(
++        self, text: str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        """Parse a stripped duration string into a timedelta."""
++        invalid = _("{value!r} is not a valid duration.").format(value=text)
++
++        if _duration_number_re.fullmatch(text):
++            components = [(text, self.default_unit)]
++        elif _duration_re.fullmatch(text):
++            components = [
++                (match.group(1), match.group(2))
++                for match in _duration_component_re.finditer(text)
++            ]
++        else:
++            self.fail(invalid, param, ctx)
++
++        seen: set[str] = set()
++
++        for _number, unit in components:
++            if unit in seen:
++                self.fail(
++                    _(
++                        "{value!r} is not a valid duration: unit {unit!r} is repeated."
++                    ).format(value=text, unit=unit),
++                    param,
++                    ctx,
++                )
++
++            seen.add(unit)
++
++        rv = timedelta()
++
++        try:
++            for number, unit in components:
++                rv += timedelta(**{_DURATION_UNITS[unit]: float(number)})
++        except (OverflowError, ValueError):
++            self.fail(invalid, param, ctx)
++
++        return rv
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            rv = value
++        else:
++            rv = self._parse(str(value).strip(), param, ctx)
++
++        if self.min is not None and rv < self.min:
++            self.fail(
++                _("{value} is shorter than the minimum duration of {min}.").format(
++                    value=str(rv), min=str(self.min)
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and rv > self.max:
++            self.fail(
++                _("{value} is longer than the maximum duration of {max}.").format(
++                    value=str(rv), max=str(self.max)
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

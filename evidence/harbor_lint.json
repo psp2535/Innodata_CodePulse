@@ -1,0 +1,72 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "available": true,
+    "returncode": 1,
+    "findings": [
+      {
+        "rule": "shared-verifier",
+        "path": ".\\tasks\\click-8.5.1\\duration-parameter-type-timedelta\\task.toml",
+        "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+        "line": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "available": true,
+    "returncode": 1,
+    "findings": [
+      {
+        "rule": "shared-verifier",
+        "path": ".\\tasks\\click-8.5.1\\group-unique-prefix-matching\\task.toml",
+        "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+        "line": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "available": true,
+    "returncode": 1,
+    "findings": [
+      {
+        "rule": "shared-verifier",
+        "path": ".\\tasks\\click-8.5.1\\option-file-envvar-secrets\\task.toml",
+        "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+        "line": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "task": "option-help-group-sections",
+    "available": true,
+    "returncode": 1,
+    "findings": [
+      {
+        "rule": "shared-verifier",
+        "path": ".\\tasks\\click-8.5.1\\option-help-group-sections\\task.toml",
+        "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+        "line": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "available": true,
+    "returncode": 1,
+    "findings": [
+      {
+        "rule": "shared-verifier",
+        "path": ".\\tasks\\click-8.5.1\\prompt-max-attempts-limit\\task.toml",
+        "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+        "line": null,
+        "column": null
+      }
+    ]
+  }
+]

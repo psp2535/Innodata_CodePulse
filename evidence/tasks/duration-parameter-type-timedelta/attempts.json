@@ -1,0 +1,66 @@
+[
+  {
+    "attempt": 0,
+    "ok": false,
+    "stage": "alignment",
+    "problems": [
+      "spec/test alignment: the tests assert on these strings that instruction.md does not state verbatim (quote them in the spec or relax the assertions): \"'90s' is not a valid integer.\"; '0:00:01 is shorter than the minimum duration of 0:00:10.'; '0:02:00 is longer than the maximum duration of 0:01:00.'; '2:00:00 is longer than the maximum duration of 1:00:00.'; \"Error: 'x' is not a valid duration.\""
+    ],
+    "f2p": 58,
+    "p2p": 2358,
+    "feature_p2p": [
+      "tests/test_duration_parameter_type.py::test_datetime_type_unchanged",
+      "tests/test_duration_parameter_type.py::test_int_and_float_types_unchanged"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+        "oracle_reason": "58/58 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+        "oracle_reason": "58/58 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": null,
+    "review_passed": null,
+    "seconds": 91.51
+  },
+  {
+    "attempt": 1,
+    "ok": true,
+    "stage": "accepted",
+    "problems": [],
+    "f2p": 58,
+    "p2p": 2358,
+    "feature_p2p": [
+      "tests/test_duration_parameter_type.py::test_datetime_type_unchanged",
+      "tests/test_duration_parameter_type.py::test_int_and_float_types_unchanged"
+    ],
+    "matrix_runs": [
+      {
+        "run": 0,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+        "oracle_reason": "58/58 feature (fail_to_pass) tests passed"
+      },
+      {
+        "run": 1,
+        "nop": 0.0,
+        "oracle": 1.0,
+        "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+        "oracle_reason": "58/58 feature (fail_to_pass) tests passed"
+      }
+    ],
+    "mutation_score": 0.95,
+    "review_passed": true,
+    "seconds": 187.12
+  }
+]

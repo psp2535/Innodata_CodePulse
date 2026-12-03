@@ -1,0 +1,389 @@
+{
+  "generated": 41,
+  "equivalent_filtered": 7,
+  "evaluated": 34,
+  "killed": 34,
+  "survived": 0,
+  "score": 1.0,
+  "clean_run_ok": true,
+  "by_kind": {
+    "hunk-revert": {
+      "total": 15,
+      "killed": 15
+    },
+    "return-none": {
+      "total": 2,
+      "killed": 2
+    },
+    "boolop-swap": {
+      "total": 2,
+      "killed": 2
+    },
+    "compare-flip": {
+      "total": 4,
+      "killed": 4
+    },
+    "int-change": {
+      "total": 4,
+      "killed": 4
+    },
+    "negate-if": {
+      "total": 2,
+      "killed": 2
+    },
+    "remove-raise": {
+      "total": 2,
+      "killed": 2
+    },
+    "string-corrupt": {
+      "total": 1,
+      "killed": 1
+    },
+    "remove-call": {
+      "total": 2,
+      "killed": 2
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3011,
+      "description": "reverted changed lines 3011-3011",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3010,3 +3010,2 @@\n         deprecated: bool | str = False,\n-        prompt_max_attempts: int | None = None,\n         **attrs: t.Any,\n"
+    },
+    {
+      "id": "M02",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3039,
+      "description": "reverted changed lines 3039-3039",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_attribute",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3038,3 +3038,2 @@\n         self.hide_input = hide_input\n-        self.prompt_max_attempts = prompt_max_attempts\n         self.hidden = hidden\n"
+    },
+    {
+      "id": "M03",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3545,
+      "description": "reverted changed lines 3545-3545",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3544,3 +3544,3 @@\n                 default = bool(default)\n-            return confirm(self.prompt, default, max_attempts=self.prompt_max_attempts)\n+            return confirm(self.prompt, default)\n \n"
+    },
+    {
+      "id": "M04",
+      "kind": "return-none",
+      "path": "src/click/core.py",
+      "line": 3545,
+      "description": "return confirm(self.prompt, default, max_attempts=self.pr -> return None",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3544,3 +3544,3 @@\n                 default = bool(default)\n-            return confirm(self.prompt, default, max_attempts=self.prompt_max_attempts)\n+            return None\n \n"
+    },
+    {
+      "id": "M05",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3563,
+      "description": "reverted changed lines 3563-3563",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts_command",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3562,3 +3562,2 @@\n             value_proc=lambda x: self.process_value(ctx, x),\n-            max_attempts=self.prompt_max_attempts,\n             **prompt_kwargs,\n"
+    },
+    {
+      "id": "M06",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 108,
+      "description": "reverted changed lines 108-131",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -105,26 +105,2 @@\n     return func(text)\n-\n-\n-def _check_max_attempts(max_attempts: int | None) -> None:\n-    \"\"\"Validate the ``max_attempts`` argument of :func:`prompt` and\n-    :func:`confirm`.\n-\n-    :raise ValueError: ``max_attempts`` is not ``None`` and less than 1.\n-    \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n-        raise ValueError(\"'max_attempts' must be at least 1.\")\n-\n-\n-def _attempt_failed(attempts: int, max_attempts: int | None) -> int:\n-    \"\"\"Record a rejected answer and return the new number of failed\n-    attempts. The error for the answer must already have been shown.\n-\n-    :raise Abort: The limit set by ``max_attempts`` has been reached.\n-    \"\"\"\n-    attempts += 1\n-\n-    if max_attempts is not None and attempts >= max_attempts:\n-        raise Abort()\n-\n-    return attempts\n \n"
+    },
+    {
+      "id": "M07",
+      "kind": "boolop-swap",
+      "path": "src/click/termui.py",
+      "line": 114,
+      "description": "and/or swapped in max_attempts is not None and max_attempts < 1",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -113,3 +113,3 @@\n     \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n+    if (max_attempts is not None or max_attempts < 1):\n         raise ValueError(\"'max_attempts' must be at least 1.\")\n"
+    },
+    {
+      "id": "M08",
+      "kind": "compare-flip",
+      "path": "src/click/termui.py",
+      "line": 114,
+      "description": "max_attempts < 1 -> max_attempts >= 1",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -113,3 +113,3 @@\n     \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n+    if max_attempts is not None and (max_attempts >= 1):\n         raise ValueError(\"'max_attempts' must be at least 1.\")\n"
+    },
+    {
+      "id": "M09",
+      "kind": "compare-flip",
+      "path": "src/click/termui.py",
+      "line": 114,
+      "description": "max_attempts is not None -> max_attempts is None",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -113,3 +113,3 @@\n     \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n+    if (max_attempts is None) and max_attempts < 1:\n         raise ValueError(\"'max_attempts' must be at least 1.\")\n"
+    },
+    {
+      "id": "M10",
+      "kind": "int-change",
+      "path": "src/click/termui.py",
+      "line": 114,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_limit_raises_abort_exception",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -113,3 +113,3 @@\n     \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n+    if max_attempts is not None and max_attempts < 2:\n         raise ValueError(\"'max_attempts' must be at least 1.\")\n"
+    },
+    {
+      "id": "M11",
+      "kind": "negate-if",
+      "path": "src/click/termui.py",
+      "line": 114,
+      "description": "if-condition negated: max_attempts is not None and max_attempts < 1",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -113,3 +113,3 @@\n     \"\"\"\n-    if max_attempts is not None and max_attempts < 1:\n+    if not (max_attempts is not None and max_attempts < 1):\n         raise ValueError(\"'max_attempts' must be at least 1.\")\n"
+    },
+    {
+      "id": "M12",
+      "kind": "remove-raise",
+      "path": "src/click/termui.py",
+      "line": 115,
+      "description": "removed raise ValueError(\"'max_attempts' must be at least 1.\")",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -114,3 +114,3 @@\n     if max_attempts is not None and max_attempts < 1:\n-        raise ValueError(\"'max_attempts' must be at least 1.\")\n+        pass\n \n"
+    },
+    {
+      "id": "M13",
+      "kind": "string-corrupt",
+      "path": "src/click/termui.py",
+      "line": 115,
+      "description": "string \"'max_attempts' must be at leas\" corrupted",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -114,3 +114,3 @@\n     if max_attempts is not None and max_attempts < 1:\n-        raise ValueError(\"'max_attempts' must be at least 1.\")\n+        raise ValueError(\"'max_attempts' mu#MUT#st be at least 1.\")\n \n"
+    },
+    {
+      "id": "M14",
+      "kind": "int-change",
+      "path": "src/click/termui.py",
+      "line": 124,
+      "description": "1 -> 2",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -123,3 +123,3 @@\n     \"\"\"\n-    attempts += 1\n+    attempts += 2\n \n"
+    },
+    {
+      "id": "M15",
+      "kind": "boolop-swap",
+      "path": "src/click/termui.py",
+      "line": 126,
+      "description": "and/or swapped in max_attempts is not None and attempts >= max_attempts",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -125,3 +125,3 @@\n \n-    if max_attempts is not None and attempts >= max_attempts:\n+    if (max_attempts is not None or attempts >= max_attempts):\n         raise Abort()\n"
+    },
+    {
+      "id": "M16",
+      "kind": "compare-flip",
+      "path": "src/click/termui.py",
+      "line": 126,
+      "description": "attempts >= max_attempts -> attempts < max_attempts",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -125,3 +125,3 @@\n \n-    if max_attempts is not None and attempts >= max_attempts:\n+    if max_attempts is not None and (attempts < max_attempts):\n         raise Abort()\n"
+    },
+    {
+      "id": "M17",
+      "kind": "compare-flip",
+      "path": "src/click/termui.py",
+      "line": 126,
+      "description": "max_attempts is not None -> max_attempts is None",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -125,3 +125,3 @@\n \n-    if max_attempts is not None and attempts >= max_attempts:\n+    if (max_attempts is None) and attempts >= max_attempts:\n         raise Abort()\n"
+    },
+    {
+      "id": "M18",
+      "kind": "negate-if",
+      "path": "src/click/termui.py",
+      "line": 126,
+      "description": "if-condition negated: max_attempts is not None and attempts >= max_attempts",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -125,3 +125,3 @@\n \n-    if max_attempts is not None and attempts >= max_attempts:\n+    if not (max_attempts is not None and attempts >= max_attempts):\n         raise Abort()\n"
+    },
+    {
+      "id": "M19",
+      "kind": "remove-raise",
+      "path": "src/click/termui.py",
+      "line": 127,
+      "description": "removed raise Abort()",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -126,3 +126,3 @@\n     if max_attempts is not None and attempts >= max_attempts:\n-        raise Abort()\n+        pass\n \n"
+    },
+    {
+      "id": "M20",
+      "kind": "return-none",
+      "path": "src/click/termui.py",
+      "line": 129,
+      "description": "return attempts -> return None",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -128,3 +128,3 @@\n \n-    return attempts\n+    return None\n \n"
+    },
+    {
+      "id": "M21",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 205,
+      "description": "reverted changed lines 205-205",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -204,3 +204,2 @@\n     show_choices: bool = True,\n-    max_attempts: int | None = None,\n ) -> V:\n"
+    },
+    {
+      "id": "M22",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 270,
+      "description": "reverted changed lines 270-270",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -269,3 +269,2 @@\n     \"\"\"\n-    _check_max_attempts(max_attempts)\n \n"
+    },
+    {
+      "id": "M23",
+      "kind": "remove-call",
+      "path": "src/click/termui.py",
+      "line": 270,
+      "description": "removed call _check_max_attempts(max_attempts)",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-prompt]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -269,3 +269,3 @@\n     \"\"\"\n-    _check_max_attempts(max_attempts)\n+    pass\n \n"
+    },
+    {
+      "id": "M24",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 297,
+      "description": "reverted changed lines 297-299",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -295,5 +295,2 @@\n         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)\n-\n-    # Number of rejected answers in this call, checked against max_attempts.\n-    attempts = 0\n \n"
+    },
+    {
+      "id": "M25",
+      "kind": "int-change",
+      "path": "src/click/termui.py",
+      "line": 298,
+      "description": "0 -> 1",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -297,3 +297,3 @@\n     # Number of rejected answers in this call, checked against max_attempts.\n-    attempts = 0\n+    attempts = 1\n \n"
+    },
+    {
+      "id": "M26",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 311,
+      "description": "reverted changed lines 311-311",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_empty_input_without_default_counts",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -310,3 +310,2 @@\n                 break\n-            attempts = _attempt_failed(attempts, max_attempts)\n         try:\n"
+    },
+    {
+      "id": "M27",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 317,
+      "description": "reverted changed lines 317-317",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_aborts_after_max_conversion_failures",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -316,3 +316,2 @@\n             echo(_(\"Error: {message}\").format(message=message), err=err)\n-            attempts = _attempt_failed(attempts, max_attempts)\n             continue\n"
+    },
+    {
+      "id": "M28",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 329,
+      "description": "reverted changed lines 329-329",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_prompt_confirmation_mismatch_counts",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -328,3 +328,2 @@\n         echo(_(\"Error: The two entered values do not match.\"), err=err)\n-        attempts = _attempt_failed(attempts, max_attempts)\n \n"
+    },
+    {
+      "id": "M29",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 339,
+      "description": "reverted changed lines 339-339",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -338,3 +338,2 @@\n     err: bool = False,\n-    max_attempts: int | None = None,\n ) -> bool:\n"
+    },
+    {
+      "id": "M30",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 372,
+      "description": "reverted changed lines 372-373",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -371,4 +371,2 @@\n     \"\"\"\n-    _check_max_attempts(max_attempts)\n-\n     prompt = _build_prompt(\n"
+    },
+    {
+      "id": "M31",
+      "kind": "remove-call",
+      "path": "src/click/termui.py",
+      "line": 372,
+      "description": "removed call _check_max_attempts(max_attempts)",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_max_attempts_below_one_raises_value_error[0-confirm]",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -371,3 +371,3 @@\n     \"\"\"\n-    _check_max_attempts(max_attempts)\n+    pass\n \n"
+    },
+    {
+      "id": "M32",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 380,
+      "description": "reverted changed lines 380-382",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_attempts_are_counted_per_call",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -379,5 +379,2 @@\n     )\n-\n-    # Number of rejected answers in this call, checked against max_attempts.\n-    attempts = 0\n \n"
+    },
+    {
+      "id": "M33",
+      "kind": "int-change",
+      "path": "src/click/termui.py",
+      "line": 382,
+      "description": "0 -> 1",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_attempts_are_counted_per_call",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -381,3 +381,3 @@\n     # Number of rejected answers in this call, checked against max_attempts.\n-    attempts = 0\n+    attempts = 1\n \n"
+    },
+    {
+      "id": "M34",
+      "kind": "hunk-revert",
+      "path": "src/click/termui.py",
+      "line": 397,
+      "description": "reverted changed lines 397-397",
+      "killed": true,
+      "killed_by": "tests/test_prompt_max_attempts.py::test_confirm_aborts_after_max_invalid_answers",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -396,3 +396,2 @@\n             echo(_(\"Error: invalid input\"), err=err)\n-            attempts = _attempt_failed(attempts, max_attempts)\n             continue\n"
+    }
+  ]
+}

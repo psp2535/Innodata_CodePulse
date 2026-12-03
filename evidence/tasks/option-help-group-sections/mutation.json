@@ -1,0 +1,295 @@
+{
+  "generated": 29,
+  "equivalent_filtered": 4,
+  "evaluated": 25,
+  "killed": 25,
+  "survived": 0,
+  "score": 1.0,
+  "clean_run_ok": true,
+  "by_kind": {
+    "hunk-revert": {
+      "total": 7,
+      "killed": 7
+    },
+    "negate-if": {
+      "total": 6,
+      "killed": 6
+    },
+    "string-corrupt": {
+      "total": 3,
+      "killed": 3
+    },
+    "compare-flip": {
+      "total": 4,
+      "killed": 4
+    },
+    "remove-call": {
+      "total": 2,
+      "killed": 2
+    },
+    "boolop-swap": {
+      "total": 1,
+      "killed": 1
+    },
+    "remove-not": {
+      "total": 1,
+      "killed": 1
+    },
+    "remove-raise": {
+      "total": 1,
+      "killed": 1
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1297,
+      "description": "reverted changed lines 1297-1311",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1296,17 +1296,4 @@\n     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:\n-        \"\"\"Writes all the options into the formatter if they exist.\n-\n-        Options without a :attr:`Option.help_group` are listed in the\n-        ``Options`` section. Each distinct help group is then written as\n-        its own section, headed by the group name, in order of first\n-        appearance. Hidden options are skipped and empty sections are\n-        omitted.\n-\n-        .. versionchanged:: 8.6.0\n-            Options with a ``help_group`` are listed in their own sections\n-            after the ``Options`` section.\n-        \"\"\"\n-        opts: list[tuple[str, str]] = []\n-        groups: dict[str, list[tuple[str, str]]] = {}\n-\n+        \"\"\"Writes all the options into the formatter if they exist.\"\"\"\n+        opts = []\n         for param in self.get_params(ctx):\n"
+    },
+    {
+      "id": "M02",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1313,
+      "description": "reverted changed lines 1313-1322",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1312,12 +1312,2 @@\n         for param in self.get_params(ctx):\n-            if isinstance(param, Argument):\n-                continue\n-\n-            help_group: str | None = getattr(param, \"help_group\", None)\n-\n-            if help_group is None:\n-                rows = opts\n-            else:\n-                rows = groups.setdefault(help_group, [])\n-\n             rv = param.get_help_record(ctx)\n"
+    },
+    {
+      "id": "M03",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 1313,
+      "description": "if-condition negated: isinstance(param, Argument)",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1312,3 +1312,3 @@\n         for param in self.get_params(ctx):\n-            if isinstance(param, Argument):\n+            if not (isinstance(param, Argument)):\n                 continue\n"
+    },
+    {
+      "id": "M04",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 1316,
+      "description": "string 'help_group' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1315,3 +1315,3 @@\n \n-            help_group: str | None = getattr(param, \"help_group\", None)\n+            help_group: str | None = getattr(param, 'help_#MUT#group', None)\n \n"
+    },
+    {
+      "id": "M05",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 1318,
+      "description": "help_group is None -> help_group is not None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,3 +1317,3 @@\n \n-            if help_group is None:\n+            if (help_group is not None):\n                 rows = opts\n"
+    },
+    {
+      "id": "M06",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 1318,
+      "description": "if-condition negated: help_group is None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,3 +1317,3 @@\n \n-            if help_group is None:\n+            if not (help_group is None):\n                 rows = opts\n"
+    },
+    {
+      "id": "M07",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1324,
+      "description": "reverted changed lines 1324-1326",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1323,5 +1323,4 @@\n             rv = param.get_help_record(ctx)\n-\n-            if rv is not None:\n-                rows.append(rv)\n+            if rv is not None and not isinstance(param, Argument):\n+                opts.append(rv)\n \n"
+    },
+    {
+      "id": "M08",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 1325,
+      "description": "rv is not None -> rv is None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1324,3 +1324,3 @@\n \n-            if rv is not None:\n+            if (rv is None):\n                 rows.append(rv)\n"
+    },
+    {
+      "id": "M09",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 1325,
+      "description": "if-condition negated: rv is not None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1324,3 +1324,3 @@\n \n-            if rv is not None:\n+            if not (rv is not None):\n                 rows.append(rv)\n"
+    },
+    {
+      "id": "M10",
+      "kind": "remove-call",
+      "path": "src/click/core.py",
+      "line": 1326,
+      "description": "removed call rows.append(rv)",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1325,3 +1325,3 @@\n             if rv is not None:\n-                rows.append(rv)\n+                pass\n \n"
+    },
+    {
+      "id": "M11",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 1331,
+      "description": "reverted changed lines 1331-1335",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1331,7 +1331,2 @@\n \n-        for heading, group_rows in groups.items():\n-            if group_rows:\n-                with formatter.section(heading):\n-                    formatter.write_dl(group_rows)\n-\n     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n"
+    },
+    {
+      "id": "M12",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 1333,
+      "description": "if-condition negated: group_rows",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1332,3 +1332,3 @@\n         for heading, group_rows in groups.items():\n-            if group_rows:\n+            if not (group_rows):\n                 with formatter.section(heading):\n"
+    },
+    {
+      "id": "M13",
+      "kind": "remove-call",
+      "path": "src/click/core.py",
+      "line": 1335,
+      "description": "removed call formatter.write_dl(group_rows)",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_spec_example_layout",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1334,3 +1334,3 @@\n                 with formatter.section(heading):\n-                    formatter.write_dl(group_rows)\n+                    pass\n \n"
+    },
+    {
+      "id": "M14",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3039,
+      "description": "reverted changed lines 3039-3039",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3038,3 +3038,2 @@\n         deprecated: bool | str = False,\n-        help_group: str | None = None,\n         **attrs: t.Any,\n"
+    },
+    {
+      "id": "M15",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3050,
+      "description": "reverted changed lines 3050-3058",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3050,11 +3050,2 @@\n \n-        if help_group is not None and not help_group:\n-            raise ValueError(\"'help_group' must be a non-empty string or None.\")\n-\n-        #: The heading of the help section this option is listed under, or\n-        #: ``None`` to list it in the ``Options`` section.\n-        #:\n-        #: .. versionadded:: 8.6.0\n-        self.help_group = help_group\n-\n         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``\n"
+    },
+    {
+      "id": "M16",
+      "kind": "boolop-swap",
+      "path": "src/click/core.py",
+      "line": 3051,
+      "description": "and/or swapped in help_group is not None and (not help_group)",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3050,3 +3050,3 @@\n \n-        if help_group is not None and not help_group:\n+        if (help_group is not None or not help_group):\n             raise ValueError(\"'help_group' must be a non-empty string or None.\")\n"
+    },
+    {
+      "id": "M17",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 3051,
+      "description": "help_group is not None -> help_group is None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3050,3 +3050,3 @@\n \n-        if help_group is not None and not help_group:\n+        if (help_group is None) and not help_group:\n             raise ValueError(\"'help_group' must be a non-empty string or None.\")\n"
+    },
+    {
+      "id": "M18",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3051,
+      "description": "if-condition negated: help_group is not None and (not help_group)",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3050,3 +3050,3 @@\n \n-        if help_group is not None and not help_group:\n+        if not (help_group is not None and (not help_group)):\n             raise ValueError(\"'help_group' must be a non-empty string or None.\")\n"
+    },
+    {
+      "id": "M19",
+      "kind": "remove-not",
+      "path": "src/click/core.py",
+      "line": 3051,
+      "description": "removed `not` in not help_group",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_help_group_defaults_to_none_and_is_stored",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3050,3 +3050,3 @@\n \n-        if help_group is not None and not help_group:\n+        if help_group is not None and (help_group):\n             raise ValueError(\"'help_group' must be a non-empty string or None.\")\n"
+    },
+    {
+      "id": "M20",
+      "kind": "remove-raise",
+      "path": "src/click/core.py",
+      "line": 3052,
+      "description": "removed raise ValueError(\"'help_group' must be a non-empty strin",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_empty_help_group_raises",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3051,3 +3051,3 @@\n         if help_group is not None and not help_group:\n-            raise ValueError(\"'help_group' must be a non-empty string or None.\")\n+            pass\n \n"
+    },
+    {
+      "id": "M21",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3052,
+      "description": "string \"'help_group' must be a non-emp\" corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_empty_help_group_raises",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3051,3 +3051,3 @@\n         if help_group is not None and not help_group:\n-            raise ValueError(\"'help_group' must be a non-empty string or None.\")\n+            raise ValueError(\"'help_group' must be a n#MUT#on-empty string or None.\")\n \n"
+    },
+    {
+      "id": "M22",
+      "kind": "hunk-revert",
+      "path": "src/click/core.py",
+      "line": 3270,
+      "description": "reverted changed lines 3270-3275",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3269,8 +3269,2 @@\n         )\n-\n-        # Only report the group when one is set, so the info dict of options\n-        # that don't use the feature stays unchanged.\n-        if self.help_group is not None:\n-            info_dict[\"help_group\"] = self.help_group\n-\n         return info_dict\n"
+    },
+    {
+      "id": "M23",
+      "kind": "compare-flip",
+      "path": "src/click/core.py",
+      "line": 3273,
+      "description": "self.help_group is not None -> self.help_group is None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3272,3 +3272,3 @@\n         # that don't use the feature stays unchanged.\n-        if self.help_group is not None:\n+        if (self.help_group is None):\n             info_dict[\"help_group\"] = self.help_group\n"
+    },
+    {
+      "id": "M24",
+      "kind": "negate-if",
+      "path": "src/click/core.py",
+      "line": 3273,
+      "description": "if-condition negated: self.help_group is not None",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3272,3 +3272,3 @@\n         # that don't use the feature stays unchanged.\n-        if self.help_group is not None:\n+        if not (self.help_group is not None):\n             info_dict[\"help_group\"] = self.help_group\n"
+    },
+    {
+      "id": "M25",
+      "kind": "string-corrupt",
+      "path": "src/click/core.py",
+      "line": 3274,
+      "description": "string 'help_group' corrupted",
+      "killed": true,
+      "killed_by": "tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3273,3 +3273,3 @@\n         if self.help_group is not None:\n-            info_dict[\"help_group\"] = self.help_group\n+            info_dict['help_#MUT#group'] = self.help_group\n \n"
+    }
+  ]
+}

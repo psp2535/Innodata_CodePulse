@@ -1,0 +1,18 @@
+{
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "commit_date": "2026-11-05T22:25:43-08:00",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "base_is_ancestor_of_upstream": true,
+  "upstream_commits_after_base": 28,
+  "baseline_counts": {
+    "passed": 2356,
+    "xfailed": 1,
+    "skipped": 102
+  },
+  "baseline_pytest_seconds": 10.49,
+  "local_platform": "Windows-11-10.0.26300-SP0",
+  "local_python": "3.14.4",
+  "prepare_seconds": 52.51
+}

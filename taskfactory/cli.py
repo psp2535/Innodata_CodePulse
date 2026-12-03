@@ -1,0 +1,124 @@
+"""Command-line interface: ``python -m taskfactory <command>``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from pathlib import Path
+
+from taskfactory.config import load_config
+from taskfactory.util import log, setup_logging
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="taskfactory", description="Click feature-task factory for Harbor")
+    p.add_argument("--config", default="configs/click.toml")
+    p.add_argument("--llm", choices=["auto", "replay", "anthropic", "claude-code"], default=None,
+                   help="LLM backend (default: from config). 'replay' needs no network or API key.")
+    p.add_argument("-v", "--verbose", action="store_true")
+    p.add_argument("--tasks-dir", default=None, help="write task packages here (default: ./tasks)")
+    p.add_argument("--evidence-dir", default=None, help="write evidence here (default: ./evidence)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("prepare", help="clone, verify base commit, local env, green baseline, repo profile")
+    s = sub.add_parser("ideate", help="propose candidates + novelty gates + diversity selection")
+    s.add_argument("--round", type=int, default=1)
+    s = sub.add_parser("build", help="synthesize, validate, repair and package tasks")
+    s.add_argument("--target", type=int, default=None)
+    s.add_argument("--only", nargs="*", default=None, help="restrict to these candidate slugs")
+    s = sub.add_parser("run", help="prepare + ideate + build + verify + report (full pipeline)")
+    s.add_argument("--target", type=int, default=None)
+    sub.add_parser("verify", help="Docker-free nop/oracle check of packaged tasks (packaged grader)")
+    s = sub.add_parser("harbor", help="official Harbor nop/oracle runs (+ lint, p2p recalibration)")
+    s.add_argument("--no-recalibrate", action="store_true")
+    sub.add_parser("lint", help="harbor lint on every packaged task")
+    sub.add_parser("render-env", help="re-render every task's environment/Dockerfile and task.toml "
+                                      "authors from the config (no regeneration)")
+    sub.add_parser("check", help="static compliance audit of every task against the hackathon spec")
+    sub.add_parser("mutate", help="re-run mutation testing of every packaged task (no LLM)")
+    sub.add_parser("report", help="write evidence/REPORT.md and evidence/metrics.json")
+    args = p.parse_args(argv)
+
+    cfg = load_config(args.config)
+    if args.tasks_dir:
+        cfg.tasks_dir = Path(args.tasks_dir).resolve()
+    if args.evidence_dir:
+        cfg.evidence_dir = Path(args.evidence_dir).resolve()
+    setup_logging(args.verbose, cfg.evidence_dir / "logs" / f"{args.cmd}.log")
+    from taskfactory.pipeline import Factory  # imported after logging is configured
+
+    f = Factory(cfg, args.llm)
+    try:
+        if args.cmd == "prepare":
+            print(json.dumps(f.prepare(), indent=2))
+        elif args.cmd == "ideate":
+            q = f.ideate(args.round)
+            print(json.dumps([{k: c[k] for k in ("slug", "category", "title", "selected")} for c in q], indent=2))
+        elif args.cmd == "build":
+            f.build(args.target, args.only)
+            f.report()
+        elif args.cmd == "run":
+            from taskfactory import harbor
+
+            f.prepare()
+            f.build(args.target)
+            f.verify_all()
+            f.compliance_all()
+            if harbor.harbor_exe():
+                f.lint_all()  # static, no Docker needed
+            if harbor.harbor_exe() and harbor.docker_ok():
+                f.harbor_validate()
+            else:
+                log.warning("Docker/Harbor not available: skipped the official Harbor matrix "
+                            "(run `python -m taskfactory harbor` on a machine with Docker)")
+            print(f.report())
+        elif args.cmd == "verify":
+            res = f.verify_all()
+            f.report()
+            bad = [r for r in res if not r["passed"]]
+            print(json.dumps(res, indent=2))
+            return 1 if bad else 0
+        elif args.cmd == "harbor":
+            res = f.harbor_validate(not args.no_recalibrate)
+            f.report()
+            print(json.dumps(res, indent=2))
+            return 0 if all(r["passed"] for r in res) else 1
+        elif args.cmd == "lint":
+            print(json.dumps(f.lint_all(), indent=2))
+            f.report()
+        elif args.cmd == "check":
+            res = f.compliance_all()
+            f.report()
+            for r in res:
+                bad = [k for k, ok in r["checks"].items() if not ok]
+                print(f"{'PASS' if r['passed'] else 'FAIL'}  {r['task']}  ({len(r['checks'])} checks)"
+                      + (f"  failed: {bad}" if bad else ""))
+            return 0 if all(r["passed"] for r in res) else 1
+        elif args.cmd == "mutate":
+            print(json.dumps(f.remutate_all(), indent=2))
+            f.report()
+        elif args.cmd == "render-env":
+            import re
+
+            from taskfactory.packager import render_authors, render_dockerfile
+            from taskfactory.util import write_text
+
+            for task in f.task_dirs():
+                write_text(task / "environment" / "Dockerfile", render_dockerfile(cfg))
+                toml_path = task / "task.toml"
+                toml_text = toml_path.read_text(encoding="utf-8")
+                write_text(toml_path, re.sub(r"(?m)^authors = \[.*\]$", lambda _: render_authors(cfg), toml_text, count=1))
+                print(f"rendered {task.name}: environment/Dockerfile, task.toml authors")
+        elif args.cmd == "report":
+            print(f.report())
+    finally:
+        if f.llm.usage.calls:
+            log.info("LLM usage: %s", f.llm.usage.as_dict())
+        logging.shutdown()  # close log files before they are scrubbed
+        f.scrub_evidence()  # evidence is published: drop machine-specific absolute paths
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

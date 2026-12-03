@@ -1,0 +1,12 @@
+# Linux/macOS: run the whole pipeline in a container that drives the host Docker daemon.
+#   docker compose build
+#   docker compose run --rm factory python -m taskfactory --llm replay run
+services:
+  factory:
+    build: .
+    working_dir: ${PWD}
+    volumes:
+      - ${PWD}:${PWD}
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - ANTHROPIC_API_KEY
