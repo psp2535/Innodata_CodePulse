@@ -7,7 +7,7 @@
 | Category | `help-output` |
 | Difficulty | easy |
 | fail_to_pass tests | 18 |
-| pass_to_pass tests | 2358 |
+| pass_to_pass tests | 2331 (calibrated on Linux) |
 | Mutation score | 25/25 = 1.0 (4 equivalent mutants filtered) |
 | Local validation | nop = 0.0, oracle = 1.0 |
 | Repair rounds | 2 |

@@ -23,7 +23,7 @@
   "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs0-a b  c\\n-expected0]",
   "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs1-1 2\\n-expected1]",
   "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs2-1 2 3 4\\n-expected2]",
-  "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x;y\\n-expected3]",
+  "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x:y\\n-expected3]",
   "tests/test_option_file_envvar.py::test_parameter_source_is_environment",
   "tests/test_option_file_envvar.py::test_prompt_only_when_file_envvar_unset",
   "tests/test_option_file_envvar.py::test_reads_value_from_file",

@@ -57,18 +57,46 @@ def write_report(cfg: Config, ev: Path) -> Path:
         "",
         "## Accepted tasks",
         "",
-        "| Task | Category | fail_to_pass | pass_to_pass | Mutation score | Attempts | Local nop / oracle | Harbor nop / oracle | Lint findings |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "nop / oracle = reward without / with the reference solution (expected 0.0 / 1.0). *Local* is the "
+        "development machine, *Linux CI* is the packaged grader on the GitHub Actions Linux runner, "
+        "*Harbor* is the official `harbor run -a nop|oracle` inside the task's Docker image.",
+        "",
+        "| Task | Category | fail_to_pass | pass_to_pass | Mutation score | Attempts | Local nop / oracle | Linux CI nop / oracle | Harbor nop / oracle | Lint findings |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
+    ci_verify = {r["task"]: r for r in read_json(ev / "ci_linux_verify.json", [])}
     for t in ledger:
         h = harbor.get(t["slug"], {})
         lv = local.get(t["slug"], {}) or t.get("local_matrix", {})
+        cv = ci_verify.get(t["slug"], {})
         lf = h.get("lint_findings") if h else [f.get("rule") for f in lint.get(t["slug"], {}).get("findings", [])] \
             if t["slug"] in lint else None
         lines.append(
             f"| [{t['slug']}](../{t['task_dir']}) | `{t['category']}` | {t['f2p']} | {t['p2p']} | "
             f"{t['mutants']} = {t['mutation_score']} | {t['attempts']} | {_fmt(lv.get('nop'))} / {_fmt(lv.get('oracle'))} | "
+            f"{_fmt(cv.get('nop'))} / {_fmt(cv.get('oracle'))} | "
             f"{_fmt(h.get('nop_reward'))} / {_fmt(h.get('oracle_reward'))} | {_fmt(lf)} |")
+
+    ci_run = read_json(ev / "ci_run.json")
+    applied = read_json(ev / "calibration_applied.json", [])
+    if ci_run or applied:
+        lines += ["", "## Evaluation-platform calibration and CI", ""]
+        if ci_run:
+            lines.append(f"Linux and Harbor results come from GitHub Actions run [{ci_run['id']}]({ci_run['url']}) "
+                         f"(commit `{ci_run['head_sha'][:7]}`, conclusion **{ci_run['conclusion']}**), imported with "
+                         f"`python -m taskfactory ci-evidence --run {ci_run['id']}`.")
+        if applied:
+            lines += ["", "The tasks were generated on Windows and calibrated for Linux, the platform of the Harbor "
+                      "image (`python -m taskfactory calibrate --from evidence/linux_calibration.json`). Removed "
+                      "pass_to_pass ids are Windows-only tests (skipped on Linux) or Windows-only parametrize ids. "
+                      "fail_to_pass ids were only renamed when the same test function has the same number of "
+                      "Linux ids that fail on base and pass with the solution:", ""]
+            for a in applied:
+                ren = "; ".join(f"`{b.split('::')[-1]}` → `{n.split('::')[-1]}`" for b, n in a["f2p_renamed"])
+                lines.append(f"- {a['task']}: −{a['p2p_removed']} pass_to_pass → {a['p2p_after']}"
+                             + (f"; fail_to_pass renamed: {ren}" if ren else ""))
+            lines.append("\nBecause the lists are now Linux-specific, a local Windows `verify` of a task with a renamed "
+                         "id reports one feature test as missing (e.g. 37/38); on Linux and in Harbor it is 1.0.")
 
     if diversity.get("tasks"):
         lines += ["", "## Variation (pairwise distance: 0.5 category + 0.2 primary module + 0.3 rule dissimilarity)", "",

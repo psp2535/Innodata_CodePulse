@@ -1,10 +1,10 @@
 {
   "task": "option-file-envvar-secrets",
   "nop": 0.0,
-  "oracle": 1.0,
+  "oracle": 0.9737,
   "nop_reason": "0/38 feature (fail_to_pass) tests passed",
-  "oracle_reason": "38/38 feature (fail_to_pass) tests passed",
-  "nop_pytest_seconds": 28.72,
-  "oracle_pytest_seconds": 24.7,
-  "passed": true
+  "oracle_reason": "37/38 feature (fail_to_pass) tests passed",
+  "nop_pytest_seconds": 25.56,
+  "oracle_pytest_seconds": 20.47,
+  "passed": false
 }

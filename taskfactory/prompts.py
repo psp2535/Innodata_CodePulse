@@ -171,6 +171,9 @@ existing behaviour is unchanged when the feature is unused.
 - Tests must pass for ANY correct implementation of the spec: assert on observable behaviour \
 and on strings quoted in the spec only; no private attributes, no exact full help-page \
 snapshots, no reliance on internal call order. Deterministic: no network, sleeps, time, randomness.
+- Test ids must be identical on Linux and Windows: never put platform values (`os.sep`, \
+`os.pathsep`, `sys.platform`, ...) into `@pytest.mark.parametrize` arguments; compute them \
+inside the test body instead.
 - Prefer `result.output` for combined output; check `result.exit_code`; use \
 `standalone_mode=False` + `pytest.raises` only when the spec says an exception is raised.
 

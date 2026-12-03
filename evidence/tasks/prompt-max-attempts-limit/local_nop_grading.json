@@ -54,13 +54,13 @@
     }
   },
   "pass_to_pass": {
-    "total": 2359,
+    "total": 2332,
     "failed": [],
     "failed_status": {}
   },
   "collect_errors": [],
   "pytest_exit_code": 1,
-  "pytest_duration_sec": 21.93,
+  "pytest_duration_sec": 19.63,
   "installed_feature_tests": [
     "test_prompt_max_attempts.py"
   ],

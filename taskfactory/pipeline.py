@@ -322,6 +322,65 @@ class Factory:
         write_json(self.ev / "calibration.json", rows)
         return rows
 
+    def apply_calibration(self, rows: list[dict]) -> list[dict]:
+        """Apply a calibration computed on the evaluation platform (e.g. decoded from CI).
+
+        * pass_to_pass ids that do not pass at the base commit there are removed;
+        * a fail_to_pass id may be *renamed* only when its test function has the same
+          number of ids there that fail on base and pass with the solution (a
+          parametrize id that embeds a platform value such as ``os.pathsep``);
+        * anything else (a feature test that really fails there, a regression caused by
+          the solution) is refused - that needs a real fix, not calibration.
+        """
+        import re
+        from collections import Counter
+
+        def func(test_id: str) -> str:
+            return test_id.split("[", 1)[0]
+
+        applied = []
+        by_task = {r["task"]: r for r in rows}
+        ledger = read_json(self.ev / "ledger.json", [])
+        for task in self.task_dirs():
+            r = by_task.get(task.name)
+            if r is None:
+                continue
+            broken, renamed = r["f2p_broken_here"], r.get("f2p_new_here", [])
+            if r["oracle_regressions_here"] or Counter(map(func, broken)) != Counter(map(func, renamed)):
+                raise RuntimeError(f"{task.name}: broken on the evaluation platform; needs a real fix, not calibration")
+            tests = task / "tests"
+            f2p = read_json(tests / "fail_to_pass.json", [])
+            f2p_new = sorted((set(f2p) - set(broken)) | set(renamed))
+            p2p = read_json(tests / "pass_to_pass.json", [])
+            p2p_new = [t for t in p2p if t not in set(r["p2p_removed"])]
+            write_json(tests / "fail_to_pass.json", f2p_new)
+            write_json(tests / "pass_to_pass.json", p2p_new)
+            toml_path = task / "task.toml"
+            toml = toml_path.read_text(encoding="utf-8")
+            toml = re.sub(r"(?m)^fail_to_pass_count = .*$", f"fail_to_pass_count = {len(f2p_new)}", toml)
+            toml = re.sub(r"(?m)^pass_to_pass_count = .*$", f"pass_to_pass_count = {len(p2p_new)}", toml)
+            toml = re.sub(r'(?m)^calibrated_platform = .*\n', "", toml)
+            toml = re.sub(r"(?m)^(pass_to_pass_count = .*)$",
+                          lambda m: m.group(1) + f'\ncalibrated_platform = "{r.get("platform", "")}"', toml, count=1)
+            write_text(toml_path, toml)
+            readme = task / "README.md"
+            text = readme.read_text(encoding="utf-8")
+            text = re.sub(r"(?m)^\| fail_to_pass tests \|.*$", f"| fail_to_pass tests | {len(f2p_new)} |", text)
+            text = re.sub(r"(?m)^\| pass_to_pass tests \|.*$",
+                          f"| pass_to_pass tests | {len(p2p_new)} (calibrated on Linux) |", text)
+            write_text(readme, text)
+            for entry in ledger:
+                if entry["slug"] == task.name:
+                    entry["f2p"], entry["p2p"] = len(f2p_new), len(p2p_new)
+            applied.append({"task": task.name, "platform": r.get("platform"), "python": r.get("python"),
+                            "p2p_removed": len(p2p) - len(p2p_new), "p2p_after": len(p2p_new),
+                            "f2p_renamed": [[b, n] for b, n in zip(sorted(broken), sorted(renamed))]})
+            log.info("calibrated %s for %s: -%d p2p, %d f2p renamed", task.name, r.get("platform"),
+                     len(p2p) - len(p2p_new), len(broken))
+        write_json(self.ev / "ledger.json", ledger)
+        write_json(self.ev / "calibration_applied.json", applied)
+        return applied
+
     # ------------------------------------------------------------------ harbor
     def harbor_validate(self, recalibrate: bool = True) -> list[dict]:
         if not harbor.harbor_exe():

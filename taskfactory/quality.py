@@ -44,6 +44,36 @@ def asserted_strings(test_src: str) -> list[str]:
     return sorted(set(found))
 
 
+PLATFORM_ATTRS = {("os", "sep"), ("os", "pathsep"), ("os", "linesep"), ("os", "name"), ("sys", "platform"),
+                  ("os", "altsep")}
+
+
+def platform_dependent_params(test_src: str) -> list[str]:
+    """Test functions whose ``@pytest.mark.parametrize`` arguments use platform values.
+
+    Such values end up in pytest node ids (``test_x[a;b]`` on Windows, ``test_x[a:b]`` on
+    Linux), so fail_to_pass ids computed on one platform would not exist on the other."""
+    try:
+        tree = ast.parse(test_src)
+    except SyntaxError:
+        return []
+    found = []
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for deco in node.decorator_list:
+            if not (isinstance(deco, ast.Call) and isinstance(deco.func, ast.Attribute)
+                    and deco.func.attr == "parametrize"):
+                continue
+            for sub in ast.walk(deco):
+                if (isinstance(sub, ast.Attribute) and isinstance(sub.value, ast.Name)
+                        and (sub.value.id, sub.attr) in PLATFORM_ATTRS) or (
+                        isinstance(sub, ast.Name) and sub.id in {"WIN", "IS_WINDOWS"}):
+                    found.append(node.name)
+                    break
+    return sorted(set(found))
+
+
 def static_checks(candidate: dict, package: dict, solution_patch: str, known_text: str) -> list[str]:
     problems: list[str] = []
     instruction = package["instruction_md"]
@@ -73,6 +103,13 @@ def static_checks(candidate: dict, package: dict, solution_patch: str, known_tex
             "spec/test alignment: the tests assert on these strings that instruction.md does not "
             f"state verbatim (quote them in the spec or relax the assertions): {shown}"
         )
+
+    platform_params = platform_dependent_params(test_src)
+    if platform_params:
+        problems.append(
+            "platform-dependent test ids: @pytest.mark.parametrize arguments of "
+            f"{platform_params} use os.sep/os.pathsep/sys.platform-like values, so node ids differ between "
+            "Windows and Linux. Keep parametrize values platform-neutral and build such values inside the test.")
 
     for sym in candidate.get("new_symbols", []):
         if sym["name"] not in instruction:

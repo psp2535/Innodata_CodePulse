@@ -485,4 +485,4 @@ FAILED tests/test_option_file_envvar.py::test_help_shows_file_envvar[kwargs4-Sec
 FAILED tests/test_option_file_envvar.py::test_help_hides_file_envvar_without_show_envvar
 FAILED tests/test_option_file_envvar.py::test_unused_feature_keeps_existing_behaviour
 FAILED tests/test_option_file_envvar.py::test_unused_feature_info_dict_unchanged
-38 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 24.33s
+38 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 21.58s

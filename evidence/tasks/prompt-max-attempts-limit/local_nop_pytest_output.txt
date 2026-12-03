@@ -85,8 +85,8 @@ __________________ test_prompt_confirmation_mismatch_counts ___________________
 tests\test_prompt_max_attempts.py:98: in test_prompt_confirmation_mismatch_counts
     assert result.output.count("Error: The two entered values do not match.") == 2
 E   assert 0 == 2
-E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: The two entered values do not match.')
-E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +  where 0 = <built-in method count of str object at 0x00007FFCCF09D790>('Error: The two entered values do not match.')
+E    +    where <built-in method count of str object at 0x00007FFCCF09D790> = ''.count
 E    +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
 _________________ test_prompt_failure_kinds_share_one_counter _________________
 tests\test_prompt_max_attempts.py:113: in test_prompt_failure_kinds_share_one_counter
@@ -115,15 +115,15 @@ ________________ test_confirm_aborts_after_max_invalid_answers ________________
 tests\test_prompt_max_attempts.py:158: in test_confirm_aborts_after_max_invalid_answers
     assert result.output.count("Error: invalid input") == 2
 E   assert 0 == 2
-E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: invalid input')
-E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +  where 0 = <built-in method count of str object at 0x00007FFCCF09D790>('Error: invalid input')
+E    +    where <built-in method count of str object at 0x00007FFCCF09D790> = ''.count
 E    +      where '' = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.output
 _______________ test_confirm_empty_input_without_default_counts _______________
 tests\test_prompt_max_attempts.py:168: in test_confirm_empty_input_without_default_counts
     assert result.output.count("Error: invalid input") == 2
 E   assert 0 == 2
-E    +  where 0 = <built-in method count of str object at 0x00007FFCD691D790>('Error: invalid input')
-E    +    where <built-in method count of str object at 0x00007FFCD691D790> = ''.count
+E    +  where 0 = <built-in method count of str object at 0x00007FFCCF09D790>('Error: invalid input')
+E    +    where <built-in method count of str object at 0x00007FFCCF09D790> = ''.count
 E    +      where '' = <Result TypeError("confirm() got an unexpected keyword argument 'max_attempts'")>.output
 ________________ test_confirm_default_applies_without_failure _________________
 tests\test_prompt_max_attempts.py:176: in test_confirm_default_applies_without_failure
@@ -202,4 +202,4 @@ FAILED tests/test_prompt_max_attempts.py::test_option_prompt_max_attempts_aborts
 FAILED tests/test_prompt_max_attempts.py::test_option_callback_bad_parameter_counts
 FAILED tests/test_prompt_max_attempts.py::test_bool_flag_prompt_max_attempts_uses_confirm
 FAILED tests/test_prompt_max_attempts.py::test_option_to_info_dict_unchanged
-22 failed, 2359 passed, 102 skipped, 31000 deselected, 1 xfailed in 17.70s
+22 failed, 2359 passed, 102 skipped, 31000 deselected, 1 xfailed in 15.78s

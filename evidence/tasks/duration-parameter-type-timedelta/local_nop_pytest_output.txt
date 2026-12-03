@@ -499,4 +499,4 @@ FAILED tests/test_duration_parameter_type.py::test_defaults_are_converted[defaul
 FAILED tests/test_duration_parameter_type.py::test_defaults_are_converted[90-expected2]
 FAILED tests/test_duration_parameter_type.py::test_envvar_and_multiple - Attr...
 FAILED tests/test_duration_parameter_type.py::test_prompt_conversion_and_reprompt
-58 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 19.43s
+58 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 11.37s

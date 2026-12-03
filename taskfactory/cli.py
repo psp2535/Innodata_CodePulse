@@ -6,9 +6,11 @@ import argparse
 import json
 import logging
 import os
+import platform
 import sys
 from pathlib import Path
 
+from taskfactory.ci import annotate
 from taskfactory.config import load_config
 from taskfactory.util import log, setup_logging
 
@@ -40,8 +42,15 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("mutate", help="re-run mutation testing of every packaged task (no LLM)")
     s = sub.add_parser("calibrate", help="re-derive test lists on this platform and compare (evaluation platform check)")
     s.add_argument("--write", action="store_true", help="write the calibrated pass_to_pass lists back")
+    s.add_argument("--from", dest="from_file", default=None,
+                   help="apply a calibration JSON computed on the evaluation platform (e.g. decoded from CI)")
+    s = sub.add_parser("ci-evidence", help="import Linux verify/calibration and official Harbor results of a "
+                                           "GitHub Actions run into evidence/ (public API, no token)")
+    s.add_argument("--run", type=int, required=True, help="GitHub Actions run id")
+    s.add_argument("--repo", default="psp2535/Innodata_CodePulse", help="owner/name of the GitHub repository")
     sub.add_parser("report", help="write evidence/REPORT.md and evidence/metrics.json")
     args = p.parse_args(argv)
+    on_ci = os.environ.get("GITHUB_ACTIONS") == "true"
 
     cfg = load_config(args.config)
     if args.tasks_dir:
@@ -81,16 +90,32 @@ def main(argv: list[str] | None = None) -> int:
             f.report()
             bad = [r for r in res if not r["passed"]]
             print(json.dumps(res, indent=2))
-            if os.environ.get("GITHUB_ACTIONS") == "true":
-                for r in bad:
-                    print(f"::error title=verify {r['task']}::nop={r['nop']} ({r['nop_reason']}) "
-                          f"oracle={r['oracle']} ({r['oracle_reason']})")
+            if on_ci:
+                for r in res:
+                    annotate("verify", r["task"], r | {"platform": platform.platform()}, r["passed"],
+                             f"nop={r['nop']} ({r['nop_reason']}) oracle={r['oracle']} ({r['oracle_reason']})")
             return 1 if bad else 0
         elif args.cmd == "harbor":
             res = f.harbor_validate(not args.no_recalibrate)
             f.report()
             print(json.dumps(res, indent=2))
+            if on_ci:
+                for r in res:
+                    annotate("harbor", r["task"], r, r["passed"], f"nop={r['nop_reward']} oracle={r['oracle_reward']}")
             return 0 if all(r["passed"] for r in res) else 1
+        elif args.cmd == "ci-evidence":
+            from taskfactory.ci import fetch_run
+            from taskfactory.util import write_json
+
+            data = fetch_run(args.repo, args.run)
+            write_json(cfg.evidence_dir / "ci_run.json", data["run"])
+            names = {"verify": "ci_linux_verify.json", "calibrate": "ci_linux_calibration.json",
+                     "harbor": "harbor_validation.json"}
+            for kind, rows in data["results"].items():
+                if kind in names:
+                    write_json(cfg.evidence_dir / names[kind], rows)
+                print(f"{kind}: {len(rows)} task result(s) from run {args.run}")
+            f.report()
         elif args.cmd == "lint":
             print(json.dumps(f.lint_all(), indent=2))
             f.report()
@@ -102,14 +127,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{'PASS' if r['passed'] else 'FAIL'}  {r['task']}  ({len(r['checks'])} checks)"
                       + (f"  failed: {bad}" if bad else ""))
             return 0 if all(r["passed"] for r in res) else 1
+        elif args.cmd == "calibrate" and args.from_file:
+            rows = json.loads(Path(args.from_file).read_text(encoding="utf-8"))
+            print(json.dumps(f.apply_calibration(rows), indent=2))
         elif args.cmd == "calibrate":
             rows = f.calibrate(args.write)
             for r in rows:
                 print(f"{'OK  ' if r['ok'] else 'FAIL'} {r['task']}: f2p broken {len(r['f2p_broken_here'])}, "
                       f"p2p removed {len(r['p2p_removed'])} ({r['p2p_before']} -> {r['p2p_after']}), "
                       f"regressions {len(r['oracle_regressions_here'])}")
-                if os.environ.get("GITHUB_ACTIONS") == "true":
-                    _annotate(r)
+                if on_ci:
+                    payload = {k: r[k] for k in ("f2p_broken_here", "f2p_new_here", "p2p_removed", "p2p_removed_status",
+                                                 "oracle_regressions_here", "platform", "python", "ok")}
+                    annotate("calibrate", r["task"], payload, r["ok"],
+                             f"ok={r['ok']} f2p_broken={len(r['f2p_broken_here'])} "
+                             f"p2p_removed={len(r['p2p_removed'])} regressions={len(r['oracle_regressions_here'])}")
             return 0 if all(r["ok"] for r in rows) else 1
         elif args.cmd == "mutate":
             print(json.dumps(f.remutate_all(), indent=2))
@@ -134,21 +166,6 @@ def main(argv: list[str] | None = None) -> int:
         logging.shutdown()  # close log files before they are scrubbed
         f.scrub_evidence()  # evidence is published: drop machine-specific absolute paths
     return 0
-
-
-def _annotate(row: dict) -> None:
-    """Publish a calibration result as a GitHub Actions annotation (readable through the
-    public checks API, unlike job logs). Full id lists are zlib+base64 encoded."""
-    import base64
-    import zlib
-
-    payload = {k: row[k] for k in ("f2p_broken_here", "f2p_new_here", "p2p_removed", "p2p_removed_status",
-                                   "oracle_regressions_here", "platform", "python")}
-    blob = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()
-    level = "notice" if row["ok"] else "error"
-    msg = (f"ok={row['ok']} f2p_broken={len(row['f2p_broken_here'])} p2p_removed={len(row['p2p_removed'])} "
-           f"regressions={len(row['oracle_regressions_here'])} payload={blob}")
-    print(f"::{level} title=calibrate {row['task']}::{msg}")
 
 
 if __name__ == "__main__":

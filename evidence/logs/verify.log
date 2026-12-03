@@ -3,3 +3,8 @@
 13:58:20 INFO    verify option-file-envvar-secrets: nop=0.0 oracle=1.0
 13:59:09 INFO    verify option-help-group-sections: nop=0.0 oracle=1.0
 13:59:55 INFO    verify prompt-max-attempts-limit: nop=0.0 oracle=1.0
+16:36:26 INFO    verify duration-parameter-type-timedelta: nop=0.0 oracle=1.0
+16:37:19 INFO    verify group-unique-prefix-matching: nop=0.0 oracle=1.0
+16:38:11 INFO    verify option-file-envvar-secrets: nop=0.0 oracle=0.9737
+16:39:00 INFO    verify option-help-group-sections: nop=0.0 oracle=1.0
+16:39:44 INFO    verify prompt-max-attempts-limit: nop=0.0 oracle=1.0

@@ -7,7 +7,7 @@
 | Category | `terminal-ui` |
 | Difficulty | easy |
 | fail_to_pass tests | 22 |
-| pass_to_pass tests | 2359 |
+| pass_to_pass tests | 2332 (calibrated on Linux) |
 | Mutation score | 34/34 = 1.0 (7 equivalent mutants filtered) |
 | Local validation | nop = 0.0, oracle = 1.0 |
 | Repair rounds | 1 |

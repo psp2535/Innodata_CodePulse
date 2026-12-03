@@ -7,7 +7,7 @@
 | Category | `command-dispatch` |
 | Difficulty | easy |
 | fail_to_pass tests | 25 |
-| pass_to_pass tests | 2357 |
+| pass_to_pass tests | 2330 (calibrated on Linux) |
 | Mutation score | 29/29 = 1.0 (4 equivalent mutants filtered) |
 | Local validation | nop = 0.0, oracle = 1.0 |
 | Repair rounds | 1 |

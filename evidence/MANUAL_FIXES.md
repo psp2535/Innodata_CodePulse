@@ -25,3 +25,15 @@ Notes on the recorded sample run:
 - The local validation runs on Windows 11 with Python 3.14.4; the task image is
   `python:3.14-slim` (Linux). The official Linux matrix comes from `python -m taskfactory harbor`
   or the CI workflow `.github/workflows/validate.yml`.
+
+Platform calibration (after the first CI run on Linux):
+
+4. **Windows-generated test lists on Linux.** The first CI run failed `verify` on Linux. Every
+   task listed 27 `pass_to_pass` ids that exist only on Windows: 24 Windows-only tests that
+   Linux skips, and 3 `test_detect_program_name` ids whose parametrize values embed `\` paths.
+   One `fail_to_pass` id in `option-file-envvar-secrets` embeds `os.pathsep` (`x;y` on Windows,
+   `x:y` on Linux). `python -m taskfactory calibrate` ran on Linux in CI, and its result
+   (`evidence/linux_calibration.json`) was applied with `calibrate --from`. That removes the 27
+   ids and renames the one feature id. No test, specification or solution was changed. To
+   prevent a repeat, a new deterministic gate rejects `@pytest.mark.parametrize` arguments
+   that use platform values, and the synthesis prompt forbids them.

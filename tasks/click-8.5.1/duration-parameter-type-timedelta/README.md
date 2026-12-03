@@ -7,7 +7,7 @@
 | Category | `param-type` |
 | Difficulty | medium |
 | fail_to_pass tests | 58 |
-| pass_to_pass tests | 2358 |
+| pass_to_pass tests | 2331 (calibrated on Linux) |
 | Mutation score | 38/40 = 0.95 (0 equivalent mutants filtered) |
 | Local validation | nop = 0.0, oracle = 1.0 |
 | Repair rounds | 1 |

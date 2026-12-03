@@ -186,6 +186,15 @@ def test_asserted_strings_and_alignment():
     assert not any("alignment" in p for p in static_checks({"new_symbols": []}, pkg, "", ""))
 
 
+def test_platform_dependent_parametrize_ids_are_flagged():
+    from taskfactory.quality import platform_dependent_params
+
+    src = ('import os, pytest\n'
+           '@pytest.mark.parametrize("v", [os.pathsep.join(["x", "y"])])\ndef test_bad(v): pass\n'
+           '@pytest.mark.parametrize("v", ["x", "y"])\ndef test_ok(v):\n    assert os.pathsep\n')
+    assert platform_dependent_params(src) == ["test_bad"]
+
+
 # ---------------------------------------------------------------------------
 # Novelty index and diversity
 # ---------------------------------------------------------------------------

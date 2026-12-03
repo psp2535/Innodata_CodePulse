@@ -1,0 +1,47 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "p2p_removed": 27,
+    "p2p_after": 2331,
+    "f2p_renamed": []
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "p2p_removed": 27,
+    "p2p_after": 2330,
+    "f2p_renamed": []
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "p2p_removed": 27,
+    "p2p_after": 2331,
+    "f2p_renamed": [
+      [
+        "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x;y\\n-expected3]",
+        "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x:y\\n-expected3]"
+      ]
+    ]
+  },
+  {
+    "task": "option-help-group-sections",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "p2p_removed": 27,
+    "p2p_after": 2331,
+    "f2p_renamed": []
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "p2p_removed": 27,
+    "p2p_after": 2332,
+    "f2p_renamed": []
+  }
+]

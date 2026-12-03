@@ -4,7 +4,7 @@
   "oracle": 1.0,
   "nop_reason": "0/18 feature (fail_to_pass) tests passed",
   "oracle_reason": "18/18 feature (fail_to_pass) tests passed",
-  "nop_pytest_seconds": 23.04,
-  "oracle_pytest_seconds": 22.62,
+  "nop_pytest_seconds": 23.51,
+  "oracle_pytest_seconds": 19.62,
   "passed": true
 }

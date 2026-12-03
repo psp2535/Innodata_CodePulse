@@ -1,6 +1,6 @@
 {
-  "reward": 1.0,
-  "reason": "38/38 feature (fail_to_pass) tests passed",
+  "reward": 0.9737,
+  "reason": "37/38 feature (fail_to_pass) tests passed",
   "fail_to_pass": {
     "total": 38,
     "passed": [
@@ -28,7 +28,6 @@
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs0-a b  c/n-expected0]",
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs1-1 2/n-expected1]",
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs2-1 2 3 4/n-expected2]",
-      "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x;y/n-expected3]",
       "tests/test_option_file_envvar.py::test_parameter_source_is_environment",
       "tests/test_option_file_envvar.py::test_prompt_only_when_file_envvar_unset",
       "tests/test_option_file_envvar.py::test_reads_value_from_file",
@@ -43,7 +42,9 @@
       "tests/test_option_file_envvar.py::test_unused_feature_info_dict_unchanged",
       "tests/test_option_file_envvar.py::test_unused_feature_keeps_existing_behaviour"
     ],
-    "failed": [],
+    "failed": [
+      "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x:y/n-expected3]"
+    ],
     "status": {
       "tests/test_option_file_envvar.py::test_attribute_and_info_dict": "passed",
       "tests/test_option_file_envvar.py::test_commandline_wins_and_file_not_read": "passed",
@@ -69,7 +70,7 @@
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs0-a b  c/n-expected0]": "passed",
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs1-1 2/n-expected1]": "passed",
       "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs2-1 2 3 4/n-expected2]": "passed",
-      "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x;y/n-expected3]": "passed",
+      "tests/test_option_file_envvar.py::test_multi_value_options_split[kwargs3-x:y/n-expected3]": "missing",
       "tests/test_option_file_envvar.py::test_parameter_source_is_environment": "passed",
       "tests/test_option_file_envvar.py::test_prompt_only_when_file_envvar_unset": "passed",
       "tests/test_option_file_envvar.py::test_reads_value_from_file": "passed",
@@ -86,13 +87,13 @@
     }
   },
   "pass_to_pass": {
-    "total": 2358,
+    "total": 2331,
     "failed": [],
     "failed_status": {}
   },
   "collect_errors": [],
   "pytest_exit_code": 0,
-  "pytest_duration_sec": 24.7,
+  "pytest_duration_sec": 20.47,
   "installed_feature_tests": [
     "test_option_file_envvar.py"
   ],

@@ -7,7 +7,7 @@
 | Category | `value-sources` |
 | Difficulty | medium |
 | fail_to_pass tests | 38 |
-| pass_to_pass tests | 2358 |
+| pass_to_pass tests | 2331 (calibrated on Linux) |
 | Mutation score | 32/32 = 1.0 (6 equivalent mutants filtered) |
 | Local validation | nop = 0.0, oracle = 1.0 |
 | Repair rounds | 2 |

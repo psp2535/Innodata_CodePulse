@@ -31,7 +31,7 @@
     },
     "notes": [],
     "fail_to_pass": 58,
-    "pass_to_pass": 2358
+    "pass_to_pass": 2331
   },
   {
     "task": "group-unique-prefix-matching",
@@ -65,7 +65,7 @@
     },
     "notes": [],
     "fail_to_pass": 25,
-    "pass_to_pass": 2357
+    "pass_to_pass": 2330
   },
   {
     "task": "option-file-envvar-secrets",
@@ -99,7 +99,7 @@
     },
     "notes": [],
     "fail_to_pass": 38,
-    "pass_to_pass": 2358
+    "pass_to_pass": 2331
   },
   {
     "task": "option-help-group-sections",
@@ -133,7 +133,7 @@
     },
     "notes": [],
     "fail_to_pass": 18,
-    "pass_to_pass": 2358
+    "pass_to_pass": 2331
   },
   {
     "task": "prompt-max-attempts-limit",
@@ -167,6 +167,6 @@
     },
     "notes": [],
     "fail_to_pass": 22,
-    "pass_to_pass": 2359
+    "pass_to_pass": 2332
   }
 ]

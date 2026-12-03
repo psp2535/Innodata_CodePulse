@@ -230,4 +230,4 @@ FAILED tests/test_option_help_group.py::test_help_group_does_not_affect_parsing
 FAILED tests/test_option_help_group.py::test_explicit_none_matches_default - ...
 FAILED tests/test_option_help_group.py::test_to_info_dict_reports_set_help_group
 FAILED tests/test_option_help_group.py::test_to_info_dict_omits_unset_help_group
-18 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 18.68s
+18 failed, 2358 passed, 102 skipped, 31000 deselected, 1 xfailed in 19.25s
