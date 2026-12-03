@@ -1,0 +1,57 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "ok": true
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "ok": true
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "ok": true
+  },
+  {
+    "task": "option-help-group-sections",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "ok": true
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "f2p_broken_here": [],
+    "f2p_new_here": [],
+    "p2p_removed": [],
+    "p2p_removed_status": {},
+    "oracle_regressions_here": [],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.14.10",
+    "ok": true
+  }
+]

@@ -26,14 +26,15 @@ nop / oracle = reward without / with the reference solution (expected 0.0 / 1.0)
 
 | Task | Category | fail_to_pass | pass_to_pass | Mutation score | Attempts | Local nop / oracle | Linux CI nop / oracle | Harbor nop / oracle | Lint findings |
 |---|---|---|---|---|---|---|---|---|---|
-| [option-file-envvar-secrets](../tasks/click-8.5.1/option-file-envvar-secrets) | `value-sources` | 38 | 2331 | 32/32 = 1.0 | 3 | 0.0 / 0.9737 | - / - | - / - | ['shared-verifier'] |
-| [prompt-max-attempts-limit](../tasks/click-8.5.1/prompt-max-attempts-limit) | `terminal-ui` | 22 | 2332 | 34/34 = 1.0 | 2 | 0.0 / 1.0 | - / - | - / - | ['shared-verifier'] |
-| [duration-parameter-type-timedelta](../tasks/click-8.5.1/duration-parameter-type-timedelta) | `param-type` | 58 | 2331 | 38/40 = 0.95 | 2 | 0.0 / 1.0 | - / - | - / - | ['shared-verifier'] |
-| [option-help-group-sections](../tasks/click-8.5.1/option-help-group-sections) | `help-output` | 18 | 2331 | 25/25 = 1.0 | 3 | 0.0 / 1.0 | - / - | - / - | ['shared-verifier'] |
-| [group-unique-prefix-matching](../tasks/click-8.5.1/group-unique-prefix-matching) | `command-dispatch` | 25 | 2330 | 29/29 = 1.0 | 2 | 0.0 / 1.0 | - / - | - / - | ['shared-verifier'] |
+| [option-file-envvar-secrets](../tasks/click-8.5.1/option-file-envvar-secrets) | `value-sources` | 38 | 2331 | 32/32 = 1.0 | 3 | 0.0 / 0.9737 | 0.0 / 1.0 | 0.0 / 1.0 | ['shared-verifier'] |
+| [prompt-max-attempts-limit](../tasks/click-8.5.1/prompt-max-attempts-limit) | `terminal-ui` | 22 | 2332 | 34/34 = 1.0 | 2 | 0.0 / 1.0 | 0.0 / 1.0 | 0.0 / 1.0 | ['shared-verifier'] |
+| [duration-parameter-type-timedelta](../tasks/click-8.5.1/duration-parameter-type-timedelta) | `param-type` | 58 | 2331 | 38/40 = 0.95 | 2 | 0.0 / 1.0 | 0.0 / 1.0 | 0.0 / 1.0 | ['shared-verifier'] |
+| [option-help-group-sections](../tasks/click-8.5.1/option-help-group-sections) | `help-output` | 18 | 2331 | 25/25 = 1.0 | 3 | 0.0 / 1.0 | 0.0 / 1.0 | 0.0 / 1.0 | ['shared-verifier'] |
+| [group-unique-prefix-matching](../tasks/click-8.5.1/group-unique-prefix-matching) | `command-dispatch` | 25 | 2330 | 29/29 = 1.0 | 2 | 0.0 / 1.0 | 0.0 / 1.0 | 0.0 / 1.0 | ['shared-verifier'] |
 
 ## Evaluation-platform calibration and CI
 
+Linux and Harbor results come from GitHub Actions run [47093440068](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47093440068) (commit `569de30`, conclusion **success**), imported with `python -m taskfactory ci-evidence --run 47093440068`.
 
 The tasks were generated on Windows and calibrated for Linux, the platform of the Harbor image (`python -m taskfactory calibrate --from evidence/linux_calibration.json`). Removed pass_to_pass ids are Windows-only tests (skipped on Linux) or Windows-only parametrize ids. fail_to_pass ids were only renamed when the same test function has the same number of Linux ids that fail on base and pass with the solution:
 

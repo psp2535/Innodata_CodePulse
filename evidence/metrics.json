@@ -19,8 +19,8 @@
       "solution_lines_added": 109,
       "build_seconds": 855.73,
       "harbor": {
-        "nop": null,
-        "oracle": null
+        "nop": 0.0,
+        "oracle": 1.0
       }
     },
     {
@@ -37,8 +37,8 @@
       "solution_lines_added": 78,
       "build_seconds": 591.31,
       "harbor": {
-        "nop": null,
-        "oracle": null
+        "nop": 0.0,
+        "oracle": 1.0
       }
     },
     {
@@ -55,8 +55,8 @@
       "solution_lines_added": 162,
       "build_seconds": 585.78,
       "harbor": {
-        "nop": null,
-        "oracle": null
+        "nop": 0.0,
+        "oracle": 1.0
       }
     },
     {
@@ -73,8 +73,8 @@
       "solution_lines_added": 69,
       "build_seconds": 6337.78,
       "harbor": {
-        "nop": null,
-        "oracle": null
+        "nop": 0.0,
+        "oracle": 1.0
       }
     },
     {
@@ -91,8 +91,8 @@
       "solution_lines_added": 84,
       "build_seconds": 753.2,
       "harbor": {
-        "nop": null,
-        "oracle": null
+        "nop": 0.0,
+        "oracle": 1.0
       }
     }
   ],

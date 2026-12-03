@@ -21,13 +21,13 @@ results.
 
 ## Results of the recorded run
 
-| Task (`tasks/click-8.5.1/…`) | Category | fail_to_pass | pass_to_pass | Mutants killed | Repair rounds | nop / oracle |
+| Task (`tasks/click-8.5.1/…`) | Category | fail_to_pass | pass_to_pass | Mutants killed | Repair rounds | **Harbor** nop / oracle |
 |---|---|---|---|---|---|---|
-| [`option-file-envvar-secrets`](tasks/click-8.5.1/option-file-envvar-secrets/instruction.md): `Option(file_envvar=...)`, Docker-style `*_FILE` secrets | value-sources | 38 | 2358 | 32/32 | 2 | 0.0 / 1.0 |
-| [`prompt-max-attempts-limit`](tasks/click-8.5.1/prompt-max-attempts-limit/instruction.md): `max_attempts` for `prompt`/`confirm`/options | terminal-ui | 22 | 2359 | 34/34 | 1 | 0.0 / 1.0 |
-| [`duration-parameter-type-timedelta`](tasks/click-8.5.1/duration-parameter-type-timedelta/instruction.md): `click.Duration` → `timedelta` | param-type | 58 | 2358 | 38/40 | 1 | 0.0 / 1.0 |
-| [`option-help-group-sections`](tasks/click-8.5.1/option-help-group-sections/instruction.md): `Option(help_group=...)` help sections | help-output | 18 | 2358 | 25/25 | 2 | 0.0 / 1.0 |
-| [`group-unique-prefix-matching`](tasks/click-8.5.1/group-unique-prefix-matching/instruction.md): opt-in unique-prefix subcommands | command-dispatch | 25 | 2357 | 29/29 | 1 | 0.0 / 1.0 |
+| [`option-file-envvar-secrets`](tasks/click-8.5.1/option-file-envvar-secrets/instruction.md): `Option(file_envvar=...)`, Docker-style `*_FILE` secrets | value-sources | 38 | 2331 | 32/32 | 2 | 0.0 / 1.0 |
+| [`prompt-max-attempts-limit`](tasks/click-8.5.1/prompt-max-attempts-limit/instruction.md): `max_attempts` for `prompt`/`confirm`/options | terminal-ui | 22 | 2332 | 34/34 | 1 | 0.0 / 1.0 |
+| [`duration-parameter-type-timedelta`](tasks/click-8.5.1/duration-parameter-type-timedelta/instruction.md): `click.Duration` → `timedelta` | param-type | 58 | 2331 | 38/40 | 1 | 0.0 / 1.0 |
+| [`option-help-group-sections`](tasks/click-8.5.1/option-help-group-sections/instruction.md): `Option(help_group=...)` help sections | help-output | 18 | 2331 | 25/25 | 2 | 0.0 / 1.0 |
+| [`group-unique-prefix-matching`](tasks/click-8.5.1/group-unique-prefix-matching/instruction.md): opt-in unique-prefix subcommands | command-dispatch | 25 | 2330 | 29/29 | 1 | 0.0 / 1.0 |
 
 - 12 candidates proposed; all passed the novelty gates (AST-checked against 8.5.1 and upstream
   `main`); 5 selected, one per category; minimum pairwise task distance 0.77.
@@ -37,9 +37,14 @@ results.
   reports only the intentional `shared-verifier`.
 - **Reproducible:** an offline replay (`--llm replay`, 18/18 calls replayed, $0) rebuilt all 5
   tasks with **65/65 task files byte-identical**.
-- nop / oracle above come from the packaged grader run locally from each package's own files.
-  The official Docker run is `python -m taskfactory harbor` (or the CI workflow); its results
-  are added to [`evidence/REPORT.md`](evidence/REPORT.md) automatically.
+- **Official validation matrix passed:** `harbor run -a nop` gave **0.0** and `harbor run -a oracle`
+  gave **1.0** for all 5 tasks, inside each task's Docker image on Linux, in GitHub Actions run
+  [47093440068](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47093440068). The packaged
+  grader also gave 0.0 / 1.0 on the Linux runner. Results are imported into `evidence/` with
+  `python -m taskfactory ci-evidence --run 47093440068`.
+- The test lists were calibrated for Linux, the Harbor platform: 27 Windows-only regression ids
+  were dropped and one `os.pathsep`-dependent feature id was renamed. See the
+  [evidence report](evidence/REPORT.md) and [`evidence/MANUAL_FIXES.md`](evidence/MANUAL_FIXES.md).
 - Generation cost: 17 Claude Opus 5.5 calls, about $11 at list price, about 35 minutes of model time.
 
 ## Where to find each judging criterion

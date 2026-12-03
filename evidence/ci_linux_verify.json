@@ -1,0 +1,57 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/58 feature (fail_to_pass) tests passed",
+    "oracle_reason": "58/58 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 5.13,
+    "oracle_pytest_seconds": 4.8,
+    "passed": true,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/25 feature (fail_to_pass) tests passed",
+    "oracle_reason": "25/25 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 5.68,
+    "oracle_pytest_seconds": 4.83,
+    "passed": true,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/38 feature (fail_to_pass) tests passed",
+    "oracle_reason": "38/38 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 6.31,
+    "oracle_pytest_seconds": 4.92,
+    "passed": true,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "option-help-group-sections",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/18 feature (fail_to_pass) tests passed",
+    "oracle_reason": "18/18 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 5.7,
+    "oracle_pytest_seconds": 5.03,
+    "passed": true,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "nop_reason": "0/22 feature (fail_to_pass) tests passed",
+    "oracle_reason": "22/22 feature (fail_to_pass) tests passed",
+    "nop_pytest_seconds": 5.29,
+    "oracle_pytest_seconds": 5.09,
+    "passed": true,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43"
+  }
+]
