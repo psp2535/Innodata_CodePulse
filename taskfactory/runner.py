@@ -87,9 +87,14 @@ class LocalRunner:
         log_dir.mkdir(parents=True)
         env = self._env(app_dir, {"APP_DIR": str(app_dir), "TESTS_DIR": str(tests_dir),
                                   "LOG_DIR": str(log_dir)})
-        proc = subprocess.run([str(self.python), str(tests_dir / "run_tests.py")], cwd=app_dir,
-                              env=env, capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", timeout=self.cfg.env.pytest_timeout_sec + 120)
+        try:
+            proc = subprocess.run([str(self.python), str(tests_dir / "run_tests.py")], cwd=app_dir,
+                                  env=env, capture_output=True, text=True, encoding="utf-8",
+                                  errors="replace", timeout=self.cfg.env.pytest_timeout_sec + 120)
+        except subprocess.TimeoutExpired as exc:
+            # A hung grader (or a machine that slept mid-run) fails this run only, never the factory.
+            write_text(log_dir / "grader_stdout.txt", f"grader timed out after {exc.timeout}s")
+            return {"reward": None, "crash": f"grader timed out after {exc.timeout}s", "tests": {}}
         write_text(log_dir / "grader_stdout.txt", proc.stdout + proc.stderr)
         grading_file = log_dir / "grading.json"
         if not grading_file.exists():

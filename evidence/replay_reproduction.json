@@ -1,43 +1,36 @@
 {
-  "command": "python -m taskfactory --llm replay --tasks-dir <fresh> --evidence-dir <fresh> run",
-  "date": "2026-12-03",
+  "command": "SOURCE_DATE_EPOCH=<2026-12-03> python -m taskfactory --llm replay --tasks-dir <fresh> --evidence-dir <fresh> run && python -m taskfactory --tasks-dir <fresh> calibrate --from evidence/linux_calibration.json",
+  "date": "2026-12-04",
+  "platform": "Windows 11, Python 3.14.4 (generation platform)",
   "llm_calls": 18,
   "live_calls": 0,
   "replayed_calls": 18,
   "cost_usd": 0.0,
+  "accepted": 5,
+  "attempts": {
+    "option-file-envvar-secrets": 3,
+    "prompt-max-attempts-limit": 2,
+    "duration-parameter-type-timedelta": 2,
+    "option-help-group-sections": 3,
+    "group-unique-prefix-matching": 2
+  },
+  "task_files_compared": 70,
+  "byte_identical": 70,
+  "unexpected_extra_files": [],
   "prompt_drift": [
+    "synth-option-file-envvar-secrets-a0",
     "repair-option-file-envvar-secrets-a1",
-    "repair-option-help-group-sections-a1"
+    "repair-option-file-envvar-secrets-a2",
+    "synth-prompt-max-attempts-limit-a0",
+    "repair-prompt-max-attempts-limit-a1",
+    "synth-duration-parameter-type-timedelta-a0",
+    "repair-duration-parameter-type-timedelta-a1",
+    "synth-option-help-group-sections-a0",
+    "repair-option-help-group-sections-a1",
+    "repair-option-help-group-sections-a2",
+    "synth-group-unique-prefix-matching-a0",
+    "repair-group-unique-prefix-matching-a1"
   ],
-  "task_files_compared": 65,
-  "byte_identical": 65,
-  "readme_note": "README.md task cards differed only in the wording of the mutation row (packager vs `mutate` template); the packager template was aligned and re-rendering confirms identical READMEs. After the replay, the team's names were added to configs/click.toml and written into every task.toml `authors` line with `python -m taskfactory render-env` (one line per task, no regeneration); a replay with the current config renders the same authors line.",
-  "replayed_local_matrix": [
-    {
-      "task": "duration-parameter-type-timedelta",
-      "nop": 0.0,
-      "oracle": 1.0
-    },
-    {
-      "task": "group-unique-prefix-matching",
-      "nop": 0.0,
-      "oracle": 1.0
-    },
-    {
-      "task": "option-file-envvar-secrets",
-      "nop": 0.0,
-      "oracle": 1.0
-    },
-    {
-      "task": "option-help-group-sections",
-      "nop": 0.0,
-      "oracle": 1.0
-    },
-    {
-      "task": "prompt-max-attempts-limit",
-      "nop": 0.0,
-      "oracle": 1.0
-    }
-  ],
-  "accepted": 5
+  "readme_note": "Prompt drift means the recorded prompt text differed (machine-specific paths and timings in repair feedback, and the later prompt rule on platform-neutral test ids); responses are replayed by call id. All task files, including task.toml (authors, calibrated counts, created date via SOURCE_DATE_EPOCH) and the README task cards, are byte-identical to tasks/ after replay + Linux calibration. The local run's final verify step was interrupted when the laptop slept (grader timeout); the regenerated packages were already complete, and CI run 47162087576 verified the same pipeline end to end on Linux.",
+  "replayed_local_matrix": []
 }

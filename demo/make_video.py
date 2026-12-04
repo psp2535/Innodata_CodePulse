@@ -752,7 +752,8 @@ def main() -> int:
 
     cmd = [ff, "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(BUILD / "frames.txt"),
            "-i", str(BUILD / "narration.wav"), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium",
-           "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", str(OUT)]
+           "-crf", "20", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000",  # broadcast loudness
+           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", str(OUT)]
     subprocess.run(cmd, check=True)
     print(f"wrote {OUT} ({OUT.stat().st_size / 1e6:.1f} MB)")
     return 0

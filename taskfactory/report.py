@@ -135,14 +135,32 @@ def write_report(cfg: Config, ev: Path) -> Path:
             lines.append(f"| {u['at']} | {u['backend']} | {u['calls']} ({u['live_calls']} / {u['replayed_calls']}) | "
                          f"{u['input_tokens']} | {u['output_tokens']} | {u['cost_usd']} | {u['seconds']} |")
 
+    linux_replay = read_json(ev / "ci_linux_replay.json", [])
+    if linux_replay:
+        rh = {r["task"]: r for r in read_json(ev / "ci_linux_replay_harbor.json", [])}
+        run_url = (ci_run or {}).get("url", "")
+        lines += ["", "## Judge-style end-to-end run on Linux (CI job `replay`)", "",
+                  f"A clean Linux runner executed `python -m taskfactory --llm replay run`. It used the recorded "
+                  f"model responses, no API key and no local state, regenerated every task from scratch, and "
+                  f"then ran the official Harbor matrix on the regenerated packages ([run]({run_url})). "
+                  "pass_to_pass is derived natively on Linux, so it includes the Linux-only tests.", "",
+                  "| Task | Accepted | Repair attempts | fail_to_pass | pass_to_pass (Linux) | Mutation score | "
+                  "Grader nop / oracle | Harbor nop / oracle |", "|---|---|---|---|---|---|---|---|"]
+        for r in linux_replay:
+            h = rh.get(r["task"], {})
+            lines.append(f"| {r['task']} | {'yes' if r.get('accepted') else 'no'} | {r['attempts']} | {r['f2p']} | "
+                         f"{r['p2p']} | {r['mutation_score']} | {_fmt(r.get('nop'))} / {_fmt(r.get('oracle'))} | "
+                         f"{_fmt(h.get('nop_reward'))} / {_fmt(h.get('oracle_reward'))} |")
+
     replay = read_json(ev / "replay_reproduction.json")
     if replay:
         lines += ["", "## Reproducibility (offline replay)", "",
                   f"`{replay['command']}` replayed **{replay['replayed_calls']}/{replay['llm_calls']}** model calls "
                   f"({replay['live_calls']} live, ${replay['cost_usd']}) and accepted the same "
                   f"{replay['accepted']} tasks. **{replay['byte_identical']}/{replay['task_files_compared']}** task "
-                  f"files were byte-identical to `tasks/`. Replayed local matrix: "
-                  + ", ".join(f"{m['task']} {m['nop']}/{m['oracle']}" for m in replay["replayed_local_matrix"]) + ".",
+                  f"files were byte-identical to `tasks/`."
+                  + ((" Replayed local matrix: " + ", ".join(f"{m['task']} {m['nop']}/{m['oracle']}"
+                      for m in replay["replayed_local_matrix"]) + ".") if replay.get("replayed_local_matrix") else ""),
                   f"Prompt drift (prompt text differed from the recording, response replayed by call id): "
                   f"{', '.join(replay['prompt_drift']) or 'none'}. {replay['readme_note']}"]
 

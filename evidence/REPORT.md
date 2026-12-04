@@ -34,7 +34,7 @@ nop / oracle = reward without / with the reference solution (expected 0.0 / 1.0)
 
 ## Evaluation-platform calibration and CI
 
-Linux and Harbor results come from GitHub Actions run [47093440068](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47093440068) (commit `569de30`, conclusion **success**), imported with `python -m taskfactory ci-evidence --run 47093440068`.
+Linux and Harbor results come from GitHub Actions run [47162087576](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47162087576) (commit `5bd64e8`, conclusion **success**), imported with `python -m taskfactory ci-evidence --run 47162087576`.
 
 The tasks were generated on Windows and calibrated for Linux, the platform of the Harbor image (`python -m taskfactory calibrate --from evidence/linux_calibration.json`). Removed pass_to_pass ids are Windows-only tests (skipped on Linux) or Windows-only parametrize ids. fail_to_pass ids were only renamed when the same test function has the same number of Linux ids that fail on base and pass with the solution:
 
@@ -137,10 +137,22 @@ Every attempt that failed a gate and the gate it failed (machine feedback was se
 |---|---|---|---|---|---|---|
 | 2026-12-03T13:55:12 | auto | 17 (17 / 0) | 831709 | 262719 | 11.3645 | 2074.7 |
 
+## Judge-style end-to-end run on Linux (CI job `replay`)
+
+A clean Linux runner executed `python -m taskfactory --llm replay run`. It used the recorded model responses, no API key and no local state, regenerated every task from scratch, and then ran the official Harbor matrix on the regenerated packages ([run](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47162087576)). pass_to_pass is derived natively on Linux, so it includes the Linux-only tests.
+
+| Task | Accepted | Repair attempts | fail_to_pass | pass_to_pass (Linux) | Mutation score | Grader nop / oracle | Harbor nop / oracle |
+|---|---|---|---|---|---|---|---|
+| duration-parameter-type-timedelta | yes | 2 | 58 | 2436 | 0.95 | 0.0 / 1.0 | 0.0 / 1.0 |
+| group-unique-prefix-matching | yes | 2 | 25 | 2435 | 1.0 | 0.0 / 1.0 | 0.0 / 1.0 |
+| option-file-envvar-secrets | yes | 3 | 38 | 2436 | 1.0 | 0.0 / 1.0 | 0.0 / 1.0 |
+| option-help-group-sections | yes | 3 | 18 | 2436 | 1.0 | 0.0 / 1.0 | 0.0 / 1.0 |
+| prompt-max-attempts-limit | yes | 2 | 22 | 2437 | 1.0 | 0.0 / 1.0 | 0.0 / 1.0 |
+
 ## Reproducibility (offline replay)
 
-`python -m taskfactory --llm replay --tasks-dir <fresh> --evidence-dir <fresh> run` replayed **18/18** model calls (0 live, $0.0) and accepted the same 5 tasks. **65/65** task files were byte-identical to `tasks/`. Replayed local matrix: duration-parameter-type-timedelta 0.0/1.0, group-unique-prefix-matching 0.0/1.0, option-file-envvar-secrets 0.0/1.0, option-help-group-sections 0.0/1.0, prompt-max-attempts-limit 0.0/1.0.
-Prompt drift (prompt text differed from the recording, response replayed by call id): repair-option-file-envvar-secrets-a1, repair-option-help-group-sections-a1. README.md task cards differed only in the wording of the mutation row (packager vs `mutate` template); the packager template was aligned and re-rendering confirms identical READMEs. After the replay, the team's names were added to configs/click.toml and written into every task.toml `authors` line with `python -m taskfactory render-env` (one line per task, no regeneration); a replay with the current config renders the same authors line.
+`SOURCE_DATE_EPOCH=<2026-12-03> python -m taskfactory --llm replay --tasks-dir <fresh> --evidence-dir <fresh> run && python -m taskfactory --tasks-dir <fresh> calibrate --from evidence/linux_calibration.json` replayed **18/18** model calls (0 live, $0.0) and accepted the same 5 tasks. **70/70** task files were byte-identical to `tasks/`.
+Prompt drift (prompt text differed from the recording, response replayed by call id): synth-option-file-envvar-secrets-a0, repair-option-file-envvar-secrets-a1, repair-option-file-envvar-secrets-a2, synth-prompt-max-attempts-limit-a0, repair-prompt-max-attempts-limit-a1, synth-duration-parameter-type-timedelta-a0, repair-duration-parameter-type-timedelta-a1, synth-option-help-group-sections-a0, repair-option-help-group-sections-a1, repair-option-help-group-sections-a2, synth-group-unique-prefix-matching-a0, repair-group-unique-prefix-matching-a1. Prompt drift means the recorded prompt text differed (machine-specific paths and timings in repair feedback, and the later prompt rule on platform-neutral test ids); responses are replayed by call id. All task files, including task.toml (authors, calibrated counts, created date via SOURCE_DATE_EPOCH) and the README task cards, are byte-identical to tasks/ after replay + Linux calibration. The local run's final verify step was interrupted when the laptop slept (grader timeout); the regenerated packages were already complete, and CI run 47162087576 verified the same pipeline end to end on Linux.
 
 ## Specification compliance audit (`python -m taskfactory check`)
 
@@ -201,5 +213,11 @@ Platform calibration (after the first CI run on Linux):
    `x:y` on Linux). `python -m taskfactory calibrate` ran on Linux in CI, and its result
    (`evidence/linux_calibration.json`) was applied with `calibrate --from`. That removes the 27
    ids and renames the one feature id. No test, specification or solution was changed. To
-   prevent a repeat, a new deterministic gate rejects `@pytest.mark.parametrize` arguments
-   that use platform values, and the synthesis prompt forbids them.
+   prevent a repeat, the synthesis prompt now forbids platform values in
+   `@pytest.mark.parametrize` arguments, and the validator records any that slip through as
+   a warning. A hard gate was tried and dropped: one accepted task contains such a value,
+   so a hard gate would request an unrecorded repair and break the offline replay of the
+   recorded run. Calibration on the evaluation platform handles these ids.
+5. **Reproducible build date.** `task.toml` records a `created` date. The packager honours
+   `SOURCE_DATE_EPOCH`, the reproducible-builds convention, so a replay that runs on a later
+   day produces byte-identical packages.

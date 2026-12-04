@@ -35,13 +35,21 @@ results.
   that broke `to_info_dict()` regression tests, and specs that did not quote asserted messages.
 - 25/25 compliance checks per task, including Harbor 0.25 `TaskConfig` validation; `harbor lint`
   reports only the intentional `shared-verifier`.
-- **Reproducible:** an offline replay (`--llm replay`, 18/18 calls replayed, $0) rebuilt all 5
-  tasks with **65/65 task files byte-identical**.
+- **Reproducible:** an offline replay (`--llm replay`, 18/18 recorded calls, no API key, $0)
+  rebuilds all 5 tasks with the same repair trails. Followed by
+  `calibrate --from evidence/linux_calibration.json`, **70/70 task files are byte-identical** to
+  `tasks/`. See [`evidence/replay_reproduction.json`](evidence/replay_reproduction.json).
 - **Official validation matrix passed:** `harbor run -a nop` gave **0.0** and `harbor run -a oracle`
   gave **1.0** for all 5 tasks, inside each task's Docker image on Linux, in GitHub Actions run
   [47093440068](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47093440068). The packaged
   grader also gave 0.0 / 1.0 on the Linux runner. Results are imported into `evidence/` with
   `python -m taskfactory ci-evidence --run 47093440068`.
+- **Judge-style end-to-end run:** in CI run
+  [47162087576](https://github.com/psp2535/Innodata_CodePulse/actions/runs/47162087576), a clean
+  Linux runner executed `python -m taskfactory --llm replay run` with no API key. It regenerated
+  all 5 tasks from scratch, with the same fail_to_pass counts and the same repair trails, and the
+  official Harbor matrix on the regenerated packages gave nop **0.0** and oracle **1.0** for every
+  task.
 - The test lists were calibrated for Linux, the Harbor platform: 27 Windows-only regression ids
   were dropped and one `os.pathsep`-dependent feature id was renamed. See the
   [evidence report](evidence/REPORT.md) and [`evidence/MANUAL_FIXES.md`](evidence/MANUAL_FIXES.md).

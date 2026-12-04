@@ -1,0 +1,62 @@
+[
+  {
+    "task": "duration-parameter-type-timedelta",
+    "accepted": true,
+    "category": "param-type",
+    "f2p": 58,
+    "p2p": 2436,
+    "mutation_score": 0.95,
+    "attempts": 2,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "group-unique-prefix-matching",
+    "accepted": true,
+    "category": "command-dispatch",
+    "f2p": 25,
+    "p2p": 2435,
+    "mutation_score": 1.0,
+    "attempts": 2,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "option-file-envvar-secrets",
+    "accepted": true,
+    "category": "value-sources",
+    "f2p": 38,
+    "p2p": 2436,
+    "mutation_score": 1.0,
+    "attempts": 3,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "option-help-group-sections",
+    "accepted": true,
+    "category": "help-output",
+    "f2p": 18,
+    "p2p": 2436,
+    "mutation_score": 1.0,
+    "attempts": 3,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  },
+  {
+    "task": "prompt-max-attempts-limit",
+    "accepted": true,
+    "category": "terminal-ui",
+    "f2p": 22,
+    "p2p": 2437,
+    "mutation_score": 1.0,
+    "attempts": 2,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  }
+]
